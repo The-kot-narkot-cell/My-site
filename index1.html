@@ -8,229 +8,43 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 button, input, select, textarea { font-family: inherit; }
 [hidden] { display: none !important; }
-
-body {
-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
-min-height: 100vh;
-display: flex;
-justify-content: center;
-align-items: center;
-padding: 20px;
-}
-
-.phone {
-width: 390px;
-height: 844px;
-background: #f5f7fb;
-border-radius: 48px;
-box-shadow: 0 40px 80px rgba(30, 60, 120, 0.25), 0 0 0 12px #1a1a1a, 0 0 0 14px #333;
-position: relative;
-overflow: hidden;
-}
-
-.notch {
-position: absolute;
-top: 10px;
-left: 50%;
-transform: translateX(-50%);
-width: 120px;
-height: 32px;
-background: #000;
-border-radius: 20px;
-z-index: 100;
-}
-
-.status-bar {
-height: 50px;
-padding: 14px 30px 0;
-display: flex;
-justify-content: space-between;
-align-items: center;
-font-size: 15px;
-font-weight: 600;
-color: #1a1a1a;
-position: relative;
-z-index: 10;
-}
-
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+.phone { width: 390px; height: 844px; background: #f5f7fb; border-radius: 48px; box-shadow: 0 40px 80px rgba(30, 60, 120, 0.25), 0 0 0 12px #1a1a1a, 0 0 0 14px #333; position: relative; overflow: hidden; }
+.notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 120px; height: 32px; background: #000; border-radius: 20px; z-index: 100; }
+.status-bar { height: 50px; padding: 14px 30px 0; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; color: #1a1a1a; position: relative; z-index: 10; }
 .status-icons { display: flex; gap: 6px; align-items: center; }
-
-.screen {
-height: calc(100% - 50px);
-overflow-y: auto;
-overflow-x: hidden;
-position: relative;
-padding-bottom: 90px;
-scrollbar-width: none;
-}
+.screen { height: calc(100% - 50px); overflow-y: auto; overflow-x: hidden; position: relative; padding-bottom: 90px; scrollbar-width: none; }
 .screen::-webkit-scrollbar { display: none; }
-
 .view { display: none; animation: fadeIn 0.3s ease; }
 .view.active { display: block; }
-
-@keyframes fadeIn {
-from { opacity: 0; transform: translateY(8px); }
-to { opacity: 1; transform: translateY(0); }
-}
-
-/* ====== HEADER ====== */
-.header {
-padding: 10px 24px 20px;
-background: linear-gradient(135deg, #2563eb 0%, #4f8cf7 100%);
-color: white;
-border-radius: 0 0 28px 28px;
-}
-
-.header-top {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 18px;
-}
-
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.header { padding: 10px 24px 20px; background: linear-gradient(135deg, #2563eb 0%, #4f8cf7 100%); color: white; border-radius: 0 0 28px 28px; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
 .greeting { font-size: 13px; opacity: 0.9; }
 .user-name { font-size: 22px; font-weight: 700; margin-top: 2px; }
-
-.avatar {
-width: 46px;
-height: 46px;
-border-radius: 50%;
-background: rgba(255,255,255,0.25);
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: 700;
-font-size: 17px;
-border: 2px solid rgba(255,255,255,0.4);
-cursor: pointer;
-}
-
-.progress-card {
-background: rgba(255,255,255,0.18);
-backdrop-filter: blur(10px);
-border-radius: 18px;
-padding: 16px;
-border: 1px solid rgba(255,255,255,0.2);
-}
-
-.progress-top {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 10px;
-}
-
+.avatar { width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; }
+.progress-card { background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); border-radius: 18px; padding: 16px; border: 1px solid rgba(255,255,255,0.2); }
+.progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .progress-title { font-size: 14px; font-weight: 600; }
 .progress-count { font-size: 13px; opacity: 0.9; }
-
-.progress-bar {
-height: 8px;
-background: rgba(255,255,255,0.25);
-border-radius: 10px;
-overflow: hidden;
-}
-
-.progress-fill {
-height: 100%;
-background: linear-gradient(90deg, #10b981, #34d399);
-border-radius: 10px;
-transition: width 0.6s ease;
-}
-
-/* ====== SECTIONS ====== */
-.section {
-padding: 20px 20px 0;
-}
-
-.section-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 14px;
-}
-
-.section-title {
-font-size: 17px;
-font-weight: 700;
-color: #1a1a1a;
-}
-
-.section-link {
-font-size: 13px;
-color: #2563eb;
-font-weight: 600;
-cursor: pointer;
-}
-
-/* ====== MEDICATION CARDS ====== */
-.med-card {
-background: white;
-border-radius: 18px;
-padding: 16px;
-margin-bottom: 12px;
-box-shadow: 0 2px 8px rgba(30, 60, 120, 0.06);
-display: flex;
-align-items: center;
-gap: 14px;
-cursor: pointer;
-transition: transform 0.2s, box-shadow 0.2s;
-border: 1px solid rgba(0,0,0,0.03);
-}
-
+.progress-bar { height: 8px; background: rgba(255,255,255,0.25); border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); border-radius: 10px; transition: width 0.6s ease; }
+.section { padding: 20px 20px 0; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.section-title { font-size: 17px; font-weight: 700; color: #1a1a1a; }
+.section-link { font-size: 13px; color: #2563eb; font-weight: 600; cursor: pointer; }
+.med-card { background: white; border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(30, 60, 120, 0.06); display: flex; align-items: center; gap: 14px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; border: 1px solid rgba(0,0,0,0.03); }
 .med-card:active { transform: scale(0.98); }
-
-.med-icon {
-width: 52px;
-height: 52px;
-border-radius: 14px;
-display: flex;
-align-items: center;
-justify-content: center;
-flex-shrink: 0;
-font-size: 24px;
-}
-
+.med-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 24px; }
 .med-icon.pill { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
 .med-icon.capsule { background: linear-gradient(135deg, #fef3c7, #fde68a); }
 .med-icon.drop { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
 .med-icon.injection { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
-
 .med-info { flex: 1; min-width: 0; }
-
-.med-name {
-font-size: 15px;
-font-weight: 600;
-color: #1a1a1a;
-margin-bottom: 3px;
-white-space: nowrap;
-overflow: hidden;
-text-overflow: ellipsis;
-}
-
-.med-details {
-font-size: 12px;
-color: #6b7280;
-margin-bottom: 6px;
-}
-
-.med-meta {
-display: flex;
-gap: 6px;
-align-items: center;
-flex-wrap: wrap;
-}
-
-.badge {
-font-size: 10px;
-padding: 3px 8px;
-border-radius: 8px;
-font-weight: 600;
-display: inline-flex;
-align-items: center;
-gap: 3px;
-}
-
+.med-name { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.med-details { font-size: 12px; color: #6b7280; margin-bottom: 6px; }
+.med-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.badge { font-size: 10px; padding: 3px 8px; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
 .badge.doctor { background: #dbeafe; color: #1e40af; }
 .badge.specialist { background: #fef3c7; color: #92400e; }
 .badge.self { background: #e0e7ff; color: #4338ca; }
@@ -239,709 +53,122 @@ gap: 3px;
 .badge.risk-mid { background: #fef3c7; color: #92400e; }
 .badge.risk-low { background: #d1fae5; color: #065f46; }
 .badge.premium { background: linear-gradient(135deg,#fde68a,#fbbf24); color: #78350f; }
-
-.med-time {
-text-align: right;
-flex-shrink: 0;
-}
-
-.time-text {
-font-size: 14px;
-font-weight: 700;
-color: #1a1a1a;
-}
-
-.time-status {
-font-size: 10px;
-margin-top: 2px;
-font-weight: 600;
-}
-
+.med-time { text-align: right; flex-shrink: 0; }
+.time-text { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+.time-status { font-size: 10px; margin-top: 2px; font-weight: 600; }
 .time-status.taken { color: #10b981; }
 .time-status.upcoming { color: #2563eb; }
 .time-status.missed { color: #ef4444; }
 .time-status.now { color: #f59e0b; }
-
-.check-btn {
-width: 32px;
-height: 32px;
-border-radius: 50%;
-border: 2px solid #d1d5db;
-background: white;
-display: flex;
-align-items: center;
-justify-content: center;
-cursor: pointer;
-transition: all 0.2s;
-flex-shrink: 0;
-}
-
-.check-btn.taken {
-background: #10b981;
-border-color: #10b981;
-}
-
-.check-btn.taken::after {
-content: '✓';
-color: white;
-font-weight: bold;
-font-size: 16px;
-}
-
+.check-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #d1d5db; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+.check-btn.taken { background: #10b981; border-color: #10b981; }
+.check-btn.taken::after { content: '✓'; color: white; font-weight: bold; font-size: 16px; }
 .check-btn.plus { border-color: #93c5fd; color: #2563eb; font-size: 20px; font-weight: 400; }
-
-/* ====== ADD BUTTON ====== */
-.add-fab {
-position: absolute;
-bottom: 110px;
-right: 24px;
-width: 58px;
-height: 58px;
-border-radius: 50%;
-background: linear-gradient(135deg, #2563eb, #4f8cf7);
-color: white;
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 28px;
-font-weight: 300;
-box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
-cursor: pointer;
-z-index: 50;
-border: none;
-transition: transform 0.2s;
-}
-
+.add-fab { position: absolute; bottom: 110px; right: 24px; width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #4f8cf7); color: white; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 300; box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4); cursor: pointer; z-index: 50; border: none; transition: transform 0.2s; }
 .add-fab:active { transform: scale(0.92); }
-
-/* ====== BOTTOM NAV ====== */
-.bottom-nav {
-position: absolute;
-bottom: 0;
-left: 0;
-right: 0;
-height: 84px;
-background: rgba(255,255,255,0.95);
-backdrop-filter: blur(20px);
-border-top: 1px solid rgba(0,0,0,0.06);
-display: flex;
-justify-content: space-around;
-align-items: center;
-padding: 0 10px 20px;
-z-index: 40;
-}
-
-.nav-item {
-flex: 1;
-display: flex;
-flex-direction: column;
-align-items: center;
-gap: 3px;
-padding: 8px 4px;
-cursor: pointer;
-color: #9ca3af;
-transition: color 0.2s;
-position: relative;
-}
-
+.bottom-nav { position: absolute; bottom: 0; left: 0; right: 0; height: 84px; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-top: 1px solid rgba(0,0,0,0.06); display: flex; justify-content: space-around; align-items: center; padding: 0 10px 20px; z-index: 40; }
+.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; cursor: pointer; color: #9ca3af; transition: color 0.2s; position: relative; }
 .nav-item.active { color: #2563eb; }
-
 .nav-item svg { width: 24px; height: 24px; }
-
 .nav-label { font-size: 10px; font-weight: 600; }
-
-.nav-badge {
-position: absolute;
-top: 4px;
-right: 20%;
-background: #ef4444;
-color: white;
-font-size: 9px;
-font-weight: 700;
-min-width: 16px;
-height: 16px;
-border-radius: 8px;
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 0 4px;
-}
-
-/* ====== ALL MEDS VIEW ====== */
-.page-header {
-padding: 10px 24px 16px;
-display: flex;
-align-items: center;
-gap: 12px;
-}
-
-.back-btn {
-width: 36px;
-height: 36px;
-border-radius: 12px;
-background: white;
-display: flex;
-align-items: center;
-justify-content: center;
-cursor: pointer;
-box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-font-size: 18px;
-color: #1a1a1a;
-}
-
+.nav-badge { position: absolute; top: 4px; right: 20%; background: #ef4444; color: white; font-size: 9px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+.page-header { padding: 10px 24px 16px; display: flex; align-items: center; gap: 12px; }
+.back-btn { width: 36px; height: 36px; border-radius: 12px; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.05); font-size: 18px; color: #1a1a1a; }
 .page-title { font-size: 20px; font-weight: 700; color: #1a1a1a; }
-
-.search-box {
-margin: 0 20px 16px;
-background: white;
-border-radius: 14px;
-padding: 12px 16px;
-display: flex;
-align-items: center;
-gap: 10px;
-box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-
-.search-box input {
-flex: 1;
-border: none;
-outline: none;
-font-size: 14px;
-background: transparent;
-}
-
-.filter-chips {
-display: flex;
-gap: 8px;
-padding: 0 20px 16px;
-overflow-x: auto;
-scrollbar-width: none;
-}
+.search-box { margin: 0 20px 16px; background: white; border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.search-box input { flex: 1; border: none; outline: none; font-size: 14px; background: transparent; }
+.filter-chips { display: flex; gap: 8px; padding: 0 20px 16px; overflow-x: auto; scrollbar-width: none; }
 .filter-chips::-webkit-scrollbar { display: none; }
-
-.chip {
-padding: 8px 14px;
-border-radius: 20px;
-background: white;
-font-size: 12px;
-font-weight: 600;
-color: #6b7280;
-white-space: nowrap;
-cursor: pointer;
-border: 1px solid rgba(0,0,0,0.06);
-}
-
-.chip.active {
-background: #2563eb;
-color: white;
-border-color: #2563eb;
-}
-
-/* ====== ADD MED MODAL ====== */
-.modal-overlay {
-position: absolute;
-inset: 0;
-background: rgba(0,0,0,0.4);
-z-index: 200;
-display: none;
-align-items: flex-end;
-animation: fadeIn 0.2s ease;
-}
-
+.chip { padding: 8px 14px; border-radius: 20px; background: white; font-size: 12px; font-weight: 600; color: #6b7280; white-space: nowrap; cursor: pointer; border: 1px solid rgba(0,0,0,0.06); }
+.chip.active { background: #2563eb; color: white; border-color: #2563eb; }
+.modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; display: none; align-items: flex-end; animation: fadeIn 0.2s ease; }
 .modal-overlay.active { display: flex; }
-
-.modal {
-width: 100%;
-background: white;
-border-radius: 28px 28px 0 0;
-padding: 24px;
-max-height: 88%;
-overflow-y: auto;
-animation: slideUp 0.3s ease;
-scrollbar-width: none;
-}
+.modal { width: 100%; background: white; border-radius: 28px 28px 0 0; padding: 24px; max-height: 88%; overflow-y: auto; animation: slideUp 0.3s ease; scrollbar-width: none; }
 .modal::-webkit-scrollbar { display: none; }
-
-@keyframes slideUp {
-from { transform: translateY(100%); }
-to { transform: translateY(0); }
-}
-
-.modal-handle {
-width: 40px;
-height: 4px;
-background: #e5e7eb;
-border-radius: 2px;
-margin: 0 auto 16px;
-}
-
-.modal-title {
-font-size: 20px;
-font-weight: 700;
-margin-bottom: 4px;
-color: #1a1a1a;
-}
-
-.modal-subtitle {
-font-size: 13px;
-color: #6b7280;
-margin-bottom: 20px;
-}
-
-.photo-upload {
-background: linear-gradient(135deg, #eff6ff, #dbeafe);
-border: 2px dashed #93c5fd;
-border-radius: 16px;
-padding: 24px;
-text-align: center;
-margin-bottom: 20px;
-cursor: pointer;
-transition: all 0.2s;
-}
-
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-handle { width: 40px; height: 4px; background: #e5e7eb; border-radius: 2px; margin: 0 auto 16px; }
+.modal-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; color: #1a1a1a; }
+.modal-subtitle { font-size: 13px; color: #6b7280; margin-bottom: 20px; }
+.photo-upload { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px dashed #93c5fd; border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 20px; cursor: pointer; transition: all 0.2s; }
 .photo-upload:hover { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
-
-.photo-upload svg {
-width: 40px;
-height: 40px;
-color: #2563eb;
-margin-bottom: 8px;
-}
-
-.photo-upload-text {
-font-size: 13px;
-font-weight: 600;
-color: #1e40af;
-}
-
-.photo-upload-hint {
-font-size: 11px;
-color: #6b7280;
-margin-top: 4px;
-}
-
+.photo-upload svg { width: 40px; height: 40px; color: #2563eb; margin-bottom: 8px; }
+.photo-upload-text { font-size: 13px; font-weight: 600; color: #1e40af; }
+.photo-upload-hint { font-size: 11px; color: #6b7280; margin-top: 4px; }
 .form-group { margin-bottom: 16px; }
-
-.form-label {
-display: block;
-font-size: 12px;
-font-weight: 600;
-color: #374151;
-margin-bottom: 6px;
-}
-
-.form-input {
-width: 100%;
-padding: 12px 14px;
-border-radius: 12px;
-border: 1.5px solid #e5e7eb;
-font-size: 14px;
-outline: none;
-transition: border-color 0.2s;
-background: #f9fafb;
-font-family: inherit;
-}
-
-.form-input:focus {
-border-color: #2563eb;
-background: white;
-}
-
-.form-row {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 10px;
-}
-
-.prescriber-options {
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 8px;
-}
-
-.prescriber-option {
-padding: 10px 6px;
-border-radius: 12px;
-border: 1.5px solid #e5e7eb;
-text-align: center;
-cursor: pointer;
-font-size: 11px;
-font-weight: 600;
-color: #6b7280;
-background: #f9fafb;
-transition: all 0.2s;
-}
-
-.prescriber-option.selected {
-background: #dbeafe;
-border-color: #2563eb;
-color: #1e40af;
-}
-
-.prescriber-option .emoji {
-font-size: 20px;
-display: block;
-margin-bottom: 4px;
-}
-
-.btn-primary {
-width: 100%;
-padding: 14px;
-background: linear-gradient(135deg, #2563eb, #4f8cf7);
-color: white;
-border: none;
-border-radius: 14px;
-font-size: 15px;
-font-weight: 700;
-cursor: pointer;
-margin-top: 8px;
-box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
-transition: transform 0.2s;
-font-family: inherit;
-}
-
+.form-label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+.form-input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #e5e7eb; font-size: 14px; outline: none; transition: border-color 0.2s; background: #f9fafb; font-family: inherit; }
+.form-input:focus { border-color: #2563eb; background: white; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.prescriber-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.prescriber-option { padding: 10px 6px; border-radius: 12px; border: 1.5px solid #e5e7eb; text-align: center; cursor: pointer; font-size: 11px; font-weight: 600; color: #6b7280; background: #f9fafb; transition: all 0.2s; }
+.prescriber-option.selected { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+.prescriber-option .emoji { font-size: 20px; display: block; margin-bottom: 4px; }
+.btn-primary { width: 100%; padding: 14px; background: linear-gradient(135deg, #2563eb, #4f8cf7); color: white; border: none; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3); transition: transform 0.2s; font-family: inherit; }
 .btn-primary:active { transform: scale(0.98); }
-
-.btn-ghost {
-width: 100%;
-padding: 13px;
-background: #f3f4f6;
-color: #374151;
-border: none;
-border-radius: 14px;
-font-size: 14px;
-font-weight: 700;
-cursor: pointer;
-margin-top: 8px;
-}
+.btn-ghost { width: 100%; padding: 13px; background: #f3f4f6; color: #374151; border: none; border-radius: 14px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 8px; }
 .btn-ghost.danger { background: #fee2e2; color: #991b1b; }
 .btn-ghost:active { transform: scale(0.98); }
-
-/* ====== NOTIFICATIONS ====== */
-.notif-card {
-background: white;
-border-radius: 16px;
-padding: 14px 16px;
-margin: 0 20px 10px;
-display: flex;
-gap: 12px;
-align-items: flex-start;
-box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-border-left: 4px solid #2563eb;
-}
-
+.notif-card { background: white; border-radius: 16px; padding: 14px 16px; margin: 0 20px 10px; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid #2563eb; }
 .notif-card.urgent { border-left-color: #ef4444; }
 .notif-card.success { border-left-color: #10b981; }
 .notif-card.warning { border-left-color: #f59e0b; }
 .notif-card.dis { opacity: 0.6; border-left-color: #9ca3af; }
-
-.notif-icon {
-width: 40px;
-height: 40px;
-border-radius: 12px;
-display: flex;
-align-items: center;
-justify-content: center;
-flex-shrink: 0;
-font-size: 18px;
-}
-
+.notif-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
 .notif-icon.remind { background: #dbeafe; }
 .notif-icon.alert { background: #fee2e2; }
 .notif-icon.done { background: #d1fae5; }
 .notif-icon.warn { background: #fef3c7; }
-
 .notif-content { flex: 1; min-width: 0; }
-
-.notif-title {
-font-size: 14px;
-font-weight: 700;
-color: #1a1a1a;
-margin-bottom: 2px;
-}
-
-.notif-text {
-font-size: 12px;
-color: #6b7280;
-line-height: 1.4;
-margin-bottom: 6px;
-}
-
-.notif-time {
-font-size: 11px;
-color: #9ca3af;
-font-weight: 600;
-}
-
-.notif-actions {
-display: flex;
-gap: 8px;
-margin-top: 8px;
-flex-wrap: wrap;
-}
-
-.notif-btn {
-padding: 6px 12px;
-border-radius: 8px;
-font-size: 11px;
-font-weight: 700;
-border: none;
-cursor: pointer;
-font-family: inherit;
-}
-
-.notif-btn.take {
-background: #10b981;
-color: white;
-}
-
-.notif-btn.snooze {
-background: #f3f4f6;
-color: #374151;
-}
-
-/* ====== PROFILE ====== */
-.profile-header {
-text-align: center;
-padding: 20px;
-}
-
-.profile-avatar {
-width: 90px;
-height: 90px;
-border-radius: 50%;
-background: linear-gradient(135deg, #2563eb, #4f8cf7);
-color: white;
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 34px;
-font-weight: 700;
-margin: 0 auto 12px;
-box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
-}
-
-.profile-name {
-font-size: 20px;
-font-weight: 700;
-color: #1a1a1a;
-}
-
-.profile-sub {
-font-size: 13px;
-color: #6b7280;
-margin-top: 2px;
-}
-
-.stats-grid {
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 10px;
-padding: 0 20px 20px;
-}
-
-.stat-card {
-background: white;
-border-radius: 16px;
-padding: 14px 10px;
-text-align: center;
-box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-
-.stat-value {
-font-size: 22px;
-font-weight: 700;
-color: #2563eb;
-}
-
-.stat-label {
-font-size: 10px;
-color: #6b7280;
-margin-top: 2px;
-font-weight: 600;
-}
-
-.menu-list {
-padding: 0 20px;
-}
-
-.menu-item {
-background: white;
-padding: 14px 16px;
-border-radius: 14px;
-margin-bottom: 8px;
-display: flex;
-align-items: center;
-gap: 12px;
-cursor: pointer;
-box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-}
-
-.menu-icon {
-width: 36px;
-height: 36px;
-border-radius: 10px;
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 18px;
-}
-
-.menu-text {
-flex: 1;
-font-size: 14px;
-font-weight: 600;
-color: #1a1a1a;
-}
-
+.notif-title { font-size: 14px; font-weight: 700; color: #1a1a1a; margin-bottom: 2px; }
+.notif-text { font-size: 12px; color: #6b7280; line-height: 1.4; margin-bottom: 6px; }
+.notif-time { font-size: 11px; color: #9ca3af; font-weight: 600; }
+.notif-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.notif-btn { padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; }
+.notif-btn.take { background: #10b981; color: white; }
+.notif-btn.snooze { background: #f3f4f6; color: #374151; }
+.profile-header { text-align: center; padding: 20px; }
+.profile-avatar { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #4f8cf7); color: white; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700; margin: 0 auto 12px; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3); }
+.profile-name { font-size: 20px; font-weight: 700; color: #1a1a1a; }
+.profile-sub { font-size: 13px; color: #6b7280; margin-top: 2px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 20px 20px; }
+.stat-card { background: white; border-radius: 16px; padding: 14px 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.stat-value { font-size: 22px; font-weight: 700; color: #2563eb; }
+.stat-label { font-size: 10px; color: #6b7280; margin-top: 2px; font-weight: 600; }
+.menu-list { padding: 0 20px; }
+.menu-item { background: white; padding: 14px 16px; border-radius: 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.menu-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.menu-text { flex: 1; font-size: 14px; font-weight: 600; color: #1a1a1a; }
 .menu-arrow { color: #9ca3af; font-size: 16px; }
-
-/* ====== TOAST ====== */
-.toast {
-position: absolute;
-top: 60px;
-left: 20px;
-right: 20px;
-background: white;
-border-radius: 14px;
-padding: 12px 16px;
-box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-display: flex;
-align-items: center;
-gap: 10px;
-z-index: 300;
-transform: translateY(-160%);
-transition: transform 0.3s ease;
-border-left: 4px solid #10b981;
-}
-
+.toast { position: absolute; top: 60px; left: 20px; right: 20px; background: white; border-radius: 14px; padding: 12px 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 10px; z-index: 300; transform: translateY(-160%); transition: transform 0.3s ease; border-left: 4px solid #10b981; }
 .toast.show { transform: translateY(0); }
 .toast.warn { border-left-color: #f59e0b; }
 .toast.warn .toast-icon { background: #fef3c7; color: #d97706; }
-
-.toast-icon {
-width: 32px;
-height: 32px;
-border-radius: 50%;
-background: #d1fae5;
-color: #10b981;
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: 700;
-flex-shrink: 0;
-}
-
-.toast-text {
-font-size: 13px;
-font-weight: 600;
-color: #1a1a1a;
-}
-
-/* ====== SCAN ANIMATION ====== */
-.scan-overlay {
-position: absolute;
-inset: 0;
-background: rgba(0,0,0,0.85);
-z-index: 250;
-display: none;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-color: white;
-padding: 40px;
-}
-
+.toast-icon { width: 32px; height: 32px; border-radius: 50%; background: #d1fae5; color: #10b981; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+.toast-text { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+.scan-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.85); z-index: 250; display: none; flex-direction: column; align-items: center; justify-content: center; color: white; padding: 40px; }
 .scan-overlay.active { display: flex; }
-
-.scan-frame {
-width: 240px;
-height: 160px;
-border: 2px solid rgba(255,255,255,0.3);
-border-radius: 16px;
-position: relative;
-margin-bottom: 30px;
-overflow: hidden;
-}
-
-.scan-frame::before,
-.scan-frame::after,
-.scan-frame span::before,
-.scan-frame span::after {
-content: '';
-position: absolute;
-width: 30px;
-height: 30px;
-border: 3px solid #4f8cf7;
-}
-
+.scan-frame { width: 240px; height: 160px; border: 2px solid rgba(255,255,255,0.3); border-radius: 16px; position: relative; margin-bottom: 30px; overflow: hidden; }
+.scan-frame::before, .scan-frame::after, .scan-frame span::before, .scan-frame span::after { content: ''; position: absolute; width: 30px; height: 30px; border: 3px solid #4f8cf7; }
 .scan-frame::before { top: -2px; left: -2px; border-right: none; border-bottom: none; border-radius: 16px 0 0 0; }
 .scan-frame::after { top: -2px; right: -2px; border-left: none; border-bottom: none; border-radius: 0 16px 0 0; }
 .scan-frame span::before { bottom: -2px; left: -2px; border-right: none; border-top: none; border-radius: 0 0 0 16px; }
 .scan-frame span::after { bottom: -2px; right: -2px; border-left: none; border-top: none; border-radius: 0 0 16px 0; }
-
-.scan-line {
-position: absolute;
-left: 0;
-right: 0;
-height: 2px;
-background: linear-gradient(90deg, transparent, #4f8cf7, transparent);
-box-shadow: 0 0 10px #4f8cf7;
-animation: scanMove 2s ease-in-out infinite;
-}
-
-@keyframes scanMove {
-0%, 100% { top: 10%; }
-50% { top: 90%; }
-}
-
-.scan-text {
-font-size: 15px;
-font-weight: 600;
-text-align: center;
-}
-
-.scan-hint {
-font-size: 12px;
-opacity: 0.7;
-margin-top: 6px;
-}
-
-.scan-cancel {
-margin-top: 30px;
-padding: 10px 24px;
-background: rgba(255,255,255,0.15);
-border: 1px solid rgba(255,255,255,0.3);
-color: white;
-border-radius: 20px;
-font-size: 13px;
-font-weight: 600;
-cursor: pointer;
-font-family: inherit;
-}
-
-/* =====================================================
-   ДОБАВЛЕНО: новые компоненты (в той же палитре и стиле)
-   ===================================================== */
-
-/* сегментированный переключатель */
+.scan-line { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #4f8cf7, transparent); box-shadow: 0 0 10px #4f8cf7; animation: scanMove 2s ease-in-out infinite; }
+@keyframes scanMove { 0%, 100% { top: 10%; } 50% { top: 90%; } }
+.scan-text { font-size: 15px; font-weight: 600; text-align: center; }
+.scan-hint { font-size: 12px; opacity: 0.7; margin-top: 6px; }
+.scan-cancel { margin-top: 30px; padding: 10px 24px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: white; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
 .seg { display: flex; margin: 0 20px 14px; background: #e6edfb; border-radius: 14px; padding: 4px; gap: 4px; }
 .seg-btn { flex: 1; text-align: center; padding: 9px 4px; border-radius: 11px; font-size: 12px; font-weight: 700; color: #6b7280; cursor: pointer; }
 .seg-btn.active { background: white; color: #2563eb; box-shadow: 0 2px 6px rgba(30,60,120,0.12); }
-
-/* быстрые действия */
 .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .quick { background: white; border-radius: 16px; padding: 12px 4px; text-align: center; cursor: pointer; box-shadow: 0 2px 8px rgba(30,60,120,0.06); border: 1px solid rgba(0,0,0,0.03); transition: transform 0.2s; }
 .quick:active { transform: scale(0.96); }
 .q-ic { width: 40px; height: 40px; border-radius: 12px; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
 .q-tx { font-size: 11px; font-weight: 700; color: #374151; }
-
-/* подсказка */
 .hint-card { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; border-radius: 16px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; font-size: 12px; color: #1e40af; line-height: 1.45; }
 .hint-card .h-x { margin-left: auto; cursor: pointer; color: #6b7280; padding: 0 2px; }
 .hint-card a { font-weight: 700; cursor: pointer; text-decoration: underline; }
-
-/* информационные строки */
 .info-box { border-radius: 14px; padding: 12px 14px; font-size: 12px; line-height: 1.45; margin-bottom: 14px; }
 .info-box.ok { background: #d1fae5; color: #065f46; }
 .info-box.mid { background: #fef3c7; color: #92400e; }
@@ -956,8 +183,6 @@ font-family: inherit;
 .empty { text-align: center; padding: 28px 20px; color: #6b7280; font-size: 13px; line-height: 1.5; }
 .empty svg { width: 120px; height: 90px; margin-bottom: 8px; }
 .empty b { display: block; color: #1a1a1a; font-size: 15px; margin-bottom: 4px; }
-
-/* аптеки */
 .pharm { display: flex; align-items: center; gap: 12px; background: #f9fafb; border-radius: 14px; padding: 12px; margin-bottom: 8px; }
 .pharm .p-ic { width: 38px; height: 38px; border-radius: 12px; background: #d1fae5; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
 .pharm .p-in { flex: 1; min-width: 0; }
@@ -966,8 +191,6 @@ font-family: inherit;
 .pharm .p-pr { text-align: right; flex-shrink: 0; }
 .pharm .p-pr b { font-size: 14px; color: #1a1a1a; display: block; }
 .pharm .p-pr span { font-size: 10px; font-weight: 700; }
-
-/* показатели здоровья */
 .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 20px; }
 .metric { background: white; border-radius: 18px; padding: 14px; box-shadow: 0 2px 8px rgba(30,60,120,0.06); border: 1px solid rgba(0,0,0,0.03); cursor: pointer; transition: transform 0.2s; min-width: 0; }
 .metric:active { transform: scale(0.97); }
@@ -988,8 +211,6 @@ font-family: inherit;
 .rd-v { font-size: 14px; font-weight: 700; color: #1a1a1a; }
 .rd-t { font-size: 11px; color: #9ca3af; margin-top: 2px; }
 .icon-btn { width: 30px; height: 30px; border-radius: 9px; background: #f3f4f6; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; flex-shrink: 0; }
-
-/* переключатели */
 .sw { position: relative; width: 46px; height: 28px; flex-shrink: 0; }
 .sw input { opacity: 0; width: 0; height: 0; position: absolute; }
 .sw span { position: absolute; inset: 0; background: #d1d5db; border-radius: 20px; transition: 0.2s; cursor: pointer; }
@@ -1000,14 +221,8 @@ font-family: inherit;
 .set-row:last-child { border: none; }
 .set-t { flex: 1; font-size: 14px; font-weight: 600; color: #1a1a1a; }
 .set-s { font-size: 11px; color: #6b7280; font-weight: 500; margin-top: 2px; line-height: 1.35; }
-
-/* пороги */
 .th-row { display: grid; grid-template-columns: 1fr 90px; gap: 10px; align-items: center; margin-bottom: 12px; }
 .th-row .form-input { padding: 10px 12px; text-align: center; }
-.th-l { font-size: 13px; font-weight: 600; color: #1a1a1a; }
-.th-l small { display: block; font-size: 11px; color: #6b7280; font-weight: 500; margin-top: 1px; }
-
-/* аккордеон (заболевания) */
 .acc { background: #f9fafb; border-radius: 14px; margin-bottom: 8px; overflow: hidden; }
 .acc-h { display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 13px; font-weight: 700; color: #1a1a1a; cursor: pointer; }
 .acc-h .menu-arrow { margin-left: auto; transition: transform 0.2s; }
@@ -1020,8 +235,6 @@ font-family: inherit;
 .promo .pr-t { font-size: 14px; font-weight: 700; }
 .promo .pr-s { font-size: 11px; opacity: 0.9; margin-top: 2px; line-height: 1.4; }
 .promo button { background: white; color: #2563eb; border: none; border-radius: 10px; padding: 8px 12px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-
-/* уроки */
 .lesson { background: white; border-radius: 16px; margin-bottom: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
 .lesson-h { display: flex; gap: 12px; align-items: center; padding: 12px; cursor: pointer; }
 .l-thumb { width: 74px; height: 52px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #4f8cf7); display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; flex-shrink: 0; position: relative; }
@@ -1031,21 +244,16 @@ font-family: inherit;
 .lesson-b { display: none; padding: 0 14px 14px 14px; font-size: 12px; color: #374151; line-height: 1.55; }
 .lesson.open .lesson-b { display: block; }
 .lesson-b li { margin-left: 16px; margin-bottom: 3px; }
-
-/* семья */
 .fam { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #f9fafb; margin-bottom: 8px; cursor: pointer; border: 1.5px solid transparent; }
 .fam.cur { background: #dbeafe; border-color: #2563eb; }
 .fam .f-av { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #4f8cf7); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; flex-shrink: 0; }
 .fam .f-n { font-size: 14px; font-weight: 700; color: #1a1a1a; }
 .fam .f-s { font-size: 11px; color: #6b7280; margin-top: 1px; }
-
-/* простой режим для пожилых */
 .simple-panel { display: none; }
 .big-btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px; border-radius: 20px; border: none; font-size: 19px; font-weight: 700; color: white; background: linear-gradient(135deg, #10b981, #34d399); margin-bottom: 12px; box-shadow: 0 8px 20px rgba(16,185,129,0.3); cursor: pointer; text-align: left; }
 .big-btn.blue { background: linear-gradient(135deg, #2563eb, #4f8cf7); box-shadow: 0 8px 20px rgba(37,99,235,0.3); }
 .big-btn .b-ic { font-size: 30px; }
 .big-btn small { display: block; font-size: 13px; font-weight: 600; opacity: 0.92; margin-top: 2px; }
-
 .phone.simple .simple-panel { display: block; }
 .phone.simple .quick-grid, .phone.simple .hint-card { display: none; }
 .phone.simple .med-name { font-size: 19px; white-space: normal; }
@@ -1078,8 +286,6 @@ font-family: inherit;
 .phone.simple .rd-v { font-size: 17px; }
 .phone.simple .acc-h, .phone.simple .l-t { font-size: 16px; }
 .phone.simple .acc-b, .phone.simple .lesson-b, .phone.simple .info-row, .phone.simple .info-box { font-size: 14px; }
-
-/* адаптивность: на реальном телефоне приложение занимает весь экран */
 @media (max-width: 500px) {
   body { padding: 0; display: block; background: #f5f7fb; min-height: 100dvh; }
   .phone { width: 100%; height: 100dvh; border-radius: 0; box-shadow: none; }
@@ -1107,8 +313,6 @@ font-family: inherit;
   </div>
 
   <div class="screen" id="screen">
-
-    <!-- ============ HOME VIEW ============ -->
     <div class="view active" id="view-home">
       <div class="header">
         <div class="header-top">
@@ -1121,22 +325,19 @@ font-family: inherit;
         <div class="progress-card">
           <div class="progress-top">
             <div class="progress-title">Приём на сегодня</div>
-            <div class="progress-count"><span id="taken-count">1</span> из <span id="total-count">5</span></div>
+            <div class="progress-count"><span id="taken-count">0</span> из <span id="total-count">0</span></div>
           </div>
           <div class="progress-bar">
-            <div class="progress-fill" id="progress-fill" style="width: 20%"></div>
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
           </div>
         </div>
       </div>
-
       <div class="section" id="home-hint-wrap" style="padding-bottom:0"></div>
-
       <div class="section simple-panel" id="simple-panel">
         <button class="big-btn" data-act="bigtake"><span class="b-ic">✅</span><span><span id="bigtake-t">Я принял лекарство</span><small id="bigtake-s"></small></span></button>
         <button class="big-btn blue" data-act="measure" data-a="bp"><span class="b-ic">🩺</span><span>Записать давление<small>Нажмите и введите цифры</small></span></button>
         <button class="big-btn blue" data-act="voice"><span class="b-ic">🎤</span><span>Управлять голосом<small>Скажите: «принял», «давление», «лекарства»</small></span></button>
       </div>
-
       <div class="section" style="padding-top:16px">
         <div class="quick-grid">
           <div class="quick" data-act="measure" data-a="bp"><div class="q-ic" style="background:#dbeafe">🩺</div><div class="q-tx">Давление</div></div>
@@ -1145,15 +346,13 @@ font-family: inherit;
           <div class="quick" data-act="share"><div class="q-ic" style="background:#fce7f3">👨‍⚕️</div><div class="q-tx">Врачу</div></div>
         </div>
       </div>
-
       <div class="section">
         <div class="section-header">
-          <div class="section-title" id="today-title">Сегодня, 20 октября</div>
+          <div class="section-title" id="today-title">Сегодня</div>
           <div class="section-link" data-act="go" data-a="meds">Все препараты →</div>
         </div>
         <div id="today-meds"></div>
       </div>
-
       <div class="section">
         <div class="section-header">
           <div class="section-title">Важные уведомления</div>
@@ -1163,11 +362,8 @@ font-family: inherit;
       </div>
     </div>
 
-    <!-- ============ ALL MEDS VIEW ============ -->
     <div class="view" id="view-meds">
-      <div class="page-header">
-        <div class="page-title">Мои препараты</div>
-      </div>
+      <div class="page-header"><div class="page-title">Мои препараты</div></div>
       <div class="seg" id="meds-seg"></div>
       <div class="search-box" id="search-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -1180,16 +376,11 @@ font-family: inherit;
         <div class="chip" data-filter="self">Сам</div>
         <div class="chip" data-filter="paid">Платное</div>
       </div>
-      <div class="section" style="padding-top: 0;">
-        <div id="all-meds-list"></div>
-      </div>
+      <div class="section" style="padding-top: 0;"><div id="all-meds-list"></div></div>
     </div>
 
-    <!-- ============ HEALTH VIEW ============ -->
     <div class="view" id="view-health">
-      <div class="page-header">
-        <div class="page-title">Показатели здоровья</div>
-      </div>
+      <div class="page-header"><div class="page-title">Показатели здоровья</div></div>
       <div class="section" style="padding-top:0"><div class="section-title" style="font-size:14px;margin-bottom:10px">Как вы себя чувствуете?</div></div>
       <div class="mood-row" id="mood-row"></div>
       <div class="section"><div class="section-header" style="margin-bottom:0"><div class="section-title">Мои показатели</div><div class="section-link" data-act="th">Пороги ⚙</div></div></div>
@@ -1199,56 +390,36 @@ font-family: inherit;
         <div class="section-header"><div class="section-title">Журнал измерений</div></div>
         <div id="readings-list"></div>
       </div>
-      <div class="promo" data-act="kbopen-list" style="cursor:pointer">
+      <div class="promo" data-act="go" data-a="kb" style="cursor:pointer">
         <div style="font-size:30px">📚</div>
         <div style="flex:1"><div class="pr-t">База знаний о заболеваниях</div><div class="pr-s">Симптомы, диагностика, лечение и советы под ваш профиль</div></div>
         <button data-act="go" data-a="kb">Открыть</button>
       </div>
     </div>
 
-    <!-- ============ NOTIFICATIONS VIEW ============ -->
     <div class="view" id="view-notifs">
-      <div class="page-header">
-        <div class="page-title">Уведомления</div>
-      </div>
+      <div class="page-header"><div class="page-title">Уведомления</div></div>
       <div id="notifs-list"></div>
     </div>
 
-    <!-- ============ PROFILE VIEW ============ -->
     <div class="view" id="view-profile">
       <div class="profile-header">
         <div class="profile-avatar" id="p-avatar">АП</div>
         <div class="profile-name" id="p-name">Анна Петрова</div>
         <div class="profile-sub" id="p-sub">42 года • Москва</div>
       </div>
-
       <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-value" id="stat-total">6</div>
-          <div class="stat-label">Препаратов</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="stat-adherence">94%</div>
-          <div class="stat-label">Соблюдение</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="stat-streak">12</div>
-          <div class="stat-label">Дней подряд</div>
-        </div>
+        <div class="stat-card"><div class="stat-value" id="stat-total">0</div><div class="stat-label">Препаратов</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-adherence">—</div><div class="stat-label">Соблюдение</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-streak">0</div><div class="stat-label">Дней подряд</div></div>
       </div>
-
       <div class="promo" id="promo-box"></div>
-
       <div class="menu-list" id="profile-menu"></div>
       <div class="disclaimer" style="padding-bottom:10px">МедДневник не заменяет врача и не даёт медицинских рекомендаций: приложение лишь подсвечивает возможные риски. Решение об изменении терапии принимает только лечащий врач.</div>
     </div>
 
-    <!-- ============ HISTORY VIEW ============ -->
     <div class="view" id="view-history">
-      <div class="page-header">
-        <div class="back-btn" data-act="back">‹</div>
-        <div class="page-title">История изменений</div>
-      </div>
+      <div class="page-header"><div class="back-btn" data-act="back">‹</div><div class="page-title">История изменений</div></div>
       <div class="filter-chips" id="log-chips">
         <div class="chip active" data-log="all">Все</div>
         <div class="chip" data-log="med">Препараты</div>
@@ -1259,7 +430,6 @@ font-family: inherit;
       <div class="section" style="padding-top:0"><div id="history-list"></div></div>
     </div>
 
-    <!-- ============ KNOWLEDGE BASE VIEW ============ -->
     <div class="view" id="view-kb">
       <div class="page-header">
         <div class="back-btn" data-act="back">‹</div>
@@ -1269,50 +439,31 @@ font-family: inherit;
       <div class="search-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" placeholder="Поиск заболевания..." id="kb-search"></div>
       <div class="section" style="padding-top:0"><div id="kb-list"></div></div>
     </div>
-
   </div>
 
   <button class="add-fab" id="add-fab">+</button>
 
   <div class="bottom-nav">
-    <div class="nav-item active" data-view="home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
-      <div class="nav-label">Главная</div>
-    </div>
-    <div class="nav-item" data-view="meds">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
-      <div class="nav-label">Препараты</div>
-    </div>
-    <div class="nav-item" data-view="health">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-      <div class="nav-label">Здоровье</div>
-    </div>
-    <div class="nav-item" data-view="notifs">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-      <div class="nav-label">Уведомления</div>
-      <div class="nav-badge" id="notif-badge">3</div>
-    </div>
-    <div class="nav-item" data-view="profile">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <div class="nav-label">Профиль</div>
-    </div>
+    <div class="nav-item active" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><div class="nav-label">Главная</div></div>
+    <div class="nav-item" data-view="meds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg><div class="nav-label">Препараты</div></div>
+    <div class="nav-item" data-view="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><div class="nav-label">Здоровье</div></div>
+    <div class="nav-item" data-view="notifs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><div class="nav-label">Уведомления</div><div class="nav-badge" id="notif-badge">0</div></div>
+    <div class="nav-item" data-view="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div class="nav-label">Профиль</div></div>
   </div>
 
   <div class="modal-overlay" id="modal"><div class="modal" id="modal-body"></div></div>
-
   <div class="scan-overlay" id="scan">
     <div class="scan-frame"><span></span><div class="scan-line"></div></div>
     <div class="scan-text">Распознаю упаковку…</div>
     <div class="scan-hint">Ищу название, дозировку и форму выпуска</div>
     <button class="scan-cancel" data-act="scancancel">Отмена</button>
   </div>
-
   <div class="toast" id="toast"><div class="toast-icon" id="toast-icon">✓</div><div class="toast-text" id="toast-text"></div></div>
   <input type="file" id="scan-file" accept="image/*" capture="environment" hidden>
 </div>
 
 <script>
-/* ====================== УТИЛИТЫ ====================== */
+/* ============ УТИЛИТЫ ============ */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2, '0');
@@ -1333,7 +484,7 @@ const ini = n => n.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpp
 const num = v => parseFloat(String(v).replace(',', '.'));
 const localDT = ts => { const d = new Date(ts); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 
-/* ====================== СПРАВОЧНИК ПРЕПАРАТОВ (по мотивам РЛС) ====================== */
+/* ============ СПРАВОЧНИК ============ */
 const CAT = [];
 const D = (name, inn, form, dose, group, tags, alc, an, price) =>
   CAT.push({ id: 'c' + (CAT.length + 1), name, inn, form, dose, group, tags: tags ? tags.split(' ') : [], alc, an, price });
@@ -1394,12 +545,10 @@ const catById = id => CAT.find(c => c.id === id);
 function fcls(f) { f = (f || '').toLowerCase(); return /инъек/.test(f) ? 'injection' : /капл|аэрозол|сироп|раствор|порошок|спрей/.test(f) ? 'drop' : /капсул/.test(f) ? 'capsule' : 'pill'; }
 const FIC = { pill: '💊', capsule: '💊', drop: '💧', injection: '💉' };
 const ALCL = ['🍷 С осторожностью', '🍷 Нежелательно', '🍷 Нельзя'];
-const ALCT = ['Существенного влияния не описано, но на время лечения лучше воздержаться.', 'Нежелательно: алкоголь может усилить побочные эффекты и снизить эффект лечения.', 'Нельзя: опасное сочетание с алкоголем.'];
 const ALCB = ['risk-low', 'risk-mid', 'risk-high'];
 const ALCI = ['ok', 'mid', 'high'];
 
-/* ====================== ПРАВИЛА ВЗАИМОДЕЙСТВИЙ (демо-база) ====================== */
-// [тег A, тег B, уровень 1-3, эффект, факторы, что обсудить с врачом]
+/* ============ ПРАВИЛА ============ */
 const RULES = [
  ['vka','nsaid',3,'Резко возрастает риск кровотечений, в том числе из желудка и кишечника.','gi','Спросите врача о безопасном обезболивающем и контроле МНО.'],
  ['vka','asa',3,'Усиливается антикоагулянтный эффект, повышается риск кровотечений.','gi','Сочетание возможно только по назначению врача; уточните, нужен ли контроль МНО.'],
@@ -1455,11 +604,7 @@ const RULES = [
  ['apap','metamizole',1,'Дублирование обезболивающих, нагрузка на печень.','liver','Не превышайте суточную дозу.'],
  ['loop','kspare',1,'Распространённая комбинация; нужен контроль калия.','renal','Контролируйте калий по назначению врача.']
 ];
-const LVL = {
-  3: ['urgent', 'alert', '⛔', 'Высокий риск', 'risk-high'],
-  2: ['warning', 'warn', '⚠️', 'Средний риск', 'risk-mid'],
-  1: ['', 'remind', 'ℹ️', 'Низкий риск', 'risk-low']
-};
+const LVL = { 3: ['urgent','alert','⛔','Высокий риск','risk-high'], 2: ['warning','warn','⚠️','Средний риск','risk-mid'], 1: ['','remind','ℹ️','Низкий риск','risk-low'] };
 
 function analyze(meds, p) {
   const out = [], c = p.ctx;
@@ -1469,14 +614,11 @@ function analyze(meds, p) {
       if (!((a.tags.includes(r[0]) && b.tags.includes(r[1])) || (a.tags.includes(r[1]) && b.tags.includes(r[0])))) return;
       let lvl = r[2];
       const why = [a.name + ' ' + a.dose + ' (' + a.group + ') + ' + b.name + ' ' + b.dose + ' (' + b.group + ')'];
-      if (r[4].includes('renal')) {
-        if (c.kidney) { lvl++; why.push('В профиле указана сниженная функция почек — риск выше.'); }
-        else if (lvl === 2) { lvl--; why.push('Функция почек в норме — при коротком курсе риск ниже.'); }
-      }
+      if (r[4].includes('renal')) { if (c.kidney) { lvl++; why.push('В профиле указана сниженная функция почек — риск выше.'); } else if (lvl === 2) { lvl--; why.push('Функция почек в норме — при коротком курсе риск ниже.'); } }
       if (r[4].includes('gi') && (c.ulcer || c.age >= 65)) { lvl++; why.push(c.ulcer ? 'Есть язва/гастрит — риск кровотечения выше.' : 'Возраст 65+ повышает риск кровотечений из ЖКТ.'); }
       if (r[4].includes('liver') && c.liver) { lvl++; why.push('В профиле указано нарушение функции печени.'); }
       if (r[4].includes('asthma') && c.asthma) { lvl++; why.push('В профиле указана бронхиальная астма.'); }
-      why.push('Эффект зависит от доз и длительности приёма. База — демонстрационная, составлена по инструкциям и справочникам.');
+      why.push('Эффект зависит от доз и длительности приёма. База — демонстрационная.');
       lvl = Math.max(1, Math.min(3, lvl));
       const k = [a.id, b.id].sort().join('~') + '#' + ri;
       out.push({ k, type: 'pair', lvl, title: a.name + ' + ' + b.name, effect: r[3], ask: r[5], why, ids: [a.id, b.id], dis: !!p.dismissed[k] });
@@ -1505,22 +647,14 @@ function analyze(meds, p) {
   return out.sort((x, y) => y.lvl - x.lvl);
 }
 
-/* ====================== ДАННЫЕ И СОСТОЯНИЕ ====================== */
+/* ============ ДАННЫЕ ============ */
 const DEF_TH = () => ({ bp: [90, 60, 140, 90], pulse: [55, 100], temp: [36, 37.5], glucose: [3.9, 6.1] });
 const CL = { bp: [90, 60, 139, 89], pulse: [60, 100], temp: [36, 37.2], glucose: [3.9, 6.0] };
-const MT = {
-  bp: { n: 'Давление', ic: '🩺', u: 'мм рт. ст.' },
-  pulse: { n: 'Пульс', ic: '💓', u: 'уд/мин' },
-  temp: { n: 'Температура', ic: '🌡️', u: '°C' },
-  glucose: { n: 'Глюкоза', ic: '🩸', u: 'ммоль/л' },
-  weight: { n: 'Вес', ic: '⚖️', u: 'кг' },
-  height: { n: 'Рост', ic: '📏', u: 'см' }
-};
+const MT = { bp: { n: 'Давление', ic: '🩺', u: 'мм рт. ст.' }, pulse: { n: 'Пульс', ic: '💓', u: 'уд/мин' }, temp: { n: 'Температура', ic: '🌡️', u: '°C' }, glucose: { n: 'Глюкоза', ic: '🩸', u: 'ммоль/л' }, weight: { n: 'Вес', ic: '⚖️', u: 'кг' }, height: { n: 'Рост', ic: '📏', u: 'см' } };
 
-function medFromCat(c, o) {
-  return Object.assign({ id: nid(), cid: c.id, name: c.name, inn: c.inn, form: c.form, dose: c.dose, freq: '', times: [], by: 'doctor', paid: false, tags: c.tags, alc: c.alc, an: c.an, group: c.group, taken: {} }, o || {});
-}
+function medFromCat(c, o) { return Object.assign({ id: nid(), cid: c.id, name: c.name, inn: c.inn, form: c.form, dose: c.dose, freq: '', times: [], by: 'doctor', paid: false, tags: c.tags, alc: c.alc, an: c.an, group: c.group, taken: {} }, o || {}); }
 const byName = n => CAT.find(c => c.name === n);
+
 function seed() {
   const R = (type, v1, v2, d, h, m) => ({ id: nid(), type, v1, v2, ts: ago(d, h, m), note: '' });
   const anna = {
@@ -1538,18 +672,16 @@ function seed() {
     ],
     readings: [], log: []
   };
-  [[132, 84], [138, 88], [129, 82], [146, 93], [135, 86], [142, 91], [128, 82]].forEach((v, i) => anna.readings.push(R('bp', v[0], v[1], 6 - i, 8, 10)));
-  [72, 75, 70, 78, 74, 71, 73].forEach((v, i) => anna.readings.push(R('pulse', v, 0, 6 - i, 8, 12)));
-  [[3, 36.7], [0, 36.6]].forEach(v => anna.readings.push(R('temp', v[1], 0, v[0], 7, 41)));
-  [[5, 5.2], [2, 5.4], [0, 5.1]].forEach(v => anna.readings.push(R('glucose', v[1], 0, v[0], 7, 30)));
-  [[6, 68.6], [4, 68.4], [2, 68.1], [0, 67.9]].forEach(v => anna.readings.push(R('weight', v[1], 0, v[0], 7, 50)));
-  anna.readings.push(R('height', 168, 0, 6, 7, 50));
+  [[132,84],[138,88],[129,82],[146,93],[135,86],[142,91],[128,82]].forEach((v,i)=>anna.readings.push(R('bp',v[0],v[1],6-i,8,10)));
+  [72,75,70,78,74,71,73].forEach((v,i)=>anna.readings.push(R('pulse',v,0,6-i,8,12)));
+  [[3,36.7],[0,36.6]].forEach(v=>anna.readings.push(R('temp',v[1],0,v[0],7,41)));
+  [[5,5.2],[2,5.4],[0,5.1]].forEach(v=>anna.readings.push(R('glucose',v[1],0,v[0],7,30)));
+  [[6,68.6],[4,68.4],[2,68.1],[0,67.9]].forEach(v=>anna.readings.push(R('weight',v[1],0,v[0],7,50)));
+  anna.readings.push(R('height',168,0,6,7,50));
   anna.log = [
-    { ts: ago(0, 8, 3), kind: 'dose', text: 'Отмечен приём: Эналаприл 10 мг (08:00)' },
-    { ts: ago(1, 21, 10), kind: 'dose', text: 'Отмечен приём: Аторвастатин 20 мг (21:00)' },
-    { ts: ago(1, 7, 45), kind: 'health', text: 'Давление: 142/91 мм рт. ст. — выше клинической нормы' },
-    { ts: ago(6, 18, 20), kind: 'med', text: 'Добавлен препарат: Нурофен 200 мг (по необходимости)' },
-    { ts: ago(14, 10, 0), kind: 'med', text: 'Изменена дозировка: Эналаприл 5 мг → 10 мг' }
+    { ts: ago(0,8,3), kind: 'dose', text: 'Отмечен приём: Эналаприл 10 мг (08:00)' },
+    { ts: ago(1,21,10), kind: 'dose', text: 'Отмечен приём: Аторвастатин 20 мг (21:00)' },
+    { ts: ago(1,7,45), kind: 'health', text: 'Давление: 142/91 мм рт. ст. — выше клинической нормы' }
   ];
 
   const petr = {
@@ -1563,18 +695,18 @@ function seed() {
       medFromCat(byName('Аспирин Кардио'), { freq: '1 раз/день', times: ['13:00'] }),
       medFromCat(byName('Вольтарен'), { freq: 'по необходимости', by: 'self' })
     ],
-    readings: [], log: [{ ts: ago(2, 9, 0), kind: 'med', text: 'Добавлен препарат: Вольтарен 50 мг (по необходимости)' }]
+    readings: [], log: []
   };
-  [[152, 96], [148, 93], [144, 90]].forEach((v, i) => petr.readings.push(R('bp', v[0], v[1], 2 - i, 8, 30)));
-  [[2, 7.2], [0, 7.9]].forEach(v => petr.readings.push(R('glucose', v[1], 0, v[0], 7, 20)));
-  petr.readings.push(R('weight', 84.5, 0, 1, 8, 0), R('height', 174, 0, 30, 8, 0));
+  [[152,96],[148,93],[144,90]].forEach((v,i)=>petr.readings.push(R('bp',v[0],v[1],2-i,8,30)));
+  [[2,7.2],[0,7.9]].forEach(v=>petr.readings.push(R('glucose',v[1],0,v[0],7,20)));
+  petr.readings.push(R('weight',84.5,0,1,8,0), R('height',174,0,30,8,0));
 
   const masha = {
     id: 'p3', name: 'Маша Петрова', rel: 'Дочь', age: 6, city: 'Москва', day: dayKey(),
     ctx: { age: 6, allergies: [] }, th: DEF_TH(), dismissed: {}, snoozed: {}, base: { t: 0, n: 0 }, streak: 0, mood: null,
     doctors: [{ n: 'Белова Т. С.', s: 'Педиатр', c: 'Детская поликлиника №3', paid: false }],
     meds: [medFromCat(byName('Аквадетрим'), { freq: '1 раз/день', dose: '1 капля', times: ['09:00'] })],
-    readings: [R('temp', 36.8, 0, 0, 8, 0), R('weight', 21, 0, 3, 8, 0), R('height', 118, 0, 3, 8, 0)],
+    readings: [R('temp',36.8,0,0,8,0), R('weight',21,0,3,8,0), R('height',118,0,3,8,0)],
     log: []
   };
   return { profiles: [anna, petr, masha], cur: 'p1', set: { remind: true, missed: true, inter: true, alc: true, lead: 15, simple: false, premium: false, hint: true } };
@@ -1588,69 +720,29 @@ const P = () => S.profiles.find(p => p.id === S.cur) || S.profiles[0];
 function rollDay() { S.profiles.forEach(p => { if (p.day !== dayKey()) { p.meds.forEach(m => m.taken = {}); p.day = dayKey(); } }); }
 function logEv(kind, text) { P().log.unshift({ ts: Date.now(), kind, text }); }
 
-/* ====================== ВЫЧИСЛЕНИЯ ====================== */
+/* ============ ВЫЧИСЛЕНИЯ ============ */
 function doses(p) { const a = []; p.meds.forEach(m => m.times.forEach(t => a.push({ m, t, min: toMin(t) }))); return a.sort((x, y) => x.min - y.min); }
-function dstat(d) {
-  if (d.m.taken[d.t]) return ['taken', 'Принято'];
-  const df = d.min - nowMin();
-  if (df < -30) return ['missed', 'Пропущено'];
-  if (df <= 30) return ['now', 'Сейчас'];
-  return ['upcoming', 'Ожидается'];
-}
+function dstat(d) { if (d.m.taken[d.t]) return ['taken','Принято']; const df = d.min - nowMin(); if (df < -30) return ['missed','Пропущено']; if (df <= 30) return ['now','Сейчас']; return ['upcoming','Ожидается']; }
 function nextDose(p) { const ds = doses(p).filter(d => !d.m.taken[d.t]); const n = nowMin(); return ds.find(d => d.min >= n - 30) || ds[0] || null; }
 function riskMap(p) { const m = {}; analyze(p.meds, p).filter(a => !a.dis).forEach(a => a.ids.forEach(id => { m[id] = Math.max(m[id] || 0, a.lvl); })); return m; }
 function readingsOf(p, key) { return p.readings.filter(r => key.startsWith('c:') ? (r.type === 'custom' && r.cname === key.slice(2)) : r.type === key).sort((a, b) => a.ts - b.ts); }
-function band(r, a) {
-  if (r.type === 'bp') return (r.v1 > a[2] || r.v2 > a[3]) ? 1 : (r.v1 < a[0] || r.v2 < a[1]) ? -1 : 0;
-  return r.v1 < a[0] ? -1 : r.v1 > a[1] ? 1 : 0;
-}
-function evalR(r, p) {
-  if (!CL[r.type]) return { s: 'ok', t: 'Записано' };
-  const pb = band(r, p.th[r.type]), cb = band(r, CL[r.type]);
-  if (pb) return { s: 'alert', t: pb > 0 ? 'Выше вашей нормы' : 'Ниже вашей нормы' };
-  if (cb) return { s: 'info', t: cb > 0 ? 'Выше клинической нормы' : 'Ниже клинической нормы' };
-  return { s: 'ok', t: 'В норме' };
-}
+function band(r, a) { if (r.type === 'bp') return (r.v1 > a[2] || r.v2 > a[3]) ? 1 : (r.v1 < a[0] || r.v2 < a[1]) ? -1 : 0; return r.v1 < a[0] ? -1 : r.v1 > a[1] ? 1 : 0; }
+function evalR(r, p) { if (!CL[r.type]) return { s: 'ok', t: 'Записано' }; const pb = band(r, p.th[r.type]), cb = band(r, CL[r.type]); if (pb) return { s: 'alert', t: pb > 0 ? 'Выше вашей нормы' : 'Ниже вашей нормы' }; if (cb) return { s: 'info', t: cb > 0 ? 'Выше клинической нормы' : 'Ниже клинической нормы' }; return { s: 'ok', t: 'В норме' }; }
 const stCls = { ok: 'risk-low', info: 'risk-mid', alert: 'risk-high' };
 const fv = r => r.type === 'bp' ? r.v1 + '/' + r.v2 : String(r.v1).replace('.', ',');
-function bmi(p) {
-  const w = readingsOf(p, 'weight').pop(), h = readingsOf(p, 'height').pop();
-  if (!w || !h) return null;
-  const v = w.v1 / Math.pow(h.v1 / 100, 2);
-  return { v: v.toFixed(1), t: v < 18.5 ? 'Дефицит массы' : v < 25 ? 'Норма' : v < 30 ? 'Избыточная масса' : 'Ожирение', s: v >= 18.5 && v < 25 ? 'ok' : 'info' };
-}
-function adherence(p) {
-  const ds = doses(p), n = nowMin(), tk = ds.filter(d => d.m.taken[d.t]).length, due = ds.filter(d => d.min <= n).length;
-  const den = p.base.n + Math.max(due, tk);
-  return den ? Math.round((p.base.t + tk) / den * 100) : null;
-}
+function bmi(p) { const w = readingsOf(p, 'weight').pop(), h = readingsOf(p, 'height').pop(); if (!w || !h) return null; const v = w.v1 / Math.pow(h.v1 / 100, 2); return { v: v.toFixed(1), t: v < 18.5 ? 'Дефицит массы' : v < 25 ? 'Норма' : v < 30 ? 'Избыточная масса' : 'Ожирение', s: v >= 18.5 && v < 25 ? 'ok' : 'info' }; }
+function adherence(p) { const ds = doses(p), n = nowMin(), tk = ds.filter(d => d.m.taken[d.t]).length, due = ds.filter(d => d.min <= n).length; const den = p.base.n + Math.max(due, tk); return den ? Math.round((p.base.t + tk) / den * 100) : null; }
 
-/* ====================== ОТРИСОВКА ====================== */
-const BY = { doctor: ['doctor', '👨‍⚕️ Терапевт'], specialist: ['specialist', '🫀 Специалист'], self: ['self', '💊 Сам(а)'] };
-function badges(m, rk) {
-  let h = '<span class="badge ' + BY[m.by][0] + '">' + BY[m.by][1] + '</span>';
-  if (m.paid) h += '<span class="badge paid">💳 Платное</span>';
-  const l = rk && rk[m.id];
-  if (l >= 2) h += '<span class="badge ' + LVL[l][4] + '">⚠ ' + (l === 3 ? 'высокий' : 'средний') + ' риск</span>';
-  return h;
-}
-function medCard(m, d, rk) {
-  const c = fcls(m.form), st = d ? dstat(d) : null;
-  return '<div class="med-card" data-act="card" data-id="' + m.id + '"><div class="med-icon ' + c + '">' + FIC[c] + '</div><div class="med-info"><div class="med-name">' + esc(m.name) + '</div><div class="med-details">' + esc(m.dose) + ' • ' + esc(m.freq) + '</div><div class="med-meta">' + badges(m, rk) + '</div></div>' +
-    (d ? '<div class="med-time"><div class="time-text">' + d.t + '</div><div class="time-status ' + st[0] + '">' + st[1] + '</div></div><div class="check-btn ' + (m.taken[d.t] ? 'taken' : '') + '" data-act="take" data-id="' + m.id + '" data-t="' + d.t + '"></div>' : '<div class="menu-arrow">›</div>') + '</div>';
-}
-function catCard(c) {
-  const k = fcls(c.form);
-  return '<div class="med-card" data-act="cat" data-id="' + c.id + '"><div class="med-icon ' + k + '">' + FIC[k] + '</div><div class="med-info"><div class="med-name">' + esc(c.name) + '</div><div class="med-details">' + esc(c.inn) + ' • ' + esc(c.form) + ' ' + esc(c.dose) + '</div><div class="med-meta"><span class="badge self">' + esc(c.group) + '</span><span class="badge ' + ALCB[c.alc] + '">' + ALCL[c.alc] + '</span></div></div><div class="check-btn plus" data-act="addcat" data-id="' + c.id + '">+</div></div>';
-}
+/* ============ ОТРИСОВКА ============ */
+const BY = { doctor: ['doctor','👨‍⚕️ Терапевт'], specialist: ['specialist','🫀 Специалист'], self: ['self','💊 Сам(а)'] };
+function badges(m, rk) { let h = '<span class="badge ' + BY[m.by][0] + '">' + BY[m.by][1] + '</span>'; if (m.paid) h += '<span class="badge paid">💳 Платное</span>'; const l = rk && rk[m.id]; if (l >= 2) h += '<span class="badge ' + LVL[l][4] + '">⚠ ' + (l === 3 ? 'высокий' : 'средний') + ' риск</span>'; return h; }
+function medCard(m, d, rk) { const c = fcls(m.form), st = d ? dstat(d) : null; return '<div class="med-card" data-act="card" data-id="' + m.id + '"><div class="med-icon ' + c + '">' + FIC[c] + '</div><div class="med-info"><div class="med-name">' + esc(m.name) + '</div><div class="med-details">' + esc(m.dose) + ' • ' + esc(m.freq) + '</div><div class="med-meta">' + badges(m, rk) + '</div></div>' + (d ? '<div class="med-time"><div class="time-text">' + d.t + '</div><div class="time-status ' + st[0] + '">' + st[1] + '</div></div><div class="check-btn ' + (m.taken[d.t] ? 'taken' : '') + '" data-act="take" data-id="' + m.id + '" data-t="' + d.t + '"></div>' : '<div class="menu-arrow">›</div>') + '</div>'; }
+function catCard(c) { const k = fcls(c.form); return '<div class="med-card" data-act="cat" data-id="' + c.id + '"><div class="med-icon ' + k + '">' + FIC[k] + '</div><div class="med-info"><div class="med-name">' + esc(c.name) + '</div><div class="med-details">' + esc(c.inn) + ' • ' + esc(c.form) + ' ' + esc(c.dose) + '</div><div class="med-meta"><span class="badge self">' + esc(c.group) + '</span><span class="badge ' + ALCB[c.alc] + '">' + ALCL[c.alc] + '</span></div></div><div class="check-btn plus" data-act="addcat" data-id="' + c.id + '">+</div></div>'; }
 const empty = (t, s) => '<div class="empty"><svg viewBox="0 0 120 90" fill="none"><rect x="14" y="30" width="92" height="46" rx="14" fill="#dbeafe"/><rect x="26" y="18" width="68" height="46" rx="14" fill="#bfdbfe"/><rect x="38" y="6" width="44" height="46" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/><path d="M60 20v18M51 29h18" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/></svg><b>' + t + '</b>' + s + '</div>';
 
 function riskCard(a, margin) {
   const L = LVL[a.lvl];
-  return '<div class="notif-card ' + L[0] + (a.dis ? ' dis' : '') + '" style="' + (margin ? 'margin:0 0 10px' : '') + '"><div class="notif-icon ' + L[1] + '">' + L[2] + '</div><div class="notif-content"><div class="notif-title">' + esc(a.title) + '</div><span class="badge ' + L[4] + '">' + L[3] + (a.dis ? ' • учтено врачом' : '') + '</span>' +
-    '<div class="notif-text" style="margin-top:6px">' + esc(a.effect) + '</div>' +
-    '<div class="why" hidden><div class="info-box blue" style="margin:0 0 8px"><b>Почему сработало:</b><br>' + a.why.map(esc).join('<br>') + '<br><b>Что обсудить с врачом:</b> ' + esc(a.ask) + '</div></div>' +
-    '<div class="notif-actions"><button class="notif-btn snooze" data-act="why">Почему?</button>' + (a.dis ? '<button class="notif-btn snooze" data-act="undo" data-k="' + esc(a.k) + '">Вернуть</button>' : '<button class="notif-btn snooze" data-act="ok" data-k="' + esc(a.k) + '">Врач знает</button>') + '</div></div></div>';
+  return '<div class="notif-card ' + L[0] + (a.dis ? ' dis' : '') + '" style="' + (margin ? 'margin:0 0 10px' : '') + '"><div class="notif-icon ' + L[1] + '">' + L[2] + '</div><div class="notif-content"><div class="notif-title">' + esc(a.title) + '</div><span class="badge ' + L[4] + '">' + L[3] + (a.dis ? ' • учтено врачом' : '') + '</span><div class="notif-text" style="margin-top:6px">' + esc(a.effect) + '</div><div class="why" hidden><div class="info-box blue" style="margin:0 0 8px"><b>Почему сработало:</b><br>' + a.why.map(esc).join('<br>') + '<br><b>Что обсудить с врачом:</b> ' + esc(a.ask) + '</div></div><div class="notif-actions"><button class="notif-btn snooze" data-act="why">Почему?</button>' + (a.dis ? '<button class="notif-btn snooze" data-act="undo" data-k="' + esc(a.k) + '">Вернуть</button>' : '<button class="notif-btn snooze" data-act="ok" data-k="' + esc(a.k) + '">Врач знает</button>') + '</div></div></div>';
 }
 
 function renderHome() {
@@ -1663,7 +755,7 @@ function renderHome() {
   const d = new Date(); $('#today-title').textContent = 'Сегодня, ' + d.getDate() + ' ' + MONF[d.getMonth()];
   const rk = riskMap(p);
   $('#today-meds').innerHTML = ds.length ? ds.map(x => medCard(x.m, x, rk)).join('') : empty('Нет запланированных приёмов', 'Нажмите «+», чтобы добавить препарат');
-  const nt = buildNotifs(p).filter(n => n.kind !== 'remind' || true).slice(0, 3);
+  const nt = buildNotifs(p).slice(0, 3);
   $('#home-alerts').innerHTML = nt.length ? nt.map(n => notifHTML(n, true)).join('') : '<div class="empty" style="padding:14px"><b>Всё спокойно</b>Важных уведомлений нет</div>';
   $('#home-hint-wrap').innerHTML = S.set.hint ? '<div class="hint-card"><div style="font-size:18px">💡</div><div>Нажмите <b>«+»</b>, чтобы добавить препарат — можно сфотографировать упаковку. <a data-act="lessons">Все уроки</a></div><span class="h-x" data-act="hintx">✕</span></div>' : '';
   const nx = nextDose(p);
@@ -1674,7 +766,7 @@ function renderHome() {
 let mt = 'mine', mf = 'all', mq = '';
 function renderMeds() {
   const p = P();
-  $('#meds-seg').innerHTML = [['mine', 'Мои'], ['cat', 'Справочник'], ['compat', 'Совместимость']].map(x => '<div class="seg-btn ' + (mt === x[0] ? 'active' : '') + '" data-act="mtab" data-a="' + x[0] + '">' + x[1] + '</div>').join('');
+  $('#meds-seg').innerHTML = [['mine','Мои'],['cat','Справочник'],['compat','Совместимость']].map(x => '<div class="seg-btn ' + (mt === x[0] ? 'active' : '') + '" data-act="mtab" data-a="' + x[0] + '">' + x[1] + '</div>').join('');
   $('#search-wrap').style.display = mt === 'compat' ? 'none' : 'flex';
   $('#filter-chips').style.display = mt === 'mine' ? 'flex' : 'none';
   $('#search-input').placeholder = mt === 'cat' ? 'Поиск по справочнику (' + CAT.length + ' препаратов)...' : 'Поиск препарата...';
@@ -1694,14 +786,11 @@ function compatHTML(p) {
   const alcM = p.meds.filter(m => m.alc !== undefined).sort((a, b) => b.alc - a.alc);
   return '<div class="stats-grid" style="padding:0 0 14px"><div class="stat-card"><div class="stat-value" style="color:#ef4444">' + cnt(3) + '</div><div class="stat-label">Высокий риск</div></div><div class="stat-card"><div class="stat-value" style="color:#f59e0b">' + cnt(2) + '</div><div class="stat-label">Средний</div></div><div class="stat-card"><div class="stat-value" style="color:#10b981">' + cnt(1) + '</div><div class="stat-label">Низкий</div></div></div>' +
     '<div class="info-box blue"><b>Проверить новый препарат до приёма</b><div style="display:flex;gap:8px;margin-top:8px"><input class="form-input" id="cand-in" list="cat-list" placeholder="Название препарата" style="flex:1;padding:10px 12px" autocomplete="off"><button class="notif-btn take" style="padding:0 16px;border-radius:12px;font-size:12px" data-act="cand">Проверить</button></div><div id="cand-res" style="margin-top:10px"></div></div>' +
-    '<div class="sub-title">Выявленные риски</div>' +
-    (act.length ? act.map(a => riskCard(a, true)).join('') : '<div class="info-box ok">✅ Значимых взаимодействий в вашем списке не найдено.</div>') +
+    '<div class="sub-title">Выявленные риски</div>' + (act.length ? act.map(a => riskCard(a, true)).join('') : '<div class="info-box ok">✅ Значимых взаимодействий в вашем списке не найдено.</div>') +
     (dis.length ? '<div class="sub-title" style="margin-top:14px">Учтено врачом</div>' + dis.map(a => riskCard(a, true)).join('') : '') +
-    '<div class="sub-title" style="margin-top:14px">🍷 Алкоголь и ваши препараты</div>' +
-    (alcM.length ? alcM.map(m => '<div class="info-box ' + ALCI[m.alc] + '" style="margin-bottom:8px"><b>' + esc(m.name) + '</b> — ' + ALCL[m.alc].slice(3).toLowerCase() + '.' + (m.an ? '<br>' + esc(m.an) : '') + '</div>').join('') : '<div class="empty">Добавьте препараты, чтобы увидеть сочетаемость с алкоголем</div>') +
+    '<div class="sub-title" style="margin-top:14px">🍷 Алкоголь и ваши препараты</div>' + (alcM.length ? alcM.map(m => '<div class="info-box ' + ALCI[m.alc] + '" style="margin-bottom:8px"><b>' + esc(m.name) + '</b> — ' + ALCL[m.alc].slice(3).toLowerCase() + '.' + (m.an ? '<br>' + esc(m.an) : '') + '</div>').join('') : '<div class="empty">Добавьте препараты, чтобы увидеть сочетаемость с алкоголем</div>') +
     '<div class="disclaimer">Приложение лишь подсвечивает возможные риски. Решение о корректировке терапии принимает только врач.</div>';
 }
-
 function sparkSVG(vals) {
   if (vals.length < 2) return '<svg class="spark" viewBox="0 0 100 30"><line x1="0" y1="15" x2="100" y2="15" stroke="#dbeafe" stroke-width="2" stroke-dasharray="3 4"/></svg>';
   const mn = Math.min(...vals), mx = Math.max(...vals), rg = (mx - mn) || 1;
@@ -1710,16 +799,14 @@ function sparkSVG(vals) {
 }
 function renderHealth() {
   const p = P();
-  const MOODS = [['😀', 'Хорошо'], ['🙂', 'Нормально'], ['😕', 'Плохо'], ['🤒', 'Болею']];
+  const MOODS = [['😀','Хорошо'],['🙂','Нормально'],['😕','Плохо'],['🤒','Болею']];
   $('#mood-row').innerHTML = MOODS.map((m, i) => '<div class="mood ' + (p.mood && p.mood.v === i && new Date(p.mood.ts).toDateString() === dayKey() ? 'sel' : '') + '" data-act="mood" data-a="' + i + '"><span>' + m[0] + '</span>' + m[1] + '</div>').join('');
-  const keys = ['bp', 'pulse', 'temp', 'glucose', 'weight'];
+  const keys = ['bp','pulse','temp','glucose','weight'];
   [...new Set(p.readings.filter(r => r.type === 'custom').map(r => r.cname))].forEach(n => keys.push('c:' + n));
   const bm = bmi(p);
   $('#metric-grid').innerHTML = keys.map(k => {
     const rs = readingsOf(p, k), last = rs[rs.length - 1], c = k.startsWith('c:'), m = c ? { n: k.slice(2), ic: '📈', u: last ? last.unit : '' } : MT[k], ev = last ? evalR(last, p) : null;
-    return '<div class="metric" data-act="measure" data-a="' + (c ? 'custom' : k) + '" data-n="' + esc(c ? k.slice(2) : '') + '"><div class="m-top"><span class="m-ic">' + m.ic + '</span><span class="m-n">' + esc(m.n) + '</span></div>' +
-      (last ? '<div class="m-val">' + fv(last) + ' <small>' + esc(m.u) + '</small></div>' + (k === 'weight' && bm ? '<span class="badge ' + stCls[bm.s] + '">ИМТ ' + bm.v + ' • ' + bm.t + '</span>' : '<span class="badge ' + stCls[ev.s] + '">' + ev.t + '</span>') + sparkSVG(rs.slice(-7).map(r => r.v1)) + '<div class="m-time">' + fmtDT(last.ts) + '</div>'
-        : '<div class="m-val" style="color:#d1d5db">—</div><div class="m-time">Нет данных. Нажмите, чтобы добавить</div>') + '</div>';
+    return '<div class="metric" data-act="measure" data-a="' + (c ? 'custom' : k) + '" data-n="' + esc(c ? k.slice(2) : '') + '"><div class="m-top"><span class="m-ic">' + m.ic + '</span><span class="m-n">' + esc(m.n) + '</span></div>' + (last ? '<div class="m-val">' + fv(last) + ' <small>' + esc(m.u) + '</small></div>' + (k === 'weight' && bm ? '<span class="badge ' + stCls[bm.s] + '">ИМТ ' + bm.v + ' • ' + bm.t + '</span>' : '<span class="badge ' + stCls[ev.s] + '">' + ev.t + '</span>') + sparkSVG(rs.slice(-7).map(r => r.v1)) + '<div class="m-time">' + fmtDT(last.ts) + '</div>' : '<div class="m-val" style="color:#d1d5db">—</div><div class="m-time">Нет данных. Нажмите, чтобы добавить</div>') + '</div>';
   }).join('') + '<div class="metric add" data-act="measure" data-a="custom" data-n=""><div style="font-size:26px">＋</div>Свой показатель<span style="font-weight:500;color:#6b7280;font-size:11px">например, сатурация или пикфлоуметрия</span></div>';
   const rl = p.readings.filter(r => r.type !== 'height').sort((a, b) => b.ts - a.ts).slice(0, 10);
   $('#readings-list').innerHTML = rl.length ? rl.map(r => {
@@ -1730,41 +817,29 @@ function renderHealth() {
 
 function buildNotifs(p) {
   const out = [], st = S.set, n = nowMin(), ds = doses(p), snz = k => (p.snoozed[k] || 0) > Date.now();
-  if (st.missed) ds.forEach(d => {
-    const k = 'm' + d.m.id + d.t;
-    if (!d.m.taken[d.t] && d.min - n < -30 && !snz(k)) out.push({ kind: 'missed', cls: 'warning', ic: '⏰', icc: 'warn', title: 'Пропущен приём', text: d.m.name + ' ' + d.m.dose + ' — запланирован на ' + d.t + '. Если вы уже приняли, отметьте приём.', time: 'Запланировано на ' + d.t, acts: [{ a: 'take', l: 'Принял', cls: 'take', id: d.m.id, t: d.t }, { a: 'snooze', l: 'Отложить', cls: 'snooze', k }] });
-  });
-  if (st.remind) ds.forEach(d => {
-    const k = 'r' + d.m.id + d.t, df = d.min - n;
-    if (!d.m.taken[d.t] && df >= -30 && df <= st.lead && !snz(k)) out.push({ kind: 'remind', cls: '', ic: '💊', icc: 'remind', title: df > 0 ? 'Скоро приём лекарства' : 'Пора принять лекарство', text: d.m.name + ' ' + d.m.dose + (df > 0 ? ' — через ' + df + ' мин.' : ' — время приёма наступило.'), time: 'Запланировано на ' + d.t, acts: [{ a: 'take', l: 'Принял', cls: 'take', id: d.m.id, t: d.t }, { a: 'snooze', l: 'Отложить на 10 мин', cls: 'snooze', k }] });
-  });
+  if (st.missed) ds.forEach(d => { const k = 'm' + d.m.id + d.t; if (!d.m.taken[d.t] && d.min - n < -30 && !snz(k)) out.push({ kind: 'missed', cls: 'warning', ic: '⏰', icc: 'warn', title: 'Пропущен приём', text: d.m.name + ' ' + d.m.dose + ' — запланирован на ' + d.t + '. Если вы уже приняли, отметьте приём.', time: 'Запланировано на ' + d.t, acts: [{ a: 'take', l: 'Принял', cls: 'take', id: d.m.id, t: d.t }, { a: 'snooze', l: 'Отложить', cls: 'snooze', k }] }); });
+  if (st.remind) ds.forEach(d => { const k = 'r' + d.m.id + d.t, df = d.min - n; if (!d.m.taken[d.t] && df >= -30 && df <= st.lead && !snz(k)) out.push({ kind: 'remind', cls: '', ic: '💊', icc: 'remind', title: df > 0 ? 'Скоро приём лекарства' : 'Пора принять лекарство', text: d.m.name + ' ' + d.m.dose + (df > 0 ? ' — через ' + df + ' мин.' : ' — время приёма наступило.'), time: 'Запланировано на ' + d.t, acts: [{ a: 'take', l: 'Принял', cls: 'take', id: d.m.id, t: d.t }, { a: 'snooze', l: 'Отложить на 10 мин', cls: 'snooze', k }] }); });
   if (st.inter) analyze(p.meds, p).filter(a => !a.dis && a.lvl >= 2).forEach(a => out.push({ kind: 'risk', cls: LVL[a.lvl][0], ic: LVL[a.lvl][2], icc: LVL[a.lvl][1], title: a.title, text: a.effect, time: LVL[a.lvl][3] + ' • обсудите с врачом', acts: [{ a: 'riskopen', l: 'Подробнее', cls: 'snooze', k: a.k }, { a: 'ok', l: 'Врач знает', cls: 'snooze', k: a.k }] }));
-  ['bp', 'pulse', 'temp', 'glucose'].forEach(t => {
-    const r = readingsOf(p, t).pop();
-    if (r && Date.now() - r.ts < 3 * 864e5 && evalR(r, p).s === 'alert') out.push({ kind: 'health', cls: 'urgent', ic: '📈', icc: 'alert', title: MT[t].n + ' вне вашей нормы', text: fv(r) + ' ' + MT[t].u + ' — ' + evalR(r, p).t.toLowerCase() + '. Если самочувствие ухудшилось, обратитесь к врачу.', time: fmtDT(r.ts), acts: [{ a: 'measure', l: 'Новое измерение', cls: 'snooze', aa: t }, { a: 'share', l: 'Передать врачу', cls: 'snooze' }] });
-  });
+  ['bp','pulse','temp','glucose'].forEach(t => { const r = readingsOf(p, t).pop(); if (r && Date.now() - r.ts < 3 * 864e5 && evalR(r, p).s === 'alert') out.push({ kind: 'health', cls: 'urgent', ic: '📈', icc: 'alert', title: MT[t].n + ' вне вашей нормы', text: fv(r) + ' ' + MT[t].u + ' — ' + evalR(r, p).t.toLowerCase() + '.', time: fmtDT(r.ts), acts: [{ a: 'measure', l: 'Новое измерение', cls: 'snooze', aa: t }, { a: 'share', l: 'Передать врачу', cls: 'snooze' }] }); });
   if (st.alc) { const al = p.meds.filter(m => m.alc === 2); if (al.length) out.push({ kind: 'alcohol', cls: 'warning', ic: '🍷', icc: 'warn', title: 'Несовместимо с алкоголем', text: al.map(m => m.name).join(', ') + ' — алкоголь на время лечения недопустим.', time: 'Предупреждение об алкоголе', acts: [{ a: 'gocompat', l: 'Подробнее', cls: 'snooze' }] }); }
-  const sh = p.log.find(l => l.kind === 'share' && Date.now() - l.ts < 864e5);
-  if (sh) out.push({ kind: 'done', cls: 'success', ic: '✅', icc: 'done', title: 'Данные переданы врачу', text: sh.text, time: fmtDT(sh.ts), acts: [] });
   return out;
 }
 function notifHTML(n, home) {
-  return '<div class="notif-card ' + n.cls + '"' + (home ? ' style="margin:0 0 10px"' : '') + '><div class="notif-icon ' + n.icc + '">' + n.ic + '</div><div class="notif-content"><div class="notif-title">' + esc(n.title) + '</div><div class="notif-text">' + esc(n.text) + '</div><div class="notif-time">' + esc(n.time) + '</div>' +
-    (n.acts.length ? '<div class="notif-actions">' + n.acts.map(x => '<button class="notif-btn ' + x.cls + '" data-act="' + x.a + '" data-id="' + (x.id || '') + '" data-t="' + (x.t || '') + '" data-k="' + esc(x.k || '') + '" data-a="' + (x.aa || '') + '">' + x.l + '</button>').join('') + '</div>' : '') + '</div></div>';
+  return '<div class="notif-card ' + n.cls + '"' + (home ? ' style="margin:0 0 10px"' : '') + '><div class="notif-icon ' + n.icc + '">' + n.ic + '</div><div class="notif-content"><div class="notif-title">' + esc(n.title) + '</div><div class="notif-text">' + esc(n.text) + '</div><div class="notif-time">' + esc(n.time) + '</div>' + (n.acts.length ? '<div class="notif-actions">' + n.acts.map(x => '<button class="notif-btn ' + x.cls + '" data-act="' + x.a + '" data-id="' + (x.id || '') + '" data-t="' + (x.t || '') + '" data-k="' + esc(x.k || '') + '" data-a="' + (x.aa || '') + '">' + x.l + '</button>').join('') + '</div>' : '') + '</div></div>';
 }
 function renderNotifs() {
-  const p = P(), l = buildNotifs(p), b = l.filter(n => n.kind !== 'remind' && n.kind !== 'done').length;
+  const p = P(), l = buildNotifs(p), b = l.filter(n => n.kind !== 'remind').length;
   $('#notifs-list').innerHTML = l.length ? l.map(n => notifHTML(n)).join('') : empty('Уведомлений нет', 'Мы сообщим, когда придёт время приёма или появится риск');
   const nb = $('#notif-badge'); nb.textContent = b; nb.style.display = b ? 'flex' : 'none';
 }
 function renderProfile() {
   const p = P(), a = adherence(p);
   $('#p-avatar').textContent = ini(p.name); $('#p-name').textContent = p.name;
-  $('#p-sub').textContent = p.age + ' ' + (p.age % 10 === 1 && p.age !== 11 ? 'год' : [2, 3, 4].includes(p.age % 10) && ![12, 13, 14].includes(p.age) ? 'года' : 'лет') + ' • ' + p.city + (S.cur !== 'p1' ? ' • ' + p.rel : '');
+  $('#p-sub').textContent = p.age + ' ' + (p.age % 10 === 1 && p.age !== 11 ? 'год' : [2,3,4].includes(p.age % 10) && ![12,13,14].includes(p.age) ? 'года' : 'лет') + ' • ' + p.city + (S.cur !== 'p1' ? ' • ' + p.rel : '');
   $('#stat-total').textContent = p.meds.length; $('#stat-adherence').textContent = a === null ? '—' : a + '%'; $('#stat-streak').textContent = p.streak;
   $('#promo-box').innerHTML = S.set.premium ? '<div style="font-size:30px">★</div><div style="flex:1"><div class="pr-t">Premium активен</div><div class="pr-s">Полная база заболеваний и персональные рекомендации</div></div><button data-act="go" data-a="kb">Открыть</button>' : '<div style="font-size:30px">★</div><div style="flex:1"><div class="pr-t">Premium</div><div class="pr-s">База заболеваний и советы под ваш диагноз</div></div><button data-act="premium">Попробовать</button>';
-  const M = [['🏥', '#dbeafe', 'Мои врачи', 'doctors'], ['📋', '#fef3c7', 'История изменений', 'hist'], ['🔔', '#d1fae5', 'Настройки напоминаний', 'remind'], ['👨‍⚕️', '#fce7f3', 'Передать врачу', 'share'], ['👨‍👩‍👧', '#e0e7ff', 'Семейный доступ', 'family'], ['🧬', '#dbeafe', 'Профиль здоровья', 'ctx'], ['📚', '#fef3c7', 'Заболевания · Premium', 'kb'], ['🎓', '#d1fae5', 'Обучение и подсказки', 'lessons'], ['⚙️', '#e0e7ff', 'Настройки', 'settings'], ['🚪', '#fee2e2', 'Выйти', 'logout']];
-  $('#profile-menu').innerHTML = M.map(m => '<div class="menu-item" data-act="' + (m[3] === 'kb' ? 'go' : m[3] === 'hist' ? 'go' : m[3]) + '" data-a="' + (m[3] === 'kb' ? 'kb' : m[3] === 'hist' ? 'history' : '') + '"><div class="menu-icon" style="background:' + m[1] + ';">' + m[0] + '</div><div class="menu-text">' + m[2] + '</div><div class="menu-arrow">›</div></div>').join('');
+  const M = [['🏥','#dbeafe','Мои врачи','doctors'],['📋','#fef3c7','История изменений','history'],['🔔','#d1fae5','Настройки напоминаний','remind'],['👨‍⚕️','#fce7f3','Передать врачу','share'],['👨‍👩‍👧','#e0e7ff','Семейный доступ','family'],['🧬','#dbeafe','Профиль здоровья','ctx'],['📚','#fef3c7','Заболевания · Premium','kb'],['🎓','#d1fae5','Обучение и подсказки','lessons'],['⚙️','#e0e7ff','Настройки','settings']];
+  $('#profile-menu').innerHTML = M.map(m => '<div class="menu-item" data-act="' + (m[3] === 'history' || m[3] === 'kb' ? 'go' : m[3]) + '" data-a="' + (m[3] === 'history' || m[3] === 'kb' ? m[3] : '') + '"><div class="menu-icon" style="background:' + m[1] + ';">' + m[0] + '</div><div class="menu-text">' + m[2] + '</div><div class="menu-arrow">›</div></div>').join('');
 }
 let lf = 'all';
 const LOGI = { med: '💊', dose: '✅', health: '🩺', share: '📤', ctx: '👤' };
@@ -1775,440 +850,366 @@ function renderHistory() {
   $('#history-list').innerHTML = l.length ? l.map(x => '<div class="rd-row"><div class="menu-icon" style="background:#eff6ff;flex-shrink:0">' + (LOGI[x.kind] || '•') + '</div><div class="rd-main"><div class="rd-v" style="font-size:13px">' + esc(x.text) + '</div><div class="rd-t">' + fmtDT(x.ts) + '</div></div></div>').join('') : empty('Записей пока нет', 'Здесь будут все изменения списка препаратов и показателей');
 }
 
-/* ---- База заболеваний ---- */
+/* ============ БАЗА ЗАБОЛЕВАНИЙ ============ */
 const hasT = (p, t) => p.meds.some(m => m.tags.includes(t));
 const DIS = [
- { id: 'htn', ic: '💓', n: 'Артериальная гипертензия', s: 'Стойкое повышение давления', flag: 'htn',
+ { id: 'htn', ic: '💓', n: 'Артериальная гипертензия', s: 'Стойкое повышение давления',
    sym: ['Головная боль, шум в ушах, «мушки» перед глазами', 'Нередко протекает без симптомов — поэтому важно измерять давление'],
    dia: ['Повторные измерения АД в клинике и дома', 'Суточное мониторирование АД, ЭКГ, анализы крови и мочи', 'Консультация терапевта или кардиолога'],
    tr: ['Изменение образа жизни и препараты, которые подбирает врач (иАПФ, БРА, диуретики, блокаторы кальциевых каналов, бета-блокаторы)', 'Схему лечения не меняют самостоятельно'],
    pr: ['При регулярном контроле давления и приёме терапии риск инсульта и инфаркта заметно снижается'],
    life: ['Соль — до 5 г в сутки, питание в стиле DASH', 'Физическая активность около 150 минут в неделю', 'Снижение веса, отказ от курения, ограничение алкоголя'],
-   pers: p => ['Ваш личный порог давления: ' + p.th.bp[2] + '/' + p.th.bp[3] + ' (клиническая норма — до ' + CL.bp[2] + '/' + CL.bp[3] + ').'].concat(p.meds.filter(m => ['ace', 'arb', 'bb', 'ccb', 'thiazide', 'loop'].some(t => m.tags.includes(t))).length ? ['Вы принимаете препараты, влияющие на давление: ' + p.meds.filter(m => ['ace', 'arb', 'bb', 'ccb', 'thiazide', 'loop'].some(t => m.tags.includes(t))).map(m => m.name).join(', ') + '. Измеряйте давление в одно и то же время и записывайте в дневник.'] : []).concat(hasT(p, 'nsaid') ? ['НПВС в вашем списке (' + p.meds.filter(m => m.tags.includes('nsaid')).map(m => m.name).join(', ') + ') могут повышать давление и ослаблять лечение — обсудите с врачом.'] : []) },
- { id: 'dm', ic: '🩸', n: 'Сахарный диабет 2 типа', s: 'Нарушение обмена глюкозы', flag: 'dm',
+   pers: p => ['Ваш личный порог давления: ' + p.th.bp[2] + '/' + p.th.bp[3] + ' (клиническая норма — до ' + CL.bp[2] + '/' + CL.bp[3] + ').'] },
+ { id: 'dm', ic: '🩸', n: 'Сахарный диабет 2 типа', s: 'Нарушение обмена глюкозы',
    sym: ['Жажда, частое мочеиспускание, утомляемость', 'Медленное заживление ран, кожный зуд'],
    dia: ['Глюкоза натощак, гликированный гемоглобин (HbA1c)', 'Глюкозотолерантный тест по назначению врача'],
    tr: ['Диета, физическая активность, сахароснижающие препараты, при необходимости инсулин', 'Самоконтроль глюкозы по плану врача'],
    pr: ['При достижении целевых показателей риск осложнений значительно снижается'],
    life: ['Контроль углеводов, регулярные нагрузки', 'Ежедневный осмотр стоп, ежегодный осмотр окулиста'],
-   pers: p => ['Ваш личный диапазон глюкозы: ' + p.th.glucose[0] + '–' + p.th.glucose[1] + ' ммоль/л (клиническая норма натощак — ' + CL.glucose[0] + '–' + CL.glucose[1] + ').'].concat(hasT(p, 'metformin') || hasT(p, 'sulfonyl') ? ['Сахароснижающие препараты в списке — алкоголь с ними опасен (риск гипогликемии/лактатацидоза).'] : []) },
- { id: 'ulcer', ic: '🍽️', n: 'Гастрит и язвенная болезнь', s: 'Заболевания желудка и ДПК', flag: 'ulcer',
+   pers: p => ['Ваш личный диапазон глюкозы: ' + p.th.glucose[0] + '–' + p.th.glucose[1] + ' ммоль/л.'] },
+ { id: 'ulcer', ic: '🍽️', n: 'Гастрит и язвенная болезнь', s: 'Заболевания желудка и ДПК',
    sym: ['Боль или жжение в верхней части живота, тошнота, изжога', 'Тяжесть после еды'],
    dia: ['ФГДС (гастроскопия), тест на Helicobacter pylori'],
    tr: ['Ингибиторы протонной помпы, эрадикационная терапия при H. pylori, диета', 'Бесконтрольный приём НПВС исключают'],
    pr: ['Хороший — при лечении H. pylori и отказе от провоцирующих факторов'],
    life: ['Дробное питание, отказ от курения и алкоголя', 'Осторожность с НПВС (ибупрофен, диклофенак, аспирин)'],
-   pers: p => hasT(p, 'nsaid') || hasT(p, 'asa') ? ['В вашем списке есть НПВС/аспирин: ' + p.meds.filter(m => m.tags.includes('nsaid') || m.tags.includes('asa')).map(m => m.name).join(', ') + '. При проблемах с желудком обсудите это с врачом.'] : [] },
- { id: 'asthma', ic: '🫁', n: 'Бронхиальная астма', s: 'Хроническое воспаление бронхов', flag: 'asthma',
-   sym: ['Приступообразный кашель, одышка, свистящее дыхание — чаще ночью'],
-   dia: ['Спирометрия, пикфлоуметрия, аллергопробы'],
-   tr: ['Ингибиторы базовой терапии и препараты «скорой помощи», план действий при обострении'],
-   pr: ['При хорошем контроле астмы возможна полноценная активная жизнь'],
-   life: ['Избегайте триггеров, ведите дневник пикфлоуметрии, прививайтесь от гриппа'],
-   pers: p => hasT(p, 'bb') ? ['Бета-блокаторы (' + p.meds.filter(m => m.tags.includes('bb')).map(m => m.name).join(', ') + ') могут влиять на бронхи — сообщите врачу о диагнозе.'] : [] },
- { id: 'chol', ic: '🧈', n: 'Повышенный холестерин', s: 'Дислипидемия', flag: 'chol',
-   sym: ['Обычно нет — выявляется по анализу крови'],
-   dia: ['Липидограмма: общий холестерин, ЛПНП, ЛПВП, триглицериды'],
-   tr: ['Диета и активность; статины по показаниям врача, контроль печёночных проб'],
-   pr: ['Снижение ЛПНП уменьшает риск инфаркта и инсульта'],
-   life: ['Больше овощей, рыбы, клетчатки; меньше насыщенных жиров'],
-   pers: p => hasT(p, 'statin') ? ['Вы принимаете статин (' + p.meds.filter(m => m.tags.includes('statin')).map(m => m.name).join(', ') + '): принимайте по схеме и избегайте алкоголя.'] : [] },
- { id: 'thyroid', ic: '🦋', n: 'Гипотиреоз', s: 'Снижение функции щитовидной железы', flag: 'thyroid',
-   sym: ['Усталость, зябкость, набор веса, сухость кожи, запоры'],
-   dia: ['ТТГ и свободный Т4, УЗИ щитовидной железы'],
-   tr: ['Заместительная терапия левотироксином; дозу подбирает эндокринолог'],
-   pr: ['При адекватной терапии самочувствие нормализуется'],
-   life: ['Принимайте препарат натощак за 30–60 минут до еды', 'Контроль ТТГ раз в 6–12 месяцев'],
-   pers: p => hasT(p, 'thyroid') ? ['Омепразол и другие ИПП могут снижать всасывание левотироксина.'] : [] },
- { id: 'orvi', ic: '🤧', n: 'ОРВИ и грипп', s: 'Острые вирусные инфекции', flag: '',
-   sym: ['Температура, насморк, боль в горле, кашель, слабость'],
-   dia: ['Осмотр врача, при необходимости экспресс-тесты'],
-   tr: ['Покой, обильное питьё, симптоматическая терапия', 'Антибиотики при вирусной инфекции не помогают'],
-   pr: ['Обычно выздоровление за 5–10 дней; при температуре выше 38 °C дольше 3 дней или одышке — к врачу'],
-   life: ['Вакцинация от гриппа, гигиена рук, проветривание'],
-   pers: p => hasT(p, 'nsaid') || hasT(p, 'apap') ? ['Жаропонижающие в вашем списке: ' + p.meds.filter(m => m.tags.includes('nsaid') || m.tags.includes('apap')).map(m => m.name).join(', ') + '. Не принимайте несколько препаратов с одним действующим веществом.'] : [] }
+   pers: p => hasT(p, 'nsaid') || hasT(p, 'asa') ? ['В вашем списке есть НПВС/аспирин — при проблемах с желудком они повышают риск обострения.'] : ['НПВС и аспирин в вашем списке отсутствуют — это снижает риск обострения.'] },
+ { id: 'asthma', ic: '🫁', n: 'Бронхиальная астма', s: 'Хроническое воспаление дыхательных путей',
+   sym: ['Приступы удушья, свистящее дыхание, кашель', 'Одышка при нагрузке'],
+   dia: ['Спирометрия, пикфлоуметрия', 'Аллергологические пробы по назначению врача'],
+   tr: ['Ингаляционные глюкокортикоиды, бронхолитики по схеме врача', 'Избегание триггеров'],
+   pr: ['При контроле symptoms и базисной терапии — благоприятный'],
+   life: ['Отказ от курения, контроль аллергенов', 'План действий при приступе от врача'],
+   pers: p => hasT(p, 'bb') ? ['Бета-блокаторы в вашем списке могут провоцировать бронхоспазм — обсудите с врачом.'] : ['Препаратов, провоцирующих бронхоспазм, в вашем списке нет.'] }
 ];
+let kbq = '';
+function kbItem(d, p) {
+  const pers = typeof d.pers === 'function' ? d.pers(p) : [];
+  return '<div class="acc" data-act="acc"><div class="acc-h"><span>' + d.ic + '</span><span>' + esc(d.n) + '</span><span class="menu-arrow">›</span></div><div class="acc-b">' +
+    '<div class="sub-title" style="margin-top:0">Симптомы</div><ul>' + d.sym.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+    '<div class="sub-title">Диагностика</div><ul>' + d.dia.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+    '<div class="sub-title">Лечение</div><ul>' + d.tr.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+    '<div class="sub-title">Прогноз</div><ul>' + d.pr.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+    '<div class="sub-title">Образ жизни</div><ul>' + d.life.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+    (pers.length ? '<div class="sub-title">Под ваш профиль</div><div class="info-box blue">' + pers.map(esc).join('<br>') + '</div>' : '') +
+    '</div></div>';
+}
 function renderKB() {
-  const p = P(), q = ($('#kb-search').value || '').trim().toLowerCase();
+  const p = P(), q = kbq.trim().toLowerCase();
   const l = DIS.filter(d => !q || d.n.toLowerCase().includes(q) || d.s.toLowerCase().includes(q));
-  $('#kb-list').innerHTML = l.length ? l.map(d => '<div class="med-card" data-act="kbopen" data-id="' + d.id + '"><div class="med-icon pill" style="font-size:26px">' + d.ic + '</div><div class="med-info"><div class="med-name">' + d.n + '</div><div class="med-details" style="margin-bottom:4px">' + d.s + '</div><div class="med-meta">' + (d.flag && p.ctx[d.flag] ? '<span class="badge doctor">В вашем профиле</span>' : '') + (S.set.premium ? '' : '<span class="badge premium">★ Premium</span>') + '</div></div><div class="menu-arrow">›</div></div>').join('') : empty('Ничего не найдено', 'Попробуйте другое название');
+  $('#kb-list').innerHTML = l.length ? l.map(d => kbItem(d, p)).join('') : empty('Ничего не найдено', 'Попробуйте другое название');
 }
 
-function renderAll() {
-  rollDay(); const p = P();
-  renderHome(); renderMeds(); renderHealth(); renderNotifs(); renderProfile(); renderHistory(); renderKB();
-  $('#phone').classList.toggle('simple', !!S.set.simple);
-  fabUpdate(); save();
-}
-
-/* ====================== НАВИГАЦИЯ ====================== */
-const MAIN = ['home', 'meds', 'health', 'notifs', 'profile'];
-let cur = 'home', ret = 'profile';
-function go(v) {
-  if (!MAIN.includes(v)) ret = MAIN.includes(cur) ? cur : ret;
-  cur = v;
+/* ============ РОУТИНГ ============ */
+let curView = 'home';
+function show(v) {
+  curView = v;
   $$('.view').forEach(x => x.classList.toggle('active', x.id === 'view-' + v));
-  const nav = MAIN.includes(v) ? v : (v === 'kb' ? (ret === 'health' ? 'health' : 'profile') : 'profile');
-  $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === nav));
-  $('#screen').scrollTop = 0; closeSheet(); fabUpdate(); renderAll();
+  $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === v));
+  $('#add-fab').style.display = (v === 'home' || v === 'meds') ? 'flex' : 'none';
+  $('#screen').scrollTop = 0;
 }
-function fabUpdate() { const f = $('#add-fab'); f.style.display = (cur === 'home' || cur === 'meds' || cur === 'health') ? 'flex' : 'none'; }
-
-/* ====================== ШТОРКИ ====================== */
-let lastSheet = null;
-function sheet(html) { const b = $('#modal-body'); b.innerHTML = '<div class="modal-handle"></div>' + html; $('#modal').classList.add('active'); }
-function closeSheet() { $('#modal').classList.remove('active'); lastSheet = null; }
-function openS(fn) { lastSheet = fn; fn(); }
-function refreshSheet() { if ($('#modal').classList.contains('active') && lastSheet) { const sc = $('#modal-body').scrollTop; lastSheet(); $('#modal-body').scrollTop = sc; } }
-let toastT;
-function toast(msg, type) { const t = $('#toast'); $('#toast-text').textContent = msg; $('#toast-icon').textContent = type === 'warn' ? '!' : '✓'; t.className = 'toast show' + (type === 'warn' ? ' warn' : ''); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800); }
-const infoRows = rows => '<div class="info-rows">' + rows.map(r => '<div class="info-row"><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></div>').join('') + '</div>';
-const swRow = (t, s, key, on) => '<div class="set-row"><div><div class="set-t">' + t + '</div>' + (s ? '<div class="set-s">' + s + '</div>' : '') + '</div><label class="sw" style="margin-left:auto"><input type="checkbox" data-set="' + key + '" ' + (on ? 'checked' : '') + '><span></span></label></div>';
-
-/* ---- Аптеки (демо-данные) ---- */
-const PH = [{ n: 'Аптека на Тверской', a: 'ул. Тверская, 12', d: '350 м', f: 1.0 }, { n: 'Аптека «Лайт»', a: 'Ленинградский пр-т, 24', d: '700 м', f: 0.93 }, { n: 'Городская аптека №7', a: 'ул. Арбат, 30', d: '1,2 км', f: 1.08 }, { n: 'Аптека 24 часа', a: 'Садовая-Кудринская, 5', d: '1,9 км', f: 0.88 }];
-function pharmList(c) { const i = CAT.indexOf(c); return PH.map((ph, j) => ({ ph, price: Math.round(c.price * ph.f), stock: (i * 7 + j * 3) % 5 })).sort((a, b) => a.price - b.price); }
-function pharmHTML(c, n) {
-  return pharmList(c).slice(0, n || 9).map(x => '<div class="pharm"><div class="p-ic">📍</div><div class="p-in"><div class="p-n">' + x.ph.n + '</div><div class="p-a">' + x.ph.a + ' • ' + x.ph.d + '</div></div><div class="p-pr"><b>' + x.price + ' ₽</b><span style="color:' + (x.stock ? '#10b981' : '#f59e0b') + '">' + (x.stock ? 'В наличии' : 'Под заказ') + '</span></div></div>').join('');
+function render() {
+  rollDay();
+  $('#phone').classList.toggle('simple', !!S.set.simple);
+  $('#cat-list').innerHTML = CAT.map(c => '<option value="' + esc(c.name) + '">').join('');
+  renderHome(); renderMeds(); renderHealth(); renderNotifs(); renderProfile(); renderHistory(); renderKB();
 }
-function sheetPharm(cid) {
-  const p = P(), mine = p.meds.map(m => catById(m.cid)).filter(Boolean), c = catById(cid) || mine[0] || CAT[0];
-  sheet('<div class="modal-title">Аптеки рядом</div><div class="modal-subtitle">Наличие и цены • ' + esc(p.city) + '</div><div class="form-group"><label class="form-label">Препарат</label><select class="form-input" id="ph-sel">' + (mine.length ? '<optgroup label="Мои препараты">' + mine.map(x => '<option value="' + x.id + '" ' + (x.id === c.id ? 'selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</optgroup>' : '') + '<optgroup label="Весь справочник">' + CAT.map(x => '<option value="' + x.id + '" ' + (x.id === c.id ? 'selected' : '') + '>' + esc(x.name) + ' (' + esc(x.inn) + ')</option>').join('') + '</optgroup></select></div><div id="ph-list">' + pharmHTML(c) + '</div><div class="disclaimer">Демонстрационные данные. В рабочей версии цены и наличие подтягиваются из аптечных сервисов.</div>');
+function clock() { const d = new Date(); $('#clock').textContent = d.getHours() + ':' + pad(d.getMinutes()); }
+setInterval(clock, 30000); clock();
+
+/* ============ ТОСТ ============ */
+let toastT = null;
+function toast(t, warn) {
+  const el = $('#toast'); $('#toast-text').textContent = t;
+  el.classList.toggle('warn', !!warn); $('#toast-icon').textContent = warn ? '!' : '✓';
+  el.classList.add('show'); clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-/* ---- Карточка препарата ---- */
-function sheetMed(id) {
-  const p = P(), m = p.meds.find(x => x.id === id); if (!m) return closeSheet();
-  const c = fcls(m.form), rel = analyze(p.meds, p).filter(a => a.ids.includes(id)), cat = catById(m.cid);
-  sheet('<div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="med-icon ' + c + '" style="width:60px;height:60px;font-size:28px">' + FIC[c] + '</div><div style="min-width:0"><div class="modal-title" style="margin:0">' + esc(m.name) + '</div><div class="modal-subtitle" style="margin:0">' + esc(m.inn) + ' • ' + esc(m.form) + '</div></div></div>' +
-    infoRows([['Дозировка', m.dose], ['Кратность', m.freq], ['Время приёма', m.times.join(', ') || 'по необходимости'], ['Назначил', BY[m.by][1].slice(3) + (m.paid ? ' (платная клиника)' : '')], ['Группа', m.group || '—']]) +
-    (m.alc !== undefined ? '<div class="info-box ' + ALCI[m.alc] + '"><b>' + ALCL[m.alc] + '</b><br>' + ALCT[m.alc] + (m.an ? ' ' + esc(m.an) : '') + '</div>' : '') +
-    '<div class="sub-title">Взаимодействия в вашем списке</div>' +
-    (rel.length ? rel.map(a => riskCard(a, true)).join('') : '<div class="info-box ok">✅ Значимых взаимодействий не найдено' + (cat ? '' : ' (препарата нет в справочнике — взаимодействия не оцениваются)') + '.</div>') +
-    (cat ? '<div class="sub-title" style="margin-top:6px">Аптеки рядом <span class="section-link" data-act="pharm" data-a="' + cat.id + '">Все →</span></div>' + pharmHTML(cat, 2) : '') +
-    '<button class="btn-primary" data-act="edit" data-id="' + id + '">Изменить</button><button class="btn-ghost danger" data-act="del" data-id="' + id + '">Удалить препарат</button><div class="disclaimer">Приложение не даёт медицинских рекомендаций. Любые изменения терапии — только с врачом.</div>');
+/* ============ МОДАЛКИ ============ */
+const modal = $('#modal'), mbody = $('#modal-body');
+function openModal(html) { mbody.innerHTML = html; modal.classList.add('active'); }
+function closeModal() { modal.classList.remove('active'); mbody.innerHTML = ''; }
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+let draft = null;
+function addMedModal(prefill) {
+  draft = Object.assign({ name: '', dose: '', freq: '1 раз/день', times: ['08:00'], by: 'doctor', paid: false }, prefill || {});
+  openModal('<div class="modal-handle"></div><div class="modal-title">Добавить препарат</div><div class="modal-subtitle">Можно сфотографировать упаковку — распознаем название и дозировку</div>' +
+    '<div class="photo-upload" data-act="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><div class="photo-upload-text">Сфотографировать упаковку</div><div class="photo-upload-hint">Или введите данные вручную ниже</div></div>' +
+    '<div class="form-group"><label class="form-label">Название</label><input class="form-input" id="f-name" list="cat-list" value="' + esc(draft.name) + '" placeholder="Например, Эналаприл" autocomplete="off"></div>' +
+    '<div class="form-row"><div class="form-group"><label class="form-label">Дозировка</label><input class="form-input" id="f-dose" value="' + esc(draft.dose) + '" placeholder="10 мг"></div><div class="form-group"><label class="form-label">Частота</label><select class="form-input" id="f-freq">' + ['1 раз/день','2 раза/день','3 раза/день','по необходимости'].map(f => '<option' + (draft.freq === f ? ' selected' : '') + '>' + f + '</option>').join('') + '</select></div></div>' +
+    '<div class="form-group"><label class="form-label">Время приёма (через запятую)</label><input class="form-input" id="f-times" value="' + esc(draft.times.join(', ')) + '" placeholder="08:00, 20:00"></div>' +
+    '<div class="form-group"><label class="form-label">Кто назначил</label><div class="prescriber-options">' + [['doctor','👨‍⚕️','Терапевт'],['specialist','🫀','Специалист'],['self','💊','Сам(а)']].map(x => '<div class="prescriber-option ' + (draft.by === x[0] ? 'selected' : '') + '" data-act="by" data-a="' + x[0] + '"><span class="emoji">' + x[1] + '</span>' + x[2] + '</div>').join('') + '</div></div>' +
+    '<div class="form-group"><label class="form-label"><input type="checkbox" id="f-paid"' + (draft.paid ? ' checked' : '') + '> Платное назначение</label></div>' +
+    '<button class="btn-primary" data-act="save-med">Сохранить</button><button class="btn-ghost" data-act="close">Отмена</button>');
 }
-function sheetCat(cid) {
-  const c = catById(cid), p = P(), k = fcls(c.form);
-  const cand = medFromCat(c, { id: 'cand' }), rel = analyze([...p.meds, cand], p).filter(a => a.ids.includes('cand'));
-  sheet('<div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="med-icon ' + k + '" style="width:60px;height:60px;font-size:28px">' + FIC[k] + '</div><div style="min-width:0"><div class="modal-title" style="margin:0">' + esc(c.name) + '</div><div class="modal-subtitle" style="margin:0">' + esc(c.inn) + '</div></div></div>' +
-    infoRows([['Форма выпуска', c.form], ['Типовая дозировка', c.dose], ['Группа', c.group], ['Цена', 'от ' + Math.round(c.price * 0.88) + ' ₽']]) +
-    '<div class="info-box ' + ALCI[c.alc] + '"><b>' + ALCL[c.alc] + '</b><br>' + ALCT[c.alc] + (c.an ? ' ' + esc(c.an) : '') + '</div>' +
-    '<div class="sub-title">Совместимость с вашим списком</div>' + (rel.length ? rel.map(a => riskCard(a, true)).join('') : '<div class="info-box ok">✅ Значимых взаимодействий с вашими препаратами не найдено.</div>') +
-    '<div class="sub-title">Аптеки рядом <span class="section-link" data-act="pharm" data-a="' + c.id + '">Все →</span></div>' + pharmHTML(c, 2) +
-    '<button class="btn-primary" data-act="addcat" data-id="' + c.id + '">Добавить в мой список</button><div class="disclaimer">Демонстрационная база. Перед приёмом ознакомьтесь с инструкцией и проконсультируйтесь с врачом.</div>');
+function saveMed() {
+  const name = $('#f-name').value.trim(); if (!name) return toast('Укажите название препарата', true);
+  const c = findCat(name);
+  const times = $('#f-times').value.split(',').map(s => s.trim()).filter(s => /^\d{1,2}:\d{2}$/.test(s));
+  const base = c ? medFromCat(c) : { id: nid(), cid: null, name, inn: name, form: 'таблетки', dose: '', freq: '', by: 'self', paid: false, tags: [], alc: 1, an: '', group: 'Препарат', taken: {} };
+  Object.assign(base, { name, dose: $('#f-dose').value.trim() || base.dose, freq: $('#f-freq').value, times, by: draft.by, paid: $('#f-paid').checked, taken: {} });
+  P().meds.push(base); logEv('med', 'Добавлен препарат: ' + name + (base.dose ? ' ' + base.dose : ''));
+  save(); closeModal(); render(); toast('Препарат добавлен');
+}
+function cardModal(id) {
+  const p = P(), m = p.meds.find(x => x.id === id); if (!m) return;
+  const rk = riskMap(p), l = rk[m.id], rs = analyze(p.meds, p).filter(a => a.ids.includes(m.id) && !a.dis);
+  openModal('<div class="modal-handle"></div><div class="modal-title">' + esc(m.name) + '</div><div class="modal-subtitle">' + esc(m.inn) + ' • ' + esc(m.form) + ' ' + esc(m.dose) + '</div>' +
+    '<div class="info-rows"><div class="info-row"><span>Частота</span><b>' + esc(m.freq || '—') + '</b></div><div class="info-row"><span>Время</span><b>' + esc(m.times.join(', ') || '—') + '</b></div><div class="info-row"><span>Назначил</span><b>' + BY[m.by][1] + '</b></div>' + (m.paid ? '<div class="info-row"><span>Оплата</span><b>Платное</b></div>' : '') + '</div>' +
+    (l ? '<div class="info-box ' + ALCI[l-1] + '">⚠ Возможен риск взаимодействия — откройте «Совместимость».</div>' : '') +
+    (rs.length ? '<div class="sub-title">Риски</div>' + rs.map(a => '<div class="info-box mid">' + esc(a.title) + ': ' + esc(a.effect) + '</div>').join('') : '') +
+    (m.an ? '<div class="info-box mid"><b>Алкоголь:</b> ' + esc(m.an) + '</div>' : '') +
+    '<button class="btn-primary" data-act="edit-med" data-id="' + m.id + '">Изменить</button><button class="btn-ghost danger" data-act="del-med" data-id="' + m.id + '">Удалить препарат</button><button class="btn-ghost" data-act="close">Закрыть</button>');
+}
+function editMedModal(id) {
+  const m = P().meds.find(x => x.id === id); if (!m) return;
+  addMedModal({ name: m.name, dose: m.dose, freq: m.freq || '1 раз/день', times: m.times, by: m.by, paid: m.paid });
+  mbody.dataset.edit = id;
+}
+function saveEditMed(id) {
+  const m = P().meds.find(x => x.id === id); if (!m) return;
+  m.name = $('#f-name').value.trim() || m.name; m.dose = $('#f-dose').value.trim(); m.freq = $('#f-freq').value;
+  m.times = $('#f-times').value.split(',').map(s => s.trim()).filter(s => /^\d{1,2}:\d{2}$/.test(s));
+  m.by = draft.by; m.paid = $('#f-paid').checked; m.taken = {};
+  logEv('med', 'Изменён препарат: ' + m.name); save(); closeModal(); render(); toast('Изменения сохранены');
+}
+function delMed(id) {
+  const p = P(), m = p.meds.find(x => x.id === id); if (!m) return;
+  p.meds = p.meds.filter(x => x.id !== id); logEv('med', 'Удалён препарат: ' + m.name); save(); closeModal(); render(); toast('Препарат удалён');
 }
 
-/* ---- Добавление / редактирование препарата ---- */
-const FORMS = ['таблетки', 'капсулы', 'шипучие таблетки', 'капли', 'сироп', 'порошок', 'аэрозоль', 'раствор', 'раствор для инъекций', 'мазь'];
-function sheetAdd(pre, editId) {
-  const p = P(), m = editId ? p.meds.find(x => x.id === editId) : null, v = m || pre || {};
-  const by = v.by || 'doctor';
-  sheet('<div class="modal-title">' + (m ? 'Редактировать препарат' : 'Новый препарат') + '</div><div class="modal-subtitle">' + (m ? 'Изменения сохранятся в истории' : 'Заполните вручную или сфотографируйте упаковку') + '</div>' +
-    (m ? '' : '<div class="photo-upload" id="photo-upload" data-act="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><div class="photo-upload-text">Сфотографировать упаковку</div><div class="photo-upload-hint">ИИ распознает название автоматически</div></div>') +
-    '<div class="form-group"><label class="form-label">Название препарата</label><input type="text" class="form-input" id="med-name" list="cat-list" placeholder="Например: Эналаприл" value="' + esc(v.name || '') + '" autocomplete="off"></div>' +
-    '<div class="form-row"><div class="form-group"><label class="form-label">МНН (действующее вещество)</label><input type="text" class="form-input" id="med-inn" placeholder="Эналаприл" value="' + esc(v.inn || '') + '"></div><div class="form-group"><label class="form-label">Форма выпуска</label><select class="form-input" id="med-form">' + FORMS.map(f => '<option ' + ((v.form || 'таблетки') === f ? 'selected' : '') + '>' + f + '</option>').join('') + '</select></div></div>' +
-    '<div class="form-row"><div class="form-group"><label class="form-label">Дозировка</label><input type="text" class="form-input" id="med-dose" placeholder="10 мг" value="' + esc(v.dose || '') + '"></div><div class="form-group"><label class="form-label">Кратность</label><input type="text" class="form-input" id="med-freq" placeholder="2 раза/день" value="' + esc(v.freq || '') + '"></div></div>' +
-    '<div class="form-group"><label class="form-label">Время приёма</label><input type="text" class="form-input" id="med-time" placeholder="08:00, 20:00" value="' + esc((v.times || []).join(', ')) + '"><div class="set-s" style="margin-top:4px">Оставьте пустым, если препарат «по необходимости»</div></div>' +
-    '<div class="form-group"><label class="form-label">Кто назначил?</label><div class="prescriber-options"><div class="prescriber-option ' + (by === 'doctor' ? 'selected' : '') + '" data-act="presc" data-prescriber="doctor"><span class="emoji">👨‍⚕️</span>Терапевт</div><div class="prescriber-option ' + (by === 'specialist' ? 'selected' : '') + '" data-act="presc" data-prescriber="specialist"><span class="emoji">🫀</span>Специалист</div><div class="prescriber-option ' + (by === 'self' ? 'selected' : '') + '" data-act="presc" data-prescriber="self"><span class="emoji">💊</span>Сам(а)</div></div>' +
-    '<div class="set-row" style="padding-bottom:0"><div><div class="set-t" style="font-size:13px">Назначено в платной клинике</div></div><label class="sw" style="margin-left:auto"><input type="checkbox" id="med-paid" ' + (v.paid ? 'checked' : '') + '><span></span></label></div></div>' +
-    '<button class="btn-primary" id="save-med" data-act="savemed" data-id="' + (editId || '') + '">' + (m ? 'Сохранить изменения' : 'Сохранить препарат') + '</button>');
+let mDraft = null;
+function measureModal(type, cname) {
+  const p = P(), isC = type === 'custom';
+  mDraft = { type: isC ? 'custom' : type, cname: cname || '' };
+  const t = isC ? { n: 'Свой показатель', ic: '📈', u: '' } : MT[type];
+  openModal('<div class="modal-handle"></div><div class="modal-title">' + t.ic + ' ' + esc(t.n) + '</div><div class="modal-subtitle">Запишите значение — оно попадёт в журнал и в уведомления при выходе за ваши пороги</div>' +
+    (isC ? '<div class="form-group"><label class="form-label">Название</label><input class="form-input" id="m-name" value="' + esc(cname || '') + '" placeholder="Например, сатурация"></div><div class="form-group"><label class="form-label">Единица</label><input class="form-input" id="m-unit" placeholder="%, уд/мин и т.п."></div>' : '') +
+    (type === 'bp' ? '<div class="form-row"><div class="form-group"><label class="form-label">Систолическое</label><input class="form-input" id="m-v1" type="number" placeholder="120"></div><div class="form-group"><label class="form-label">Диастолическое</label><input class="form-input" id="m-v2" type="number" placeholder="80"></div></div>' : '<div class="form-group"><label class="form-label">Значение' + (t.u ? ' (' + esc(t.u) + ')' : '') + '</label><input class="form-input" id="m-v1" type="number" step="0.1" placeholder=""></div>') +
+    '<div class="form-group"><label class="form-label">Когда</label><input class="form-input" id="m-when" type="datetime-local" value="' + localDT(Date.now()) + '"></div>' +
+    '<div class="form-group"><label class="form-label">Заметка (необязательно)</label><input class="form-input" id="m-note" placeholder="Например, после прогулки"></div>' +
+    '<button class="btn-primary" data-act="save-measure">Сохранить</button><button class="btn-ghost" data-act="close">Отмена</button>');
 }
-function parseTimes(s) { const a = (s.match(/\d{1,2}[:.]\d{2}/g) || []).map(t => { const [h, m] = t.split(/[:.]/); return pad(Math.min(23, +h)) + ':' + pad(Math.min(59, +m)); }); return [...new Set(a)].sort(); }
-function fillForm(c) {
-  $('#med-name').value = c.name; $('#med-inn').value = c.inn; $('#med-form').value = FORMS.includes(c.form) ? c.form : 'таблетки';
-  if (!$('#med-dose').value.trim()) $('#med-dose').value = c.dose;
+function saveMeasure() {
+  const p = P(), isC = mDraft.type === 'custom';
+  const v1 = num($('#m-v1').value); const v2 = $('#m-v2') ? num($('#m-v2').value) : 0;
+  if (isNaN(v1) || (mDraft.type === 'bp' && isNaN(v2))) return toast('Введите корректное значение', true);
+  if (isC && !$('#m-name').value.trim()) return toast('Укажите название показателя', true);
+  const r = { id: nid(), type: mDraft.type, v1, v2, ts: $('#m-when').value ? new Date($('#m-when').value).getTime() : Date.now(), note: $('#m-note').value.trim() };
+  if (isC) { r.cname = $('#m-name').value.trim(); r.unit = $('#m-unit').value.trim(); }
+  p.readings.push(r); const nm = isC ? r.cname : MT[r.type].n;
+  logEv('health', nm + ': ' + fv(r) + (r.type === 'bp' ? '' : ' ' + (isC ? r.unit : MT[r.type].u)));
+  save(); closeModal(); render(); toast('Измерение записано');
 }
-function saveMed(editId) {
-  const p = P(), name = $('#med-name').value.trim();
-  if (!name) return toast('Введите название препарата', 'warn');
-  const times = parseTimes($('#med-time').value), freqIn = $('#med-freq').value.trim();
-  const freq = freqIn || (times.length ? times.length + ' раз/день' : 'по необходимости');
-  const by = ($('.prescriber-option.selected') || { dataset: { prescriber: 'doctor' } }).dataset.prescriber, paid = $('#med-paid').checked;
-  const c = findCat(name), dose = $('#med-dose').value.trim() || (c ? c.dose : '—'), inn = $('#med-inn').value.trim() || (c ? c.inn : name), form = $('#med-form').value;
-  if (editId) {
-    const m = p.meds.find(x => x.id === editId), ch = [];
-    if (m.dose !== dose) ch.push('дозировка ' + m.dose + ' → ' + dose);
-    if (m.freq !== freq) ch.push('кратность ' + m.freq + ' → ' + freq);
-    if (m.times.join() !== times.join()) ch.push('время ' + (m.times.join(', ') || '—') + ' → ' + (times.join(', ') || '—'));
-    if (m.by !== by || m.paid !== paid) ch.push('источник назначения изменён');
-    Object.assign(m, { name, inn, form, dose, freq, times, by, paid }); if (c) { m.tags = c.tags; m.alc = c.alc; m.an = c.an; m.group = c.group; m.cid = c.id; }
-    times.forEach(t => { if (m.taken[t] === undefined) m.taken[t] = false; });
-    logEv('med', 'Изменён препарат ' + name + (ch.length ? ': ' + ch.join('; ') : ' (без существенных изменений)'));
-    closeSheet(); renderAll(); return toast('Изменения сохранены');
-  }
-  const m = c ? medFromCat(c, { name, inn, form, dose, freq, times, by, paid }) : { id: nid(), cid: null, name, inn, form, dose, freq, times, by, paid, tags: [], alc: undefined, an: '', group: '', taken: {} };
-  p.meds.push(m);
-  const res = analyze(p.meds, p).filter(a => !a.dis && a.ids.includes(m.id) && a.lvl >= 2);
-  logEv('med', 'Добавлен препарат: ' + name + ' ' + dose + ' (' + freq + ')' + (res.length ? ' — предупреждений: ' + res.length : ''));
-  renderAll();
-  if (res.length) { openS(() => sheet('<div class="modal-title">Препарат добавлен</div><div class="modal-subtitle">Найдено предупреждений: ' + res.length + '. Обсудите их с врачом.</div>' + analyze(p.meds, p).filter(a => a.ids.includes(m.id) && a.lvl >= 2).map(a => riskCard(a, true)).join('') + '<button class="btn-primary" data-act="close">Понятно</button><div class="disclaimer">Приложение не даёт медицинских рекомендаций — решение принимает врач.</div>')); toast('Добавлено. Есть предупреждения о рисках', 'warn'); }
-  else { closeSheet(); toast(c ? 'Препарат добавлен. Рисков не найдено' : 'Препарат добавлен (нет в справочнике — риски не оцениваются)'); }
+function delReading(id) { const p = P(); p.readings = p.readings.filter(r => r.id !== id); save(); render(); toast('Запись удалена'); }
+function editReading(id) {
+  const p = P(), r = p.readings.find(x => x.id === id); if (!r) return;
+  measureModal(r.type, r.cname);
+  $('#m-v1').value = r.v1; if ($('#m-v2')) $('#m-v2').value = r.v2; $('#m-when').value = localDT(r.ts); $('#m-note').value = r.note || '';
+  if (r.type === 'custom') { $('#m-name').value = r.cname || ''; $('#m-unit').value = r.unit || ''; }
+  mbody.dataset.edit = id;
+}
+function saveEditMeasure(id) {
+  const p = P(), r = p.readings.find(x => x.id === id); if (!r) return;
+  const isC = r.type === 'custom', v1 = num($('#m-v1').value), v2 = $('#m-v2') ? num($('#m-v2').value) : 0;
+  if (isNaN(v1)) return toast('Введите корректное значение', true);
+  r.v1 = v1; r.v2 = v2; r.ts = $('#m-when').value ? new Date($('#m-when').value).getTime() : r.ts; r.note = $('#m-note').value.trim();
+  if (isC) { r.cname = $('#m-name').value.trim() || r.cname; r.unit = $('#m-unit').value.trim(); }
+  save(); closeModal(); render(); toast('Запись обновлена');
 }
 
-/* ---- Измерения ---- */
-let mType = 'bp';
-function sheetMeasure(type, editId, cname) {
-  const p = P(), r = editId ? p.readings.find(x => x.id === editId) : null;
-  type = r ? r.type : (type || 'bp'); mType = type;
-  const chips = [['bp', '🩺 Давление'], ['pulse', '💓 Пульс'], ['temp', '🌡️ Темп.'], ['glucose', '🩸 Глюкоза'], ['weight', '⚖️ Вес'], ['custom', '＋ Свой']];
-  const th = p.th[type], cl = CL[type];
-  const hint = type === 'bp' ? 'Ваш порог: от ' + th[2] + '/' + th[3] + ' • Клиническая норма: до ' + cl[2] + '/' + cl[3] : cl ? 'Ваш диапазон: ' + th[0] + '–' + th[1] + ' • Клиническая норма: ' + cl[0] + '–' + cl[1] : '';
-  const lastH = readingsOf(p, 'height').pop(); const nm = r && r.type === 'custom' ? r.cname : (cname || '');
-  let f = '';
-  if (type === 'bp') f = '<div class="form-row"><div class="form-group"><label class="form-label">Верхнее (систолическое)</label><input type="number" inputmode="numeric" class="form-input" id="m-v1" placeholder="120" value="' + (r ? r.v1 : '') + '"></div><div class="form-group"><label class="form-label">Нижнее (диастолическое)</label><input type="number" inputmode="numeric" class="form-input" id="m-v2" placeholder="80" value="' + (r ? r.v2 : '') + '"></div></div>';
-  else if (type === 'custom') f = '<div class="form-row"><div class="form-group"><label class="form-label">Название</label><input class="form-input" id="m-cn" placeholder="Сатурация" value="' + esc(nm) + '"></div><div class="form-group"><label class="form-label">Единицы</label><input class="form-input" id="m-cu" placeholder="%" value="' + esc(r ? r.unit : '') + '"></div></div><div class="form-group"><label class="form-label">Значение</label><input type="text" inputmode="decimal" class="form-input" id="m-v1" value="' + (r ? r.v1 : '') + '"></div>';
-  else f = '<div class="form-group"><label class="form-label">' + MT[type].n + ', ' + MT[type].u + '</label><input type="text" inputmode="decimal" class="form-input" id="m-v1" placeholder="' + { pulse: '72', temp: '36,6', glucose: '5,2', weight: '68' }[type] + '" value="' + (r ? String(r.v1).replace('.', ',') : '') + '"></div>' + (type === 'weight' ? '<div class="form-group"><label class="form-label">Рост, см (для расчёта ИМТ)</label><input type="text" inputmode="decimal" class="form-input" id="m-h" value="' + (lastH ? lastH.v1 : '') + '" placeholder="168"></div>' : '');
-  sheet('<div class="modal-title">' + (r ? 'Изменить запись' : 'Новое измерение') + '</div><div class="modal-subtitle">' + (hint || 'Введите значение и единицы измерения') + '</div>' +
-    (r ? '' : '<div class="filter-chips" style="padding:0 0 14px;flex-wrap:wrap">' + chips.map(c => '<div class="chip ' + (c[0] === type ? 'active' : '') + '" data-act="mtype" data-a="' + c[0] + '">' + c[1] + '</div>').join('') + '</div>') +
-    f + '<div class="form-group"><label class="form-label">Дата и время</label><input type="datetime-local" class="form-input" id="m-ts" value="' + localDT(r ? r.ts : Date.now()) + '"></div><div class="form-group"><label class="form-label">Заметка</label><input class="form-input" id="m-note" placeholder="Например: после прогулки" value="' + esc(r ? r.note : '') + '"></div>' +
-    '<button class="btn-primary" data-act="savem" data-id="' + (editId || '') + '">Сохранить</button>');
-}
-const RNG = { bp: [[50, 260], [30, 160]], pulse: [[25, 230]], temp: [[33, 43]], glucose: [[0.5, 40]], weight: [[2, 400]], height: [[30, 250]], custom: [[-1e6, 1e6]] };
-function saveMeasure(editId) {
-  const p = P(), type = mType, v1 = num($('#m-v1').value), v2 = type === 'bp' ? num($('#m-v2').value) : 0;
-  if (isNaN(v1) || (type === 'bp' && isNaN(v2))) return toast('Введите значение', 'warn');
-  const rg = RNG[type];
-  if (v1 < rg[0][0] || v1 > rg[0][1] || (type === 'bp' && (v2 < rg[1][0] || v2 > rg[1][1]))) return toast('Проверьте значение — оно выглядит нереальным', 'warn');
-  let ts = new Date($('#m-ts').value).getTime(); if (isNaN(ts)) ts = Date.now();
-  const rec = { type, v1, v2, ts, note: $('#m-note').value.trim() };
-  if (type === 'custom') { rec.cname = ($('#m-cn').value || '').trim(); rec.unit = ($('#m-cu').value || '').trim(); if (!rec.cname) return toast('Укажите название показателя', 'warn'); }
-  if (editId) Object.assign(p.readings.find(x => x.id === editId), rec); else p.readings.push(Object.assign({ id: nid() }, rec));
-  if (type === 'weight') { const h = num(($('#m-h') || {}).value); if (!isNaN(h) && h >= 30 && h <= 250) { const lh = readingsOf(p, 'height').pop(); if (!lh || lh.v1 !== h) p.readings.push({ id: nid(), type: 'height', v1: h, v2: 0, ts, note: '' }); } }
-  const ev = evalR(rec, p), nm = type === 'custom' ? rec.cname : MT[type].n, u = type === 'custom' ? rec.unit : MT[type].u;
-  logEv('health', (editId ? 'Изменена запись: ' : '') + nm + ': ' + fv(rec) + ' ' + u + (CL[type] ? ' — ' + ev.t.toLowerCase() : ''));
-  closeSheet(); renderAll();
-  toast(nm + ' ' + fv(rec) + ' — ' + ev.t, ev.s === 'ok' ? '' : 'warn');
-}
-
-/* ---- Пороги ---- */
-function sheetTh() {
+function thModal() {
   const p = P(), t = p.th;
-  const row = (id, l, v, hint) => '<div class="th-row"><div class="th-l">' + l + '<small>' + hint + '</small></div><input type="text" inputmode="decimal" class="form-input" id="' + id + '" value="' + String(v).replace('.', ',') + '"></div>';
-  sheet('<div class="modal-title">Пороги оповещений</div><div class="modal-subtitle">Задайте свою норму — уведомление придёт, если значение выйдет за неё. Рядом показана клиническая норма.</div>' +
-    row('th-sMax', 'Верхнее давление — не выше', t.bp[2], 'клиническая норма: до ' + CL.bp[2]) + row('th-dMax', 'Нижнее давление — не выше', t.bp[3], 'клиническая норма: до ' + CL.bp[3]) +
-    row('th-pMin', 'Пульс — не ниже', t.pulse[0], 'клиническая норма: от ' + CL.pulse[0]) + row('th-pMax', 'Пульс — не выше', t.pulse[1], 'клиническая норма: до ' + CL.pulse[1]) +
-    row('th-tMax', 'Температура — не выше', t.temp[1], 'клиническая норма: до ' + String(CL.temp[1]).replace('.', ',')) +
-    row('th-gMin', 'Глюкоза — не ниже', t.glucose[0], 'клиническая норма натощак: от ' + String(CL.glucose[0]).replace('.', ',')) + row('th-gMax', 'Глюкоза — не выше', t.glucose[1], 'клиническая норма натощак: до ' + String(CL.glucose[1]).replace('.', ',')) +
-    '<div class="info-box mid">Если ваша граница шире клинической, мы покажем напоминание согласовать её с врачом. Показания выше клинической нормы, но в пределах вашей, помечаются жёлтым.</div>' +
-    '<button class="btn-primary" data-act="savetb">Сохранить пороги</button><button class="btn-ghost" data-act="resettb">Сбросить к клиническим нормам</button>');
+  openModal('<div class="modal-handle"></div><div class="modal-title">Пороги показателей</div><div class="modal-subtitle">Когда значение выходит за эти границы, приложение подсвечивает его и присылает уведомление</div>' +
+    '<div class="form-group"><label class="form-label">Давление, мм рт. ст. (сист./диаст.)</label><div class="form-row"><input class="form-input" id="th-bp-s" type="number" value="' + t.bp[2] + '"><input class="form-input" id="th-bp-d" type="number" value="' + t.bp[3] + '"></div></div>' +
+    '<div class="form-row"><div class="form-group"><label class="form-label">Пульс, нижняя</label><input class="form-input" id="th-pulse-0" type="number" value="' + t.pulse[0] + '"></div><div class="form-group"><label class="form-label">Пульс, верхняя</label><input class="form-input" id="th-pulse-1" type="number" value="' + t.pulse[1] + '"></div></div>' +
+    '<div class="form-row"><div class="form-group"><label class="form-label">Температура, °C</label><input class="form-input" id="th-temp-1" type="number" step="0.1" value="' + t.temp[1] + '"></div><div class="form-group"><label class="form-label">Глюкоза, ммоль/л</label><input class="form-input" id="th-glucose-1" type="number" step="0.1" value="' + t.glucose[1] + '"></div></div>' +
+    '<button class="btn-primary" data-act="save-th">Сохранить пороги</button><button class="btn-ghost" data-act="close">Отмена</button>');
 }
 function saveTh() {
-  const p = P(), g = id => num($('#' + id).value), v = { sMax: g('th-sMax'), dMax: g('th-dMax'), pMin: g('th-pMin'), pMax: g('th-pMax'), tMax: g('th-tMax'), gMin: g('th-gMin'), gMax: g('th-gMax') };
-  if (Object.values(v).some(x => isNaN(x))) return toast('Заполните все поля числами', 'warn');
-  p.th.bp[2] = v.sMax; p.th.bp[3] = v.dMax; p.th.pulse = [v.pMin, v.pMax]; p.th.temp[1] = v.tMax; p.th.glucose = [v.gMin, v.gMax];
-  const wide = v.sMax > CL.bp[2] || v.dMax > CL.bp[3] || v.pMin < CL.pulse[0] || v.pMax > CL.pulse[1] || v.tMax > CL.temp[1] || v.gMin < CL.glucose[0] || v.gMax > CL.glucose[1];
-  logEv('health', 'Изменены пороги оповещений'); closeSheet(); renderAll();
-  toast(wide ? 'Сохранено. Ваши границы шире клинических — согласуйте с врачом' : 'Пороги сохранены', wide ? 'warn' : '');
+  const p = P(), t = p.th;
+  t.bp = [90, 60, +$('#th-bp-s').value, +$('#th-bp-d').value];
+  t.pulse = [+$('#th-pulse-0').value, +$('#th-pulse-1').value];
+  t.temp = [36, +$('#th-temp-1').value];
+  t.glucose = [3.9, +$('#th-glucose-1').value];
+  save(); closeModal(); render(); toast('Пороги обновлены');
 }
 
-/* ---- Передать врачу / экспорт ---- */
-function sheetShare(di) {
+function doctorsModal() {
   const p = P();
-  sheet('<div class="modal-title">Передать врачу</div><div class="modal-subtitle">Выберите врача и что отправить. Данные можно выгрузить файлом.</div>' +
-    '<div class="form-group"><label class="form-label">Врач</label><select class="form-input" id="sh-doc">' + (p.doctors.length ? p.doctors.map((d, i) => '<option value="' + i + '" ' + (i === di ? 'selected' : '') + '>' + esc(d.n) + ' — ' + esc(d.s) + '</option>').join('') : '<option value="-1">Врач не указан</option>') + '</select></div>' +
-    '<div class="info-rows" style="padding:0 14px">' + swRowId('sh-meds', 'Лекарственный анамнез', 'Список препаратов, дозы, кто назначил', true) + swRowId('sh-health', 'Показатели здоровья', 'Давление, пульс, глюкоза и др.', true) + swRowId('sh-risk', 'Выявленные риски', 'Предупреждения о взаимодействиях', true) + '</div>' +
-    '<div class="form-group" style="margin-top:14px"><label class="form-label">Самочувствие / комментарий</label><textarea class="form-input" id="sh-note" rows="3" placeholder="Например: по утрам бывает головная боль">' + (p.mood ? '' : '') + '</textarea></div>' +
-    '<button class="btn-primary" data-act="sharesend">Отправить врачу</button><div class="form-row"><button class="btn-ghost" data-act="csv">📊 Excel (CSV)</button><button class="btn-ghost" data-act="pdf">📄 PDF</button></div><div class="disclaimer">В демо-версии отправка имитируется. В рабочей версии данные передаются в МИС по защищённому каналу (152-ФЗ).</div>');
+  openModal('<div class="modal-handle"></div><div class="modal-title">Мои врачи</div><div class="modal-subtitle">Список специалистов, которым можно передать дневник</div>' +
+    p.doctors.map(d => '<div class="info-rows"><div class="info-row"><span>' + esc(d.s) + '</span><b>' + esc(d.n) + '</b></div><div class="info-row"><span>Место</span><b>' + esc(d.c) + (d.paid ? ' • платно' : '') + '</b></div></div>').join('') +
+    '<button class="btn-ghost" data-act="close">Закрыть</button>');
 }
-const swRowId = (id, t, s, on) => '<div class="set-row"><div><div class="set-t" style="font-size:13px">' + t + '</div><div class="set-s">' + s + '</div></div><label class="sw" style="margin-left:auto"><input type="checkbox" id="' + id + '" ' + (on ? 'checked' : '') + '><span></span></label></div>';
-function shareOpts() { return { meds: !$('#sh-meds') || $('#sh-meds').checked, health: !$('#sh-health') || $('#sh-health').checked, risk: !$('#sh-risk') || $('#sh-risk').checked, note: $('#sh-note') ? $('#sh-note').value.trim() : '' }; }
-function reportData(p, o) {
-  const al = analyze(p.meds, p).filter(a => !a.dis);
-  return { meds: o.meds ? p.meds.map(m => [m.name, m.inn, m.form, m.dose, m.freq, m.times.join(', ') || 'по необходимости', BY[m.by][1].slice(3), m.paid ? 'да' : 'нет', m.alc !== undefined ? ALCL[m.alc].slice(3) : '—']) : [],
-    read: o.health ? p.readings.slice().sort((a, b) => b.ts - a.ts).map(r => [r.type === 'custom' ? r.cname : MT[r.type].n, fv(r), r.type === 'custom' ? r.unit : MT[r.type].u, new Date(r.ts).toLocaleString('ru-RU'), CL[r.type] ? evalR(r, p).t : '', r.note || '']) : [],
-    risk: o.risk ? al.map(a => [LVL[a.lvl][3], a.title, a.effect]) : [] };
+function remindModal() {
+  const s = S.set, sw = (id, l, sub) => '<div class="set-row"><div class="set-t">' + l + '<div class="set-s">' + sub + '</div></div><label class="sw"><input type="checkbox" id="' + id + '"' + (s[id] ? ' checked' : '') + '><span></span></label></div>';
+  openModal('<div class="modal-handle"></div><div class="modal-title">Напоминания</div>' +
+    sw('remind','Напоминать о приёме','За указанное время до приёма') + sw('missed','Сообщать о пропуске','Если приём не отмечен в течение 30 минут') + sw('inter','Проверять взаимодействия','Уведомлять о среднем и высоком риске') + sw('alc','Предупреждать об алкоголе','Показывать несовместимые препараты') +
+    '<div class="form-group"><label class="form-label">За сколько минут напоминать</label><input class="form-input" id="s-lead" type="number" value="' + s.lead + '"></div>' +
+    '<button class="btn-primary" data-act="save-remind">Сохранить</button><button class="btn-ghost" data-act="close">Отмена</button>');
 }
-function doCSV() {
-  const p = P(), d = reportData(p, shareOpts()), q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"', L = [];
-  const sec = (t, h, rows) => { if (!rows.length) return; L.push(q(t)); L.push(h.map(q).join(';')); rows.forEach(r => L.push(r.map(q).join(';'))); L.push(''); };
-  L.push([q('Дневник лекарственного анамнеза'), q(p.name), q('Сформировано'), q(new Date().toLocaleString('ru-RU'))].join(';')); L.push('');
-  sec('ПРЕПАРАТЫ', ['Название', 'МНН', 'Форма', 'Дозировка', 'Кратность', 'Время приёма', 'Кто назначил', 'Платная клиника', 'Алкоголь'], d.meds);
-  sec('ПОКАЗАТЕЛИ', ['Показатель', 'Значение', 'Единицы', 'Дата', 'Оценка', 'Заметка'], d.read);
-  sec('РИСКИ ВЗАИМОДЕЙСТВИЙ', ['Уровень', 'Сочетание', 'Описание'], d.risk);
-  const blob = new Blob(['\ufeff' + L.join('\r\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'lekarstva_' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
-  logEv('share', 'Выгружен файл CSV (Excel)'); renderAll(); toast('Файл CSV скачан');
+function saveRemind() {
+  S.set.remind = $('#remind').checked; S.set.missed = $('#missed').checked; S.set.inter = $('#inter').checked; S.set.alc = $('#alc').checked;
+  S.set.lead = Math.max(0, +$('#s-lead').value || 15);
+  save(); closeModal(); render(); toast('Настройки сохранены');
 }
-function doPDF() {
-  const p = P(), o = shareOpts(), d = reportData(p, o), tb = (h, rows) => rows.length ? '<table><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map(x => '<td>' + esc(x) + '</td>').join('') + '</tr>').join('') + '</table>' : '';
-  const html = '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Лекарственный анамнез</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#1a1a1a}h1{color:#2563eb;font-size:22px}h2{font-size:15px;margin-top:22px}table{border-collapse:collapse;width:100%;font-size:11px}th,td{border:1px solid #d1d5db;padding:5px 7px;text-align:left}th{background:#eff6ff}.n{font-size:11px;color:#6b7280;margin-top:20px}</style></head><body><h1>Лекарственный анамнез</h1><div>' + esc(p.name) + ', ' + p.age + ' • ' + new Date().toLocaleString('ru-RU') + '</div>' + (o.note ? '<h2>Самочувствие</h2><div>' + esc(o.note) + '</div>' : '') +
-    (d.meds.length ? '<h2>Препараты</h2>' + tb(['Название', 'МНН', 'Форма', 'Доза', 'Кратность', 'Время', 'Назначил', 'Платно', 'Алкоголь'], d.meds) : '') + (d.read.length ? '<h2>Показатели</h2>' + tb(['Показатель', 'Значение', 'Ед.', 'Дата', 'Оценка', 'Заметка'], d.read) : '') + (d.risk.length ? '<h2>Риски взаимодействий</h2>' + tb(['Уровень', 'Сочетание', 'Описание'], d.risk) : '') +
-    '<div class="n">Документ сформирован приложением МедДневник и не является медицинским заключением. Решения о терапии принимает врач.</div></body></html>';
-  const w = window.open('', '_blank');
-  if (!w) return toast('Разрешите всплывающие окна, чтобы открыть PDF', 'warn');
-  w.document.write(html); w.document.close(); setTimeout(() => w.print(), 400);
-  logEv('share', 'Сформирован отчёт PDF'); renderAll();
-}
-
-/* ---- Врачи, семья, профиль здоровья, настройки, обучение ---- */
-function sheetDocs() {
+function shareModal() {
   const p = P();
-  sheet('<div class="modal-title">Мои врачи</div><div class="modal-subtitle">Кому вы можете передавать данные</div>' + (p.doctors.length ? p.doctors.map((d, i) => '<div class="fam"><div class="f-av">' + ini(d.n) + '</div><div style="flex:1"><div class="f-n">' + esc(d.n) + '</div><div class="f-s">' + esc(d.s) + ' • ' + esc(d.c) + (d.paid ? ' • платно' : '') + '</div></div><button class="notif-btn take" data-act="share" data-a="' + i + '">Передать</button></div>').join('') : empty('Врачи не добавлены', '')));
+  openModal('<div class="modal-handle"></div><div class="modal-title">Передать врачу</div><div class="modal-subtitle">Сформируем сводку по препаратам, давлениям и приёмам за последние 30 дней</div>' +
+    '<div class="form-group"><label class="form-label">Кому</label><select class="form-input" id="sh-doc">' + p.doctors.map(d => '<option>' + esc(d.n + ' — ' + d.s) + '</option>').join('') + '</select></div>' +
+    '<div class="form-group"><label class="form-label">Способ</label><select class="form-input" id="sh-way"><option>Ссылка с кодом</option><option>PDF на почту</option><option>Отправить в мессенджер</option></select></div>' +
+    '<div class="info-box blue">В сводку попадут только данные дневника: препараты, приёмы, измерения и отметки о рисках.</div>' +
+    '<button class="btn-primary" data-act="do-share">Передать</button><button class="btn-ghost" data-act="close">Отмена</button>');
 }
-function sheetFamily() {
-  sheet('<div class="modal-title">Семейный доступ</div><div class="modal-subtitle">Ведите дневник для близких — у каждого свои препараты, показатели и напоминания</div>' + S.profiles.map(p => '<div class="fam ' + (p.id === S.cur ? 'cur' : '') + '" data-act="switch" data-id="' + p.id + '"><div class="f-av">' + ini(p.name) + '</div><div style="flex:1"><div class="f-n">' + esc(p.name) + '</div><div class="f-s">' + esc(p.rel) + ' • ' + p.age + ' • препаратов: ' + p.meds.length + '</div></div>' + (p.id === S.cur ? '<span class="badge doctor">Активен</span>' : '') + '</div>').join('') + '<button class="btn-primary" data-act="newprof">+ Добавить близкого</button>');
+function doShare() {
+  const d = $('#sh-doc').value, w = $('#sh-way').value;
+  logEv('share', 'Сводка за 30 дней передана: ' + d + ' (' + w + ')');
+  save(); closeModal(); render(); toast('Сводка сформирована и передана');
 }
-function sheetNewProf() {
-  sheet('<div class="modal-title">Новый профиль</div><div class="modal-subtitle">Например, пожилой родственник или ребёнок</div><div class="form-group"><label class="form-label">Имя</label><input class="form-input" id="np-n" placeholder="Мария Ивановна"></div><div class="form-row"><div class="form-group"><label class="form-label">Кто это</label><select class="form-input" id="np-r"><option>Мама</option><option>Папа</option><option>Бабушка</option><option>Дедушка</option><option>Ребёнок</option><option>Супруг(а)</option><option>Другое</option></select></div><div class="form-group"><label class="form-label">Возраст</label><input type="number" class="form-input" id="np-a" placeholder="65"></div></div><button class="btn-primary" data-act="savenp">Создать профиль</button>');
+function pharmModal() {
+  const p = P(), names = p.meds.slice(0, 3);
+  const PH = [['Аптека «Здоровье»','ул. Ленина, 12 • 350 м',1],['Аптека «Плюс»','пр-т Мира, 44 • 900 м',2],['Аптека «Норма»','ул. Гагарина, 8 • 1,4 км',3]];
+  openModal('<div class="modal-handle"></div><div class="modal-title">Аптеки рядом</div><div class="modal-subtitle">Демо-данные: наличие и цены условны</div>' +
+    PH.map(x => '<div class="pharm"><div class="p-ic">🏥</div><div class="p-in"><div class="p-n">' + x[0] + '</div><div class="p-a">' + x[1] + '</div></div><div class="p-pr"><b>' + (x[2] === 1 ? 'В наличии' : x[2] === 2 ? 'Мало' : 'Нет') + '</b><span style="color:' + (x[2] === 1 ? '#10b981' : x[2] === 2 ? '#f59e0b' : '#ef4444') + '">' + (names[0] ? esc(names[0].name) : '') + '</span></div></div>').join('') +
+    '<button class="btn-ghost" data-act="close">Закрыть</button>');
 }
-function sheetCtx() {
-  const p = P(), c = p.ctx, F = [['htn', 'Гипертония'], ['dm', 'Сахарный диабет'], ['chol', 'Высокий холестерин'], ['thyroid', 'Щитовидная железа'], ['asthma', 'Бронхиальная астма'], ['ulcer', 'Гастрит / язва'], ['kidney', 'Снижена функция почек'], ['liver', 'Снижена функция печени'], ['pregnant', 'Беременность']];
-  sheet('<div class="modal-title">Профиль здоровья</div><div class="modal-subtitle">Эти данные помогают оценивать риски точнее и не пугать лишним</div><div class="form-group"><label class="form-label">Возраст</label><input type="number" class="form-input" id="cx-age" value="' + (c.age || '') + '"></div><div class="form-group"><label class="form-label">Диагнозы и особенности</label><div class="filter-chips" style="padding:0;flex-wrap:wrap">' + F.map(f => '<div class="chip ' + (c[f[0]] ? 'active' : '') + '" data-act="cxchip" data-a="' + f[0] + '">' + f[1] + '</div>').join('') + '</div></div><div class="form-group"><label class="form-label">Аллергии (через запятую)</label><input class="form-input" id="cx-al" placeholder="пенициллин, аспирин" value="' + esc((c.allergies || []).join(', ')) + '"></div><button class="btn-primary" data-act="savecx">Сохранить</button>');
+function lessonsModal() {
+  const L = [
+    ['Как принимать лекарства правильно','3 мин',['Принимайте в одно и то же время','Не удваивайте дозу при пропуске — уточните у врача','Записывайте приём в дневник сразу']],
+    ['Что делать при пропуске приёма','2 мин',['Если прошло немного времени — примите','Если близко к следующему приёму — пропустите','Никогда не принимайте двойную дозу без консультации']],
+    ['Безопасность и алкоголь','4 мин',['Многие препараты несовместимы с алкоголем','Проверяйте раздел «Совместимость»','При сомнениях — спросите врача или фармацевта']],
+    ['Как измерять давление дома','3 мин',['Посидите 5 минут перед измерением','Манжета на уровне сердца','Измеряйте 2 раза с интервалом 1 минута']]
+  ];
+  openModal('<div class="modal-handle"></div><div class="modal-title">Обучение и подсказки</div><div class="modal-subtitle">Короткие уроки о безопасном приёме препаратов</div>' +
+    L.map((x, i) => '<div class="lesson" data-act="lesson" data-a="' + i + '"><div class="lesson-h"><div class="l-thumb" data-d="' + x[1] + '">▶</div><div><div class="l-t">' + x[0] + '</div><div class="l-s">' + x[1] + ' • видео/текст</div></div><div class="menu-arrow" style="margin-left:auto">›</div></div><div class="lesson-b"><ul>' + x[2].map(y => '<li>' + y + '</li>').join('') + '</ul></div></div>').join('') +
+    '<button class="btn-ghost" data-act="close">Закрыть</button>');
 }
-function sheetRemind() {
+function ctxModal() {
+  const p = P(), c = p.ctx;
+  const chk = (id, l, v) => '<div class="set-row"><div class="set-t">' + l + '</div><label class="sw"><input type="checkbox" id="' + id + '"' + (v ? ' checked' : '') + '><span></span></label></div>';
+  openModal('<div class="modal-handle"></div><div class="modal-title">Профиль здоровья</div><div class="modal-subtitle">Помогает точнее оценивать риски и давать советы</div>' +
+    '<div class="form-group"><label class="form-label">Возраст</label><input class="form-input" id="c-age" type="number" value="' + (c.age || p.age) + '"></div>' +
+    chk('c-htn','Гипертония',c.htn) + chk('c-dm','Сахарный диабет',c.dm) + chk('c-kidney','Сниженная функция почек',c.kidney) + chk('c-liver','Нарушение функции печени',c.liver) + chk('c-ulcer','Язва/гастрит',c.ulcer) + chk('c-asthma','Бронхиальная астма',c.asthma) + chk('c-pregnant','Беременность',c.pregnant) +
+    '<div class="form-group"><label class="form-label">Аллергии (через запятую)</label><input class="form-input" id="c-all" value="' + esc((c.allergies || []).join(', ')) + '" placeholder="пенициллин"></div>' +
+    '<button class="btn-primary" data-act="save-ctx">Сохранить</button><button class="btn-ghost" data-act="close">Отмена</button>');
+}
+function saveCtx() {
+  const p = P(), c = p.ctx;
+  p.age = +$('#c-age').value || p.age; c.age = p.age;
+  c.htn = $('#c-htn').checked; c.dm = $('#c-dm').checked; c.kidney = $('#c-kidney').checked; c.liver = $('#c-liver').checked;
+  c.ulcer = $('#c-ulcer').checked; c.asthma = $('#c-asthma').checked; c.pregnant = $('#c-pregnant').checked;
+  c.allergies = $('#c-all').value.split(',').map(s => s.trim()).filter(Boolean);
+  logEv('ctx', 'Обновлён профиль здоровья'); save(); closeModal(); render(); toast('Профиль обновлён');
+}
+function settingsModal() {
   const s = S.set;
-  sheet('<div class="modal-title">Настройки напоминаний</div><div class="modal-subtitle">Что и когда вам напоминать</div>' + swRow('Напоминания о приёме', 'Сообщим, когда пора принять лекарство', 'remind', s.remind) + swRow('Уведомления о пропуске', 'Если приём не отмечен более 30 минут', 'missed', s.missed) + swRow('Взаимодействия препаратов', 'Предупреждения о рисках сочетаний', 'inter', s.inter) + swRow('Алкоголь', 'Предупреждения о несовместимости с алкоголем', 'alc', s.alc) +
-    '<div class="form-group" style="margin-top:14px"><label class="form-label">Напомнить заранее</label><select class="form-input" id="lead-sel">' + [0, 5, 15, 30].map(x => '<option value="' + x + '" ' + (+s.lead === x ? 'selected' : '') + '>' + (x ? 'за ' + x + ' мин' : 'в момент приёма') + '</option>').join('') + '</select></div>');
+  openModal('<div class="modal-handle"></div><div class="modal-title">Настройки</div>' +
+    '<div class="set-row"><div class="set-t">Простой режим<div class="set-s">Крупные кнопки и текст — удобно для пожилых</div></div><label class="sw"><input type="checkbox" id="s-simple"' + (s.simple ? ' checked' : '') + '><span></span></label></div>' +
+    '<div class="set-row"><div class="set-t">Подсказки на главной</div><label class="sw"><input type="checkbox" id="s-hint"' + (s.hint ? ' checked' : '') + '><span></span></label></div>' +
+    '<div class="set-row"><div class="set-t">Premium<div class="set-s">Полная база заболеваний</div></div><label class="sw"><input type="checkbox" id="s-prem"' + (s.premium ? ' checked' : '') + '><span></span></label></div>' +
+    '<button class="btn-primary" data-act="save-settings">Сохранить</button><button class="btn-ghost danger" data-act="logout">Сбросить все данные</button><button class="btn-ghost" data-act="close">Закрыть</button>');
 }
-function sheetSettings() {
-  const s = S.set;
-  sheet('<div class="modal-title">Настройки</div><div class="modal-subtitle">Внешний вид и дополнительные функции</div>' + swRow('Простой режим', 'Крупные шрифты и кнопки, контрастные цвета, голосовое управление', 'simple', s.simple) + swRow('Подсказки на главной', '', 'hint', s.hint) + swRow('Premium (демо)', 'База заболеваний и персональные советы', 'premium', s.premium) +
-    '<button class="btn-ghost" data-act="lessons">🎓 Обучение и видеоуроки</button><button class="btn-ghost danger" data-act="reset">Сбросить демо-данные</button><div class="disclaimer">Данные хранятся локально в браузере. В рабочей версии — шифрование, аутентификация и резервное копирование на сервере.</div>');
+function saveSettings() {
+  S.set.simple = $('#s-simple').checked; S.set.hint = $('#s-hint').checked; S.set.premium = $('#s-prem').checked;
+  save(); closeModal(); render(); toast('Настройки сохранены');
 }
-const LESSONS = [
- ['Как добавить препарат', '1:20', ['Нажмите синюю кнопку «+» на главной.', 'Сфотографируйте упаковку или введите название — подставятся МНН, форма и доза.', 'Укажите время приёма и кто назначил препарат.', 'Нажмите «Сохранить» — приложение сразу проверит совместимость.']],
- ['Как отметить приём', '0:45', ['На главной нажмите круг справа от препарата.', 'Зелёная галочка — приём отмечен.', 'Пропущенные приёмы подсвечиваются красным и появляются в уведомлениях.']],
- ['Давление, пульс, глюкоза', '1:10', ['Откройте вкладку «Здоровье» и нажмите на нужный показатель.', 'Введите значение — приложение сравнит его с вашей и клинической нормой.', 'Свои пороги меняются кнопкой «Пороги».']],
- ['Предупреждения о рисках', '1:35', ['Красный — высокий риск, жёлтый — средний, зелёный — низкий.', 'Нажмите «Почему?», чтобы увидеть факторы, повлиявшие на оценку.', 'Если врач назначил сочетание намеренно — нажмите «Врач знает».']],
- ['Дневник для близких', '1:00', ['Нажмите на круглый аватар на главной или «Семейный доступ» в профиле.', 'Добавьте профиль родственника и переключайтесь между ними.']],
- ['Простой режим и голос', '0:50', ['В «Настройках» включите «Простой режим» — всё станет крупнее.', 'Нажмите «Управлять голосом» и скажите: «принял», «давление» или «лекарства».']]
-];
-function sheetLessons() {
-  sheet('<div class="modal-title">Обучение</div><div class="modal-subtitle">Видеоуроки и подсказки — доступны в любой момент</div>' + LESSONS.map((l, i) => '<div class="lesson"><div class="lesson-h" data-act="lesson"><div class="l-thumb" data-d="' + l[1] + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div><div><div class="l-t">' + l[0] + '</div><div class="l-s">Видеоурок • ' + l[1] + '</div></div></div><div class="lesson-b"><ol>' + l[2].map(x => '<li>' + x + '</li>').join('') + '</ol></div></div>').join(''));
+function familyModal() {
+  openModal('<div class="modal-handle"></div><div class="modal-title">Семейный доступ</div><div class="modal-subtitle">Переключитесь на профиль близкого человека или вернитесь к своему</div>' +
+    S.profiles.map(p => '<div class="fam' + (p.id === S.cur ? ' cur' : '') + '" data-act="switch" data-id="' + p.id + '"><div class="f-av">' + ini(p.name) + '</div><div><div class="f-n">' + esc(p.name) + '</div><div class="f-s">' + esc(p.rel) + ' • ' + p.age + ' лет</div></div></div>').join('') +
+    '<button class="btn-ghost" data-act="close">Закрыть</button>');
 }
-function sheetKB(id) {
-  const d = DIS.find(x => x.id === id), p = P(), pr = S.set.premium, pers = d.pers(p);
-  const sec = (t, ic, items, lock) => '<div class="acc ' + (lock ? 'lock' : 'open') + '"><div class="acc-h" data-act="acc">' + ic + ' ' + t + (lock ? ' <span class="badge premium">★</span>' : '') + '<span class="menu-arrow">›</span></div><div class="acc-b"><ul>' + items.map(x => '<li>' + x + '</li>').join('') + '</ul></div></div>';
-  sheet('<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px"><div class="med-icon pill" style="font-size:28px;width:58px;height:58px">' + d.ic + '</div><div><div class="modal-title" style="margin:0">' + d.n + '</div><div class="modal-subtitle" style="margin:0">' + d.s + '</div></div></div>' +
-    sec('Симптомы', '🩺', d.sym, false) + sec('Диагностика', '🔬', d.dia, !pr) + sec('Лечение', '💊', d.tr, !pr) + sec('Прогноз', '📈', d.pr, !pr) + sec('Образ жизни', '🥗', d.life, !pr) +
-    sec('Рекомендации для вас', '✨', pers.length ? pers : ['Добавьте диагноз в «Профиль здоровья», чтобы получать советы под ваш случай.'], !pr) +
-    (pr ? '' : '<button class="btn-primary" data-act="premium">★ Открыть все разделы (демо Premium)</button>') + '<div class="disclaimer">Справочная информация не заменяет консультацию врача.</div>');
+function premiumModal() {
+  openModal('<div class="modal-handle"></div><div class="modal-title">★ Premium</div><div class="modal-subtitle">База заболеваний, персональные рекомендации и расширенные отчёты</div>' +
+    '<div class="info-rows"><div class="info-row"><span>База заболеваний</span><b>Полный текст</b></div><div class="info-row"><span>Рекомендации под профиль</span><b>Да</b></div><div class="info-row"><span>Отчёты врачу</span><b>PDF и ссылка</b></div></div>' +
+    '<div class="info-box mid">Демо-режим: Premium включается кнопкой ниже и не требует оплаты.</div>' +
+    '<button class="btn-primary" data-act="premium-on">Включить Premium</button><button class="btn-ghost" data-act="close">Отмена</button>');
+}
+function voiceModal() {
+  openModal('<div class="modal-handle"></div><div class="modal-title">🎤 Голосовое управление</div><div class="modal-subtitle">Демо: скажите одну из фраз</div>' +
+    '<div class="info-box blue">«Принял» — отметить ближайший приём<br>«Давление 130 на 80» — записать измерение<br>«Лекарства» — открыть список препаратов</div>' +
+    '<button class="btn-ghost" data-act="close">Закрыть</button>');
 }
 
-/* ====================== ГОЛОС ====================== */
-function voice() {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return toast('Голосовое управление недоступно в этом браузере', 'warn');
-  try {
-    const r = new SR(); r.lang = 'ru-RU'; r.interimResults = false; toast('Слушаю… скажите команду');
-    r.onresult = e => {
-      const t = e.results[0][0].transcript.toLowerCase();
-      if (/принял|приняла|выпил/.test(t)) A.bigtake(); else if (/давлен/.test(t)) sheetMeasure('bp'); else if (/лекарств|препарат/.test(t)) go('meds'); else if (/уведомл/.test(t)) go('notifs'); else if (/здоров|показател/.test(t)) go('health'); else if (/профил/.test(t)) go('profile'); else if (/аптек/.test(t)) sheetPharm(); else if (/главн|домой/.test(t)) go('home');
-      else toast('Не удалось распознать: «' + t + '»', 'warn');
-    };
-    r.onerror = () => toast('Не удалось распознать голос', 'warn'); r.start();
-  } catch (e) { toast('Голосовое управление недоступно', 'warn'); }
-}
-
-/* ====================== ДЕЙСТВИЯ ====================== */
-let scanT;
-const A = {
-  go: el => { go(el.dataset.a); },
-  back: () => go(ret || 'profile'),
-  family: () => sheetFamily(),
-  switch: el => { S.cur = el.dataset.id; closeSheet(); go('home'); toast('Профиль: ' + P().name); },
-  newprof: () => sheetNewProf(),
-  savenp: () => {
-    const n = $('#np-n').value.trim(), a = parseInt($('#np-a').value, 10);
-    if (!n || isNaN(a)) return toast('Укажите имя и возраст', 'warn');
-    const id = 'p' + nid(); S.profiles.push({ id, name: n, rel: $('#np-r').value, age: a, city: P().city, day: dayKey(), ctx: { age: a, allergies: [] }, th: DEF_TH(), dismissed: {}, snoozed: {}, base: { t: 0, n: 0 }, streak: 0, mood: null, doctors: [], meds: [], readings: [], log: [] });
-    S.cur = id; closeSheet(); go('home'); toast('Профиль создан');
-  },
-  take: el => {
-    const p = P(), m = p.meds.find(x => x.id === el.dataset.id), t = el.dataset.t; if (!m) return;
-    m.taken[t] = !m.taken[t];
-    if (m.taken[t]) { logEv('dose', 'Отмечен приём: ' + m.name + ' ' + m.dose + ' (' + t + ')'); toast('Приём отмечен: ' + m.name); } else { logEv('dose', 'Отметка снята: ' + m.name + ' (' + t + ')'); toast('Отметка снята'); }
-    renderAll();
-  },
-  bigtake: () => { const p = P(), d = nextDose(p); if (!d) return toast('Все приёмы на сегодня отмечены'); d.m.taken[d.t] = true; logEv('dose', 'Отмечен приём: ' + d.m.name + ' ' + d.m.dose + ' (' + d.t + ')'); renderAll(); toast('Приём отмечен: ' + d.m.name); },
-  card: el => openS(() => sheetMed(el.dataset.id)),
-  cat: el => openS(() => sheetCat(el.dataset.id)),
-  addcat: el => { const c = catById(el.dataset.id); closeSheet(); sheetAdd({ name: c.name, inn: c.inn, form: c.form, dose: c.dose, by: 'doctor', times: [] }); },
-  edit: el => sheetAdd(null, el.dataset.id),
-  del: el => { el.textContent = 'Нажмите ещё раз для удаления'; el.dataset.act = 'delok'; },
-  delok: el => { const p = P(), m = p.meds.find(x => x.id === el.dataset.id); p.meds = p.meds.filter(x => x.id !== el.dataset.id); logEv('med', 'Удалён препарат: ' + m.name); closeSheet(); renderAll(); toast('Препарат удалён'); },
-  mtab: el => { mt = el.dataset.a; mq = ''; $('#search-input').value = ''; renderMeds(); },
-  gocompat: () => { mt = 'compat'; go('meds'); },
-  presc: el => { $$('.prescriber-option').forEach(x => x.classList.remove('selected')); el.classList.add('selected'); },
-  savemed: el => saveMed(el.dataset.id),
-  scan: () => $('#scan-file').click(),
-  scancancel: () => { clearTimeout(scanT); $('#scan').classList.remove('active'); },
-  why: el => { const w = el.closest('.notif-content').querySelector('.why'); w.hidden = !w.hidden; },
-  ok: el => { P().dismissed[el.dataset.k] = 1; logEv('med', 'Предупреждение отмечено как учтённое врачом'); renderAll(); refreshSheet(); toast('Учтено. Предупреждение скрыто — его можно вернуть'); },
-  undo: el => { delete P().dismissed[el.dataset.k]; renderAll(); refreshSheet(); toast('Предупреждение возвращено'); },
-  riskopen: el => { const a = analyze(P().meds, P()).find(x => x.k === el.dataset.k); if (!a) return; openS(() => { const b = analyze(P().meds, P()).find(x => x.k === el.dataset.k); sheet('<div class="modal-title">Подробности риска</div><div class="modal-subtitle">Приложение лишь подсвечивает риски — решение принимает врач</div>' + (b ? riskCard(b, true).replace('hidden', '') : '') + '<button class="btn-primary" data-act="close">Закрыть</button>'); }); },
-  snooze: el => { P().snoozed[el.dataset.k] = Date.now() + 10 * 60000; renderAll(); toast('Напомним через 10 минут'); },
+/* ============ ОБРАБОТЧИК КЛИКОВ ============ */
+const ACT = {
+  close: closeModal,
+  go: (el) => { closeModal(); show(el.dataset.a); },
+  back: () => { closeModal(); show('home'); },
+  gocompat: () => { show('meds'); mt = 'compat'; renderMeds(); closeModal(); },
+  take: (el) => { const p = P(), m = p.meds.find(x => x.id === el.dataset.id); if (!m) return; m.taken[el.dataset.t] = !m.taken[el.dataset.t]; if (m.taken[el.dataset.t]) logEv('dose', 'Отмечен приём: ' + m.name + ' (' + el.dataset.t + ')'); save(); render(); toast(m.taken[el.dataset.t] ? 'Приём отмечен' : 'Отметка снята'); },
+  card: (el) => cardModal(el.dataset.id),
+  cat: (el) => { const c = catById(el.dataset.id); if (c) addMedModal({ name: c.name, dose: c.dose }); },
+  addcat: (el) => { const c = catById(el.dataset.id); if (c) addMedModal({ name: c.name, dose: c.dose }); },
+  saveMed, editMed: (el) => editMedModal(el.dataset.id), delMed: (el) => delMed(el.dataset.id),
+  by: (el) => { draft.by = el.dataset.a; $$('.prescriber-option').forEach(x => x.classList.toggle('selected', x.dataset.a === draft.by)); },
+  mtab: (el) => { mt = el.dataset.a; renderMeds(); },
   cand: () => {
-    const c = findCat($('#cand-in').value), box = $('#cand-res'), p = P();
-    if (!c) { box.innerHTML = '<div class="set-s">Выберите препарат из подсказок справочника.</div>'; return; }
-    const cand = medFromCat(c, { id: 'cand' }), rel = analyze([...p.meds, cand], p).filter(a => a.ids.includes('cand'));
-    box.innerHTML = '<div class="info-box ' + ALCI[c.alc] + '" style="margin:0 0 8px"><b>' + esc(c.name) + '</b>: ' + ALCL[c.alc].slice(3) + ' с алкоголем.</div>' + (rel.length ? rel.map(a => riskCard(a, true).replace(' data-act="ok"', ' data-act="none"')).join('') : '<div class="info-box ok" style="margin:0">✅ Значимых взаимодействий с вашим списком не найдено.</div>');
+    const v = $('#cand-in').value.trim(), c = findCat(v);
+    if (!c) return $('#cand-res').innerHTML = '<div class="info-box mid">Препарат не найден в справочнике. Добавьте его вручную.</div>';
+    const m = medFromCat(c), risks = analyze([...P().meds, m], P()).filter(a => !a.dis && a.ids.includes(m.id));
+    $('#cand-res').innerHTML = risks.length ? risks.map(a => '<div class="info-box ' + ALCI[a.lvl - 1] + '"><b>' + esc(a.title) + '</b><br>' + esc(a.effect) + '<br><i>' + esc(a.ask) + '</i></div>').join('') : '<div class="info-box ok">✅ С текущими препаратами значимых взаимодействий не найдено.</div>';
   },
-  measure: el => sheetMeasure(el.dataset.a || 'bp', null, el.dataset.n),
-  mtype: el => sheetMeasure(el.dataset.a),
-  editr: el => sheetMeasure(null, el.dataset.id),
-  delr: el => { if (el.dataset.c !== '1') { el.dataset.c = '1'; el.textContent = '✓?'; el.style.background = '#fee2e2'; return; } const p = P(); const r = p.readings.find(x => x.id === el.dataset.id); p.readings = p.readings.filter(x => x.id !== el.dataset.id); logEv('health', 'Удалена запись: ' + (r.type === 'custom' ? r.cname : MT[r.type].n) + ' ' + fv(r)); renderAll(); toast('Запись удалена'); },
-  savem: el => saveMeasure(el.dataset.id),
-  mood: el => { P().mood = { v: +el.dataset.a, ts: Date.now() }; logEv('health', 'Самочувствие: ' + ['хорошо', 'нормально', 'плохо', 'болею'][+el.dataset.a]); renderAll(); toast('Самочувствие записано'); },
-  th: () => sheetTh(), savetb: () => saveTh(),
-  resettb: () => { const p = P(); p.th = { bp: [...CL.bp], pulse: [...CL.pulse], temp: [...CL.temp], glucose: [...CL.glucose] }; closeSheet(); renderAll(); toast('Пороги сброшены к клиническим'); },
-  share: el => sheetShare(el.dataset.a !== undefined && el.dataset.a !== '' ? +el.dataset.a : 0),
-  sharesend: () => {
-    const p = P(), i = +$('#sh-doc').value, o = shareOpts(); if (i < 0 || !p.doctors[i]) return toast('Сначала добавьте врача', 'warn');
-    const parts = [o.meds && 'препараты', o.health && 'показатели', o.risk && 'риски', o.note && 'комментарий'].filter(Boolean);
-    logEv('share', 'Данные переданы врачу ' + p.doctors[i].n + ' (' + parts.join(', ') + ')'); closeSheet(); renderAll(); toast('Отправлено врачу: ' + p.doctors[i].n);
-  },
-  csv: () => doCSV(), pdf: () => doPDF(),
-  doctors: () => sheetDocs(), remind: () => sheetRemind(), settings: () => sheetSettings(), lessons: () => sheetLessons(),
-  lesson: el => el.parentElement.classList.toggle('open'),
-  ctx: () => sheetCtx(),
-  cxchip: el => el.classList.toggle('active'),
-  savecx: () => { const p = P(), c = p.ctx; ['htn', 'dm', 'chol', 'thyroid', 'asthma', 'ulcer', 'kidney', 'liver', 'pregnant'].forEach(k => { c[k] = !!$('[data-act=cxchip][data-a=' + k + ']').classList.contains('active'); }); const a = parseInt($('#cx-age').value, 10); if (!isNaN(a)) { c.age = a; p.age = a; } c.allergies = $('#cx-al').value.split(',').map(x => x.trim()).filter(Boolean); logEv('ctx', 'Обновлён профиль здоровья'); closeSheet(); renderAll(); toast('Профиль здоровья сохранён'); },
-  pharm: el => sheetPharm(el.dataset.a),
-  kbopen: el => sheetKB(el.dataset.id),
-  acc: el => el.parentElement.classList.toggle('open'),
-  premium: () => { S.set.premium = true; renderAll(); if ($('#modal').classList.contains('active') && $('.acc')) { const t = $('#modal-body .modal-title'); const d = DIS.find(x => x.n === (t && t.textContent)); if (d) sheetKB(d.id); } toast('Premium включён (демо)'); },
-  hintx: () => { S.set.hint = false; renderAll(); },
-  voice: () => voice(),
-  logout: () => toast('В демо-версии выход отключён', 'warn'),
-  reset: () => { S = seed(); save(); closeSheet(); mt = 'mine'; go('home'); toast('Демо-данные восстановлены'); },
-  close: () => closeSheet(),
-  none: () => {}
+  why: (el) => { const w = el.closest('.notif-card').querySelector('.why'); if (w) w.hidden = !w.hidden; },
+  ok: (el) => { P().dismissed[el.dataset.k] = 1; save(); render(); toast('Отмечено: врач знает'); },
+  undo: (el) => { delete P().dismissed[el.dataset.k]; save(); render(); toast('Риск снова в списке'); },
+  snooze: (el) => { P().snoozed[el.dataset.k] = Date.now() + 10 * 60000; save(); render(); toast('Отложено на 10 минут'); },
+  riskopen: (el) => { show('meds'); mt = 'compat'; renderMeds(); closeModal(); },
+  measure: (el) => measureModal(el.dataset.a, el.dataset.n),
+  'save-measure': () => { const id = mbody.dataset.edit; if (id) saveEditMeasure(id); else saveMeasure(); },
+  editr: (el) => editReading(el.dataset.id), delr: (el) => delReading(el.dataset.id),
+  mood: (el) => { P().mood = { v: +el.dataset.a, ts: Date.now() }; save(); renderHealth(); toast('Самочувствие записано'); },
+  th: thModal, 'save-th': saveTh,
+  doctors: doctorsModal, remind: remindModal, 'save-remind': saveRemind,
+  share: shareModal, 'do-share': doShare, pharm: pharmModal,
+  lessons: () => { closeModal(); lessonsModal(); },
+  ctx: ctxModal, 'save-ctx': saveCtx,
+  settings: settingsModal, 'save-settings': saveSettings,
+  family: familyModal,
+  switch: (el) => { S.cur = el.dataset.id; save(); closeModal(); render(); show('home'); toast('Профиль переключён'); },
+  premium: premiumModal, 'premium-on': () => { S.set.premium = true; save(); closeModal(); render(); toast('Premium включён'); },
+  hintx: () => { S.set.hint = false; save(); renderHome(); },
+  bigtake: () => { const nx = nextDose(P()); if (!nx) return toast('Все приёмы уже отмечены'); nx.m.taken[nx.t] = true; logEv('dose', 'Отмечен приём: ' + nx.m.name + ' (' + nx.t + ')'); save(); render(); toast('Приём отмечен'); },
+  voice: voiceModal,
+  scan: () => { const f = $('#scan-file'); f.value = ''; f.click(); },
+  scancancel: () => { $('#scan').classList.remove('active'); },
+  acc: (el) => { const a = el.closest('.acc'); if (a && !a.classList.contains('lock')) a.classList.toggle('open'); },
+  lesson: (el) => { const l = el.closest('.lesson'); if (l) l.classList.toggle('open'); },
+  logout: () => { localStorage.removeItem(KEY); location.reload(); }
 };
 
 document.addEventListener('click', e => {
-  if (e.target === $('#modal')) return closeSheet();
-  const chip = e.target.closest('#filter-chips .chip'); if (chip) { mf = chip.dataset.filter; return renderMeds(); }
-  const lc = e.target.closest('#log-chips .chip'); if (lc) { lf = lc.dataset.log; return renderHistory(); }
-  const nav = e.target.closest('.nav-item'); if (nav) return go(nav.dataset.view);
-  if (e.target.closest('#add-fab')) { return cur === 'health' ? sheetMeasure('bp') : sheetAdd(); }
-  const el = e.target.closest('[data-act]'); if (!el) return;
-  const f = A[el.dataset.act]; if (f) f(el, e);
-});
-document.addEventListener('input', e => {
-  const id = e.target.id;
-  if (id === 'search-input') { mq = e.target.value; renderMeds(); }
-  else if (id === 'kb-search') renderKB();
-  else if (id === 'med-name') { const c = findCat(e.target.value); if (c) { const prev = $('#med-dose').value.trim(); fillForm(c); if (prev) $('#med-dose').value = prev; } }
-});
-document.addEventListener('change', e => {
-  const t = e.target;
-  if (t.dataset && t.dataset.set) { S.set[t.dataset.set] = t.checked; renderAll(); if (t.dataset.set === 'simple') toast(t.checked ? 'Простой режим включён' : 'Простой режим выключен'); }
-  else if (t.id === 'lead-sel') { S.set.lead = +t.value; renderAll(); }
-  else if (t.id === 'ph-sel') $('#ph-list').innerHTML = pharmHTML(catById(t.value));
-  else if (t.id === 'scan-file' && t.files && t.files[0]) {
-    $('#scan').classList.add('active'); clearTimeout(scanT);
-    const seedN = t.files[0].size;
-    scanT = setTimeout(() => { $('#scan').classList.remove('active'); const c = CAT[seedN % CAT.length]; if ($('#med-name')) { fillForm(c); toast('Распознано: ' + c.name + ' ' + c.dose + ' — проверьте данные'); } t.value = ''; }, 2200);
-  }
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const fn = ACT[el.dataset.act];
+  if (!fn) return;
+  e.preventDefault(); e.stopPropagation();
+  fn(el);
 });
 
-/* ====================== ЗАПУСК ====================== */
-$('#cat-list').innerHTML = CAT.map(c => '<option value="' + esc(c.name) + '">' + esc(c.inn) + '</option>').join('');
-function tick() { const d = new Date(); $('#clock').textContent = d.getHours() + ':' + pad(d.getMinutes()); }
-tick(); setInterval(() => { tick(); renderHome(); renderNotifs(); }, 30000);
-renderAll();
+$('#scan-file').addEventListener('change', e => {
+  if (!e.target.files.length) return;
+  $('#scan').classList.add('active');
+  setTimeout(() => {
+    $('#scan').classList.remove('active');
+    const c = CAT[Math.floor(Math.random() * CAT.length)];
+    if (mbody.querySelector('#f-name')) { $('#f-name').value = c.name; $('#f-dose').value = c.dose; toast('Распознано: ' + c.name); }
+    else toast('Упаковка распознана: ' + c.name);
+  }, 2200);
+});
+
+$('#search-input').addEventListener('input', e => { mq = e.target.value; renderMeds(); });
+$('#kb-search').addEventListener('input', e => { kbq = e.target.value; renderKB(); });
+$('#filter-chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; mf = c.dataset.filter; renderMeds(); });
+$('#log-chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; lf = c.dataset.log; renderHistory(); });
+$('#add-fab').addEventListener('click', () => addMedModal());
+$$('.nav-item').forEach(n => n.addEventListener('click', () => show(n.dataset.view)));
+
+/* ============ СТАРТ ============ */
+render();
+show('home');
 </script>
 </body>
 </html>
