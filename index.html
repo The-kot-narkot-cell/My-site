@@ -295,6 +295,82 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
   .page-header { padding-top: 22px; }
   .profile-header { padding-top: 30px; }
 }
+/* ============ ДЕСКТОПНАЯ ВЕРСИЯ (от 900px) ============ */
+@media (min-width: 900px) {
+  body { display: block; padding: 0; min-height: 100vh; background: #eef2f9; }
+
+  /* вместо «телефона» — полноэкранное приложение */
+  .phone { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; background: #f5f7fb; }
+  .notch, .status-bar { display: none; }
+
+  /* нижняя навигация -> боковое меню */
+  .bottom-nav { top: 0; right: auto; bottom: 0; width: 256px; height: auto; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 4px; padding: 88px 16px 20px; border-top: none; border-right: 1px solid rgba(0,0,0,0.06); background: #fff; backdrop-filter: none; }
+  .bottom-nav::before { content: '💊 МедДневник'; position: absolute; top: 30px; left: 24px; font-size: 20px; font-weight: 800; color: #2563eb; letter-spacing: -0.2px; }
+  .bottom-nav::after { content: 'Alt + 1–5 — разделы\A N — добавить препарат\A Esc — закрыть окно'; white-space: pre-line; position: absolute; left: 24px; bottom: 20px; font-size: 11px; line-height: 1.7; color: #9ca3af; font-weight: 600; }
+  .nav-item { flex: none; flex-direction: row; justify-content: flex-start; gap: 14px; padding: 12px 14px; border-radius: 12px; }
+  .nav-item:hover { background: #f1f5f9; }
+  .nav-item.active { background: #dbeafe; }
+  .phone .nav-label { font-size: 14px; }
+  .nav-badge { position: static; margin-left: auto; }
+
+  /* рабочая область */
+  .screen { position: absolute; top: 0; left: 256px; right: 0; bottom: 0; height: auto; padding: 0 0 48px; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+  .screen::-webkit-scrollbar { display: block; width: 8px; }
+  .screen::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+  .view { max-width: 1120px; margin: 0 auto; padding: 24px 16px 0; }
+
+  /* главная: две колонки */
+  #view-home.active { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 8px; align-items: start; }
+  #view-home > .header { grid-column: 1 / -1; border-radius: 24px; margin: 0 20px; padding: 22px 28px 24px; }
+  #home-hint-wrap, #simple-panel, #view-home > .section:nth-child(4) { grid-column: 1 / -1; }
+  #home-hint-wrap:empty { display: none; }
+  .phone.simple #simple-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .phone.simple #simple-panel .big-btn { margin-bottom: 0; }
+  .quick-grid { max-width: 640px; }
+
+  /* списки */
+  #all-meds-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; align-items: start; }
+  #all-meds-list > .med-card { margin-bottom: 0; }
+  #all-meds-list > :is(.stats-grid, .sub-title, .disclaimer, .empty, .info-box.blue) { grid-column: 1 / -1; }
+  #notifs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 20px; align-items: start; }
+  #notifs-list .notif-card { margin: 0; }
+  #notifs-list > .empty { grid-column: 1 / -1; }
+  .metric-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .mood-row { max-width: 560px; }
+  #readings-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  #readings-list > .empty { grid-column: 1 / -1; }
+  .seg { max-width: 520px; }
+  .search-box { max-width: 520px; }
+  #view-profile .profile-header, #view-profile .stats-grid, #view-profile .promo, #view-profile .disclaimer { max-width: 720px; margin-left: auto; margin-right: auto; }
+  #view-profile .stats-grid, #view-profile .menu-list { max-width: 720px; margin-left: auto; margin-right: auto; }
+  #view-profile .stats-grid { padding-left: 0; padding-right: 0; }
+  #view-profile .menu-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0; }
+  #view-profile .menu-item { margin-bottom: 0; }
+  #view-history .section, #view-kb .section, #view-history .filter-chips, #view-kb .search-box { max-width: 820px; }
+
+  /* наведение мышью */
+  .med-card, .quick, .metric, .menu-item, .lesson { transition: transform .15s, box-shadow .15s; }
+  .med-card:hover, .quick:hover, .metric:hover, .menu-item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(30,60,120,0.12); }
+  .chip:hover, .seg-btn:hover, .mood:hover, .icon-btn:hover, .notif-btn:hover, .back-btn:hover { filter: brightness(0.96); }
+  .avatar:hover, .check-btn:hover { transform: scale(1.06); }
+
+  /* кнопка «+» */
+  .add-fab { bottom: 32px; right: 40px; }
+
+  /* модальные окна — по центру */
+  .modal-overlay { align-items: center; justify-content: center; background: rgba(15,23,42,0.45); }
+  .modal { width: 520px; max-width: 92%; max-height: 90%; border-radius: 24px; animation: fadeIn .2s ease; }
+  .modal-handle { display: none; }
+
+  /* уведомление сверху по центру */
+  .toast { left: 50%; right: auto; width: 380px; top: 24px; transform: translate(-50%, -220%); }
+  .toast.show { transform: translate(-50%, 0); }
+}
+
+/* широкие экраны */
+@media (min-width: 1500px) {
+  .view { max-width: 1280px; }
+}
 </style>
 </head>
 <body>
@@ -1210,6 +1286,28 @@ $$('.nav-item').forEach(n => n.addEventListener('click', () => show(n.dataset.vi
 /* ============ СТАРТ ============ */
 render();
 show('home');
+/* ============ ГОРЯЧИЕ КЛАВИШИ (десктоп) ============ */
+document.addEventListener('keydown', e => {
+  if (!matchMedia('(min-width: 900px)').matches) return;
+  if (e.ctrlKey || e.metaKey) return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  const typing = ['input', 'textarea', 'select'].includes(tag);
+  if (e.key === 'Escape') {
+    const sc = $('#scan.active .scan-cancel');
+    if (sc) { sc.click(); return; }
+    if (modal.classList.contains('active')) closeModal();
+    return;
+  }
+  if (e.altKey && /^Digit[1-5]$/.test(e.code)) {
+    e.preventDefault();
+    $$('.nav-item')[+e.code.slice(-1) - 1].click();
+    return;
+  }
+  if (!typing && !e.altKey && e.code === 'KeyN' && !modal.classList.contains('active')) {
+    const f = $('#add-fab');
+    if (f && f.style.display !== 'none') f.click();
+  }
+});
 </script>
 </body>
 </html>
