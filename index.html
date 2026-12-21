@@ -1,720 +1,1740 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Гранта 120 — Финиш УлГАУ</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: #0f131a;
-      color: #f4f6fa;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      overflow: hidden;
-      user-select: none;
-    }
-    #app {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      background: #1b2432;
-    }
-    .hud {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      pointer-events: none;
-      gap: 12px;
-      z-index: 10;
-    }
-    .panel {
-      background: rgba(15, 20, 30, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 10px 14px;
-      backdrop-filter: blur(6px);
-    }
-    .speed-val {
-      font-size: 34px;
-      font-weight: 800;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-    .speed-unit {
-      font-size: 12px;
-      opacity: 0.75;
-      margin-top: 2px;
-    }
-    .warn {
-      margin-top: 6px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(255, 165, 0, 0.22);
-      color: #ffd166;
-      border: 1px solid rgba(255, 209, 102, 0.5);
-      display: none;
-    }
-    .warn.active { display: inline-block; animation: blink 0.45s infinite alternate; }
-    @keyframes blink { from { opacity: 0.45; } to { opacity: 1; } }
-    .meta {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      font-size: 14px;
-      font-variant-numeric: tabular-nums;
-    }
-    .plate-badge {
-      background: #fff;
-      color: #111;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 2px solid #111;
-      letter-spacing: 0.5px;
-    }
-    .controls {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      display: flex;
-      justify-content: space-between;
-      pointer-events: none;
-      z-index: 10;
-    }
-    .pad { display: flex; gap: 10px; pointer-events: auto; }
-    .btn {
-      width: 62px;
-      height: 54px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(20, 27, 40, 0.78);
-      color: #fff;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn:active { transform: scale(0.96); background: rgba(65, 85, 120, 0.85); }
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 10, 16, 0.76);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 20;
-      padding: 20px;
-    }
-    .modal.show { display: flex; }
-    .card {
-      max-width: 460px;
-      width: 100%;
-      background: #171f2d;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
-    }
-    .card h2 { font-size: 26px; margin-bottom: 10px; }
-    .card p { font-size: 15px; line-height: 1.5; color: #d6dde8; margin-bottom: 18px; }
-    .restart-btn {
-      background: #2f7cf6;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 22px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .restart-btn:hover { background: #468cff; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Гранта 120: Гнет Клапана</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --panel-bg: rgba(15, 23, 42, 0.82);
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --text: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #game-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #1e293b;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Верхний HUD */
+        #hud-top {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            pointer-events: none;
+            z-index: 10;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hud-card {
+            background: var(--panel-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 8px 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: #fff;
+        }
+
+        /* Плашка госномера в HUD */
+        .plate-badge {
+            display: inline-flex;
+            align-items: stretch;
+            background: #ffffff;
+            color: #111111;
+            border: 2px solid #111111;
+            border-radius: 5px;
+            font-family: 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
+            font-weight: 900;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            height: 30px;
+            line-height: 26px;
+        }
+
+        .plate-main {
+            padding: 0 7px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            border-right: 1.5px solid #111111;
+        }
+
+        .plate-region {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+            font-size: 11px;
+            line-height: 1;
+            font-weight: 900;
+        }
+
+        .plate-flag {
+            display: flex;
+            width: 14px;
+            height: 7px;
+            flex-direction: column;
+            border: 0.5px solid rgba(0,0,0,0.2);
+            margin-top: 2px;
+        }
+        .plate-flag span:nth-child(1) { flex: 1; background: #fff; }
+        .plate-flag span:nth-child(2) { flex: 1; background: #0039a6; }
+        .plate-flag span:nth-child(3) { flex: 1; background: #d52b1e; }
+
+        /* Кнопка звука */
+        #sound-btn {
+            pointer-events: auto;
+            background: var(--panel-bg);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: transform 0.1s, background 0.2s;
+        }
+        #sound-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Панель Check Engine и предупреждений */
+        #warning-banner {
+            position: absolute;
+            top: 72px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(239, 68, 68, 0.92);
+            color: #fff;
+            font-weight: 900;
+            font-size: 16px;
+            padding: 6px 18px;
+            border-radius: 999px;
+            border: 2px solid #fecaca;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+            letter-spacing: 0.06em;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 12;
+            transition: opacity 0.15s;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        #warning-banner.active {
+            opacity: 1;
+            animation: pulseWarn 0.35s infinite alternate;
+        }
+
+        @keyframes pulseWarn {
+            from { transform: translateX(-50%) scale(1); }
+            to { transform: translateX(-50%) scale(1.06); }
+        }
+
+        /* Сенсорное управление */
+        #touch-controls {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .ctrl-group {
+            display: flex;
+            gap: 10px;
+            pointer-events: auto;
+        }
+
+        .ctrl-btn {
+            width: 66px;
+            height: 66px;
+            border-radius: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(6px);
+            color: #fff;
+            font-weight: 800;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            transition: transform 0.08s, background 0.1s;
+            touch-action: none;
+        }
+
+        .ctrl-btn svg {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 2px;
+        }
+
+        .ctrl-btn.gas {
+            background: linear-gradient(145deg, rgba(22, 163, 74, 0.85), rgba(21, 128, 61, 0.85));
+            border-color: #86efac;
+        }
+
+        .ctrl-btn.brake {
+            background: linear-gradient(145deg, rgba(220, 38, 38, 0.85), rgba(153, 27, 27, 0.85));
+            border-color: #fca5a5;
+        }
+
+        .ctrl-btn.pressed {
+            transform: scale(0.92);
+            filter: brightness(1.25);
+        }
+
+        @media (max-width: 640px) {
+            .ctrl-btn {
+                width: 56px;
+                height: 56px;
+                font-size: 11px;
+                border-radius: 14px;
+            }
+            .stat-value {
+                font-size: 16px;
+            }
+            .plate-badge {
+                height: 26px;
+                line-height: 22px;
+            }
+            .plate-main {
+                font-size: 14px;
+            }
+        }
+
+        /* Оверлеи (Старт / Конец игры) */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(6px);
+            z-index: 30;
+            padding: 16px;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .modal-card {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            border-radius: 24px;
+            padding: 28px 24px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-card.danger {
+            border-color: rgba(239, 68, 68, 0.65);
+            box-shadow: 0 0 50px rgba(239, 68, 68, 0.35), 0 24px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        .game-title {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, #e2e8f0, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .game-subtitle {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.45;
+            margin-bottom: 18px;
+        }
+
+        .modal-plate-wrap {
+            margin: 12px 0 18px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .controls-hint {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .controls-hint kbd {
+            background: #334155;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid #475569;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 18px;
+            font-weight: 900;
+            color: #fff;
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(234, 88, 12, 0.45);
+            transition: transform 0.12s, filter 0.15s;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .primary-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .primary-btn:active {
+            transform: scale(0.97);
+        }
+
+        .primary-btn.danger-btn {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+        }
+
+        .damage-report {
+            background: rgba(127, 29, 29, 0.35);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: 14px;
+            padding: 14px;
+            margin: 16px 0 20px;
+            text-align: left;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #fecaca;
+        }
+
+        .damage-report strong {
+            color: #fff;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .res-box {
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 12px;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
 </head>
 <body>
-  <div id="app">
-    <canvas id="game"></canvas>
 
-    <div class="hud">
-      <div class="panel">
-        <div class="speed-val" id="speedText">0</div>
-        <div class="speed-unit">КМ/Ч (НЕ ПРЕВЫШАЙ 120!)</div>
-        <div class="warn" id="warnBadge">CHECK ENGINE • КРИТИЧНО</div>
-      </div>
-      <div class="panel meta">
-        <div id="distText">0.00 / 2.00 км</div>
-        <div class="plate-badge">Х931МЕ 73</div>
-      </div>
+<div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Верхняя панель HUD -->
+    <div id="hud-top">
+        <div class="hud-card">
+            <div class="stat-group">
+                <span class="stat-label">Дистанция</span>
+                <span class="stat-value" id="dist-val">0.00 км</span>
+            </div>
+            <div style="width:1px; height:28px; background:rgba(255,255,255,0.15);"></div>
+            <div class="stat-group">
+                <span class="stat-label">Рекорд</span>
+                <span class="stat-value" id="best-val" style="color:#fbbf24;">0.00 км</span>
+            </div>
+        </div>
+
+        <div class="hud-card" style="gap:10px;">
+            <div class="plate-badge" title="Госномер автомобиля">
+                <span class="plate-main">Х931МЕ</span>
+                <span class="plate-region">
+                    <span>73</span>
+                    <span class="plate-flag"><span></span><span></span><span></span></span>
+                </span>
+            </div>
+            <button id="sound-btn" aria-label="Звук">🔊 Звук</button>
+        </div>
     </div>
 
-    <div class="controls">
-      <div class="pad">
-        <button class="btn" id="btnLeft">◀</button>
-        <button class="btn" id="btnRight">▶</button>
-      </div>
-      <div class="pad">
-        <button class="btn" id="btnBrake">▼</button>
-        <button class="btn" id="btnGas">▲</button>
-      </div>
+    <!-- Мигающее предупреждение о клапанах -->
+    <div id="warning-banner">⚠ CHECK ENGINE — КЛАПАНА НА ГРАНИ!</div>
+
+    <!-- Экранные/сенсорные кнопки -->
+    <div id="touch-controls">
+        <div class="ctrl-group">
+            <button class="ctrl-btn" id="btn-left" aria-label="Влево">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+                <span>Влево</span>
+            </button>
+            <button class="ctrl-btn" id="btn-right" aria-label="Вправо">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+                <span>Вправо</span>
+            </button>
+        </div>
+        <div class="ctrl-group">
+            <button class="ctrl-btn brake" id="btn-brake" aria-label="Тормоз">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                <span>Тормоз</span>
+            </button>
+            <button class="ctrl-btn gas" id="btn-gas" aria-label="Газ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                <span>Газ</span>
+            </button>
+        </div>
     </div>
 
-    <div class="modal" id="modal">
-      <div class="card">
-        <h2 id="modalTitle">ЗАГНУЛО КЛАПАНА!</h2>
-        <p id="modalText">На 120 км/ч мотор не выдержал.</p>
-        <button class="restart-btn" id="restartBtn">Капиталка и поехать заново</button>
-      </div>
+    <!-- Стартовый экран -->
+    <div class="overlay" id="start-overlay">
+        <div class="modal-card">
+            <div class="game-title">Гранта 120: Гнет Клапана</div>
+            <p class="game-subtitle">
+                Светло-серая <strong>Lada Granta лифтбек</strong>, водитель в белой куртке, трасса 73 региона.
+                Держи скорость ниже <strong>120 км/ч</strong>, иначе встреча поршней с клапанами неизбежна!
+            </p>
+            <div class="modal-plate-wrap">
+                <div class="plate-badge" style="transform:scale(1.25);">
+                    <span class="plate-main">Х931МЕ</span>
+                    <span class="plate-region">
+                        <span>73</span>
+                        <span class="plate-flag"><span></span><span></span><span></span></span>
+                    </span>
+                </div>
+            </div>
+            <div class="controls-hint">
+                Управление: <kbd>W</kbd>/<kbd>↑</kbd> газ &bull; <kbd>S</kbd>/<kbd>↓</kbd> тормоз &bull; <kbd>A</kbd><kbd>D</kbd> или <kbd>←</kbd><kbd>→</kbd> перестроение.<br>
+                На телефоне и мышкой работают кнопки внизу экрана.
+            </div>
+            <button class="primary-btn" id="start-btn">Поехали!</button>
+        </div>
     </div>
-  </div>
 
-  <script>
-    const canvas = document.getElementById('game');
+    <!-- Экран окончания игры -->
+    <div class="overlay hidden" id="gameover-overlay">
+        <div class="modal-card danger">
+            <div class="game-title" style="background:linear-gradient(90deg,#fff,#fca5a5,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+                ЗАГНУЛО КЛАПАНА! 💀
+            </div>
+            <p class="game-subtitle" id="gameover-reason">
+                Скорость достигла 120 км/ч — Гранта Х931МЕ73 не выдержала!
+            </p>
+            <div class="result-stats">
+                <div class="res-box">
+                    <div class="stat-label">Пройдено</div>
+                    <div class="stat-value" id="go-dist">0.00 км</div>
+                </div>
+                <div class="res-box">
+                    <div class="stat-label">Лучший рекорд</div>
+                    <div class="stat-value" id="go-best" style="color:#fbbf24;">0.00 км</div>
+                </div>
+            </div>
+            <div class="damage-report" id="damage-report">
+                <strong>Статус ремонта:</strong> Загиб всех 8/16 клапанов, встреча поршней состоялась.<br>
+                <strong>Причина:</strong> Превышение безопасного порога 120 км/ч на трассе 73 региона.
+            </div>
+            <button class="primary-btn danger-btn" id="restart-btn">Капиталка и поехать заново</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(() => {
+    'use strict';
+
+    // ==================== КОНСТАНТЫ И НАСТРОЙКИ ====================
+    const MAX_SAFE_SPEED = 120;      // Ровно при 120 км/ч гнёт клапана!
+    const ROAD_WIDTH = 1900;         // Логическая ширина полотна трассы
+    const SEGMENT_LENGTH = 200;      // Длина одного сегмента дороги
+    const DRAW_DISTANCE = 65;        // Дальность прорисовки
+    const LANES = [-0.66, 0, 0.66];  // 3 полосы (левая - встречная/обгонная, центр, правая)
+
+    const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
 
-    const speedText = document.getElementById('speedText');
-    const distText = document.getElementById('distText');
-    const warnBadge = document.getElementById('warnBadge');
-    const modal = document.getElementById('modal');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalText = document.getElementById('modalText');
-    const restartBtn = document.getElementById('restartBtn');
+    // UI элементы
+    const distValEl = document.getElementById('dist-val');
+    const bestValEl = document.getElementById('best-val');
+    const warningBanner = document.getElementById('warning-banner');
+    const startOverlay = document.getElementById('start-overlay');
+    const gameoverOverlay = document.getElementById('gameover-overlay');
+    const goDistEl = document.getElementById('go-dist');
+    const goBestEl = document.getElementById('go-best');
+    const gameoverReasonEl = document.getElementById('gameover-reason');
+    const damageReportEl = document.getElementById('damage-report');
+    const soundBtn = document.getElementById('sound-btn');
 
-    const FINISH_KM = 2.0;
-    const keys = { up: false, down: false, left: false, right: false };
+    // ==================== АУДИО (WEB AUDIO API) ====================
+    class SoundEngine {
+        constructor() {
+            this.ctx = null;
+            this.enabled = true;
+            this.engineOsc1 = null;
+            this.engineOsc2 = null;
+            this.engineGain = null;
+            this.engineFilter = null;
+            this.started = false;
+        }
 
-    let audioCtx = null;
-    let engineOsc = null;
-    let engineGain = null;
+        init() {
+            if (this.ctx) {
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+                return;
+            }
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
 
-    function initAudio() {
-      if (audioCtx) return;
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContext) return;
-      audioCtx = new AudioContext();
-      engineOsc = audioCtx.createOscillator();
-      engineGain = audioCtx.createGain();
-      engineOsc.type = 'sawtooth';
-      engineOsc.frequency.value = 55;
-      engineGain.gain.value = 0.0001;
-      engineOsc.connect(engineGain);
-      engineGain.connect(audioCtx.destination);
-      engineOsc.start();
+            // Двухосцилляторный синтезатор звука ВАЗовского двигателя
+            this.engineOsc1 = this.ctx.createOscillator();
+            this.engineOsc2 = this.ctx.createOscillator();
+            this.engineOsc1.type = 'sawtooth';
+            this.engineOsc2.type = 'triangle';
+
+            this.engineFilter = this.ctx.createBiquadFilter();
+            this.engineFilter.type = 'lowpass';
+            this.engineFilter.frequency.value = 260;
+
+            this.engineGain = this.ctx.createGain();
+            this.engineGain.gain.value = 0.0;
+
+            this.engineOsc1.connect(this.engineFilter);
+            this.engineOsc2.connect(this.engineFilter);
+            this.engineFilter.connect(this.engineGain);
+            this.engineGain.connect(this.ctx.destination);
+
+            this.engineOsc1.start();
+            this.engineOsc2.start();
+            this.started = true;
+        }
+
+        toggle() {
+            this.enabled = !this.enabled;
+            soundBtn.textContent = this.enabled ? '🔊 Звук' : '🔇 Без звука';
+            if (!this.enabled && this.engineGain) {
+                this.engineGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+            }
+        }
+
+        updateEngine(speed, isAccelerating, gameState) {
+            if (!this.ctx || !this.started) return;
+            const now = this.ctx.currentTime;
+
+            if (!this.enabled || gameState === 'menu' || gameState === 'gameover') {
+                this.engineGain.gain.setTargetAtTime(0, now, 0.08);
+                return;
+            }
+
+            if (gameState === 'broken') {
+                // Глохнущий мотор с лёгким постукиванием
+                this.engineGain.gain.setTargetAtTime(0.015, now, 0.1);
+                this.engineOsc1.frequency.setTargetAtTime(34, now, 0.1);
+                this.engineOsc2.frequency.setTargetAtTime(68, now, 0.1);
+                return;
+            }
+
+            // Частота зависит от скорости (имитация передач и высоких оборотов к 120)
+            const ratio = Math.min(speed / 120, 1.1);
+            const baseFreq = 42 + ratio * 155 + (isAccelerating ? 16 : 0);
+            const filterFreq = 180 + ratio * 1100 + (isAccelerating ? 250 : 0);
+            const volume = 0.04 + ratio * 0.09 + (isAccelerating ? 0.03 : 0);
+
+            this.engineOsc1.frequency.setTargetAtTime(baseFreq, now, 0.05);
+            this.engineOsc2.frequency.setTargetAtTime(baseFreq * 1.98, now, 0.05);
+            this.engineFilter.frequency.setTargetAtTime(filterFreq, now, 0.06);
+            this.engineGain.gain.setTargetAtTime(volume, now, 0.05);
+        }
+
+        playValveCrush() {
+            if (!this.ctx || !this.enabled) return;
+            const now = this.ctx.currentTime;
+
+            // 1. Металлический "КЛАЦ-БДЫЩ!" (несколько ударов поршня по клапанам)
+            for (let i = 0; i < 4; i++) {
+                const t = now + i * 0.065;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = i % 2 === 0 ? 'square' : 'sawtooth';
+                osc.frequency.setValueAtTime(520 - i * 85, t);
+                osc.frequency.exponentialRampToValueAtTime(55, t + 0.12);
+
+                gain.gain.setValueAtTime(0.32 - i * 0.05, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(t);
+                osc.stop(t + 0.17);
+            }
+
+            // 2. Шум вырывающегося пара/дыма и хруста металла
+            const bufferSize = this.ctx.sampleRate * 0.9;
+            const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.35));
+            }
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(1400, now);
+            filter.frequency.exponentialRampToValueAtTime(300, now + 0.85);
+
+            const noiseGain = this.ctx.createGain();
+            noiseGain.gain.setValueAtTime(0.38, now);
+            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.88);
+
+            noise.connect(filter);
+            filter.connect(noiseGain);
+            noiseGain.connect(this.ctx.destination);
+            noise.start(now);
+        }
+
+        playBump() {
+            if (!this.ctx || !this.enabled) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(140, now);
+            osc.frequency.exponentialRampToValueAtTime(32, now + 0.18);
+            gain.gain.setValueAtTime(0.35, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.22);
+        }
     }
 
-    function playValveCrunch() {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      for (let i = 0; i < 6; i++) {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = i % 2 === 0 ? 'square' : 'sawtooth';
-        osc.frequency.setValueAtTime(900 - i * 110, now + i * 0.045);
-        osc.frequency.exponentialRampToValueAtTime(110, now + i * 0.045 + 0.08);
-        gain.gain.setValueAtTime(0.18, now + i * 0.045);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.09);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + i * 0.045);
-        osc.stop(now + i * 0.045 + 0.1);
-      }
-    }
+    const sound = new SoundEngine();
 
-    function playVictoryFanfare() {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
-        gain.gain.setValueAtTime(0.14, now + idx * 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + idx * 0.12);
-        osc.stop(now + idx * 0.12 + 0.38);
-      });
-      // Лёгкое синтезированное «му»
-      const moo = audioCtx.createOscillator();
-      const mooGain = audioCtx.createGain();
-      moo.type = 'sawtooth';
-      moo.frequency.setValueAtTime(155, now + 0.55);
-      moo.frequency.linearRampToValueAtTime(132, now + 1.25);
-      mooGain.gain.setValueAtTime(0.001, now + 0.52);
-      mooGain.gain.linearRampToValueAtTime(0.08, now + 0.68);
-      mooGain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
-      moo.connect(mooGain);
-      mooGain.connect(audioCtx.destination);
-      moo.start(now + 0.52);
-      moo.stop(now + 1.4);
-    }
+    // ==================== СОСТОЯНИЕ ИГРЫ ====================
+    let width = 1280;
+    let height = 720;
+    let dpr = 1;
 
-    const state = {
-      speed: 0,        // км/ч
-      xOffset: 0,      // -1..1
-      distanceKm: 0,
-      roadScroll: 0,
-      mode: 'drive',   // 'drive' | 'bent' | 'win'
-      hazardTimer: 0,
-      particles: [],
-      traffic: [],
-      spawnTimer: 0,
-      shake: 0
+    let state = 'menu'; // 'menu' | 'playing' | 'broken' | 'gameover'
+    let speed = 0;      // км/ч
+    let playerX = 0;    // от -1.0 до +1.0 (позиция по ширине дороги)
+    let position = 0;   // мировая позиция Z
+    let distanceKm = 0;
+    let bestKm = parseFloat(localStorage.getItem('granta120_best') || '0');
+    bestValEl.textContent = bestKm.toFixed(2) + ' км';
+
+    let steerAngle = 0;
+    let brakeLights = false;
+    let shakeIntensity = 0;
+    let brokenTimer = 0;
+    let hazardTimer = 0;
+    let engineTemp = 82; // °C
+    let gameoverReason = 'valves'; // 'valves' | 'crash'
+    let lastTime = 0;
+
+    // Частицы (дым и искры)
+    let particles = [];
+
+    // Трафик и придорожные объекты
+    let traffic = [];
+    let scenery = [];
+
+    // Управление
+    const input = {
+        gas: false,
+        brake: false,
+        left: false,
+        right: false
     };
 
-    function resetGame() {
-      state.speed = 0;
-      state.xOffset = 0;
-      state.distanceKm = 0;
-      state.roadScroll = 0;
-      state.mode = 'drive';
-      state.hazardTimer = 0;
-      state.particles = [];
-      state.traffic = [];
-      state.spawnTimer = 0;
-      state.shake = 0;
-      modal.classList.remove('show');
-      warnBadge.classList.remove('active');
+    // ==================== ИНИЦИАЛИЗАЦИЯ МИРА ====================
+    function buildScenery() {
+        scenery = [];
+        for (let i = 0; i < 400; i++) {
+            const z = i * SEGMENT_LENGTH;
+            // Деревья по обе стороны трассы
+            if (i % 2 === 0) {
+                scenery.push({
+                    z: z + Math.random() * 80,
+                    x: -1.38 - Math.random() * 0.9,
+                    type: Math.random() > 0.35 ? 'pine' : 'birch',
+                    scale: 0.8 + Math.random() * 0.65
+                });
+                scenery.push({
+                    z: z + Math.random() * 80,
+                    x: 1.38 + Math.random() * 0.9,
+                    type: Math.random() > 0.35 ? 'pine' : 'birch',
+                    scale: 0.8 + Math.random() * 0.65
+                });
+            }
+            // Столбы освещения / опоры ЛЭП
+            if (i % 6 === 0) {
+                scenery.push({ z, x: -1.16, type: 'pole', scale: 1 });
+                scenery.push({ z, x: 1.16, type: 'pole', scale: 1 });
+            }
+            // Дорожные знаки («73 РЕГИОН», «120», километровые столбики)
+            if (i % 22 === 10) {
+                scenery.push({ z, x: 1.18, type: 'sign_73', scale: 1 });
+            } else if (i % 22 === 20) {
+                scenery.push({ z, x: -1.18, type: 'sign_limit', scale: 1 });
+            }
+        }
     }
 
+    function spawnTrafficInitial() {
+        traffic = [];
+        const colors = ['#dc2626', '#2563eb', '#16a34a', '#eab308', '#f8fafc', '#475569', '#9333ea'];
+        for (let i = 0; i < 10; i++) {
+            const laneIdx = Math.floor(Math.random() * LANES.length);
+            traffic.push({
+                x: LANES[laneIdx],
+                z: 1800 + i * 1600 + Math.random() * 600,
+                speed: 45 + Math.random() * 35,
+                color: colors[i % colors.length],
+                type: i % 4 === 0 ? 'truck' : 'sedan'
+            });
+        }
+    }
+
+    function resetGame() {
+        speed = 25;
+        playerX = 0;
+        position = 0;
+        distanceKm = 0;
+        steerAngle = 0;
+        brakeLights = false;
+        shakeIntensity = 0;
+        brokenTimer = 0;
+        hazardTimer = 0;
+        engineTemp = 85;
+        particles = [];
+        gameoverReason = 'valves';
+        spawnTrafficInitial();
+        distValEl.textContent = '0.00 км';
+        warningBanner.classList.remove('active');
+    }
+
+    // ==================== АДАПТИВНЫЙ РАЗМЕР CANVAS ====================
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     window.addEventListener('resize', resize);
     resize();
 
-    function bindKey(code, val) {
-      initAudio();
-      if (code === 'ArrowUp' || code === 'KeyW') keys.up = val;
-      if (code === 'ArrowDown' || code === 'KeyS') keys.down = val;
-      if (code === 'ArrowLeft' || code === 'KeyA') keys.left = val;
-      if (code === 'ArrowRight' || code === 'KeyD') keys.right = val;
-      if (val && (code === 'Enter' || code === 'KeyR' || code === 'Space') && state.mode !== 'drive') {
+    // ==================== ОБРАБОТКА ВВОДА ====================
+    const keyMap = {
+        'ArrowUp': 'gas', 'KeyW': 'gas', 'w': 'gas', 'W': 'gas', 'ц': 'gas', 'Ц': 'gas',
+        'ArrowDown': 'brake', 'KeyS': 'brake', 's': 'brake', 'S': 'brake', 'ы': 'brake', 'Ы': 'brake',
+        'ArrowLeft': 'left', 'KeyA': 'left', 'a': 'left', 'A': 'left', 'ф': 'left', 'Ф': 'left',
+        'ArrowRight': 'right', 'KeyD': 'right', 'd': 'right', 'D': 'right', 'в': 'right', 'В': 'right'
+    };
+
+    window.addEventListener('keydown', (e) => {
+        const action = keyMap[e.code] || keyMap[e.key];
+        if (action) {
+            e.preventDefault();
+            input[action] = true;
+            updateButtonVisuals();
+        }
+        if (e.code === 'Space' && (state === 'menu' || state === 'gameover')) {
+            startGame();
+        }
+    });
+
+    window.addEventListener('keyup', (e) => {
+        const action = keyMap[e.code] || keyMap[e.key];
+        if (action) {
+            input[action] = false;
+            updateButtonVisuals();
+        }
+    });
+
+    function bindTouchButton(id, action) {
+        const btn = document.getElementById(id);
+        const start = (e) => {
+            e.preventDefault();
+            sound.init();
+            input[action] = true;
+            btn.classList.add('pressed');
+        };
+        const end = (e) => {
+            e.preventDefault();
+            input[action] = false;
+            btn.classList.remove('pressed');
+        };
+        btn.addEventListener('pointerdown', start);
+        btn.addEventListener('pointerup', end);
+        btn.addEventListener('pointerleave', end);
+        btn.addEventListener('pointercancel', end);
+    }
+
+    function updateButtonVisuals() {
+        document.getElementById('btn-gas').classList.toggle('pressed', input.gas);
+        document.getElementById('btn-brake').classList.toggle('pressed', input.brake);
+        document.getElementById('btn-left').classList.toggle('pressed', input.left);
+        document.getElementById('btn-right').classList.toggle('pressed', input.right);
+    }
+
+    bindTouchButton('btn-left', 'left');
+    bindTouchButton('btn-right', 'right');
+    bindTouchButton('btn-gas', 'gas');
+    bindTouchButton('btn-brake', 'brake');
+
+    soundBtn.addEventListener('click', () => {
+        sound.init();
+        sound.toggle();
+    });
+
+    function startGame() {
+        sound.init();
         resetGame();
-      }
+        state = 'playing';
+        startOverlay.classList.add('hidden');
+        gameoverOverlay.classList.add('hidden');
     }
 
-    window.addEventListener('keydown', (e) => bindKey(e.code, true));
-    window.addEventListener('keyup', (e) => bindKey(e.code, false));
+    document.getElementById('start-btn').addEventListener('click', startGame);
+    document.getElementById('restart-btn').addEventListener('click', startGame);
 
-    function bindHold(btn, keyName) {
-      const on = (e) => { e.preventDefault(); initAudio(); keys[keyName] = true; };
-      const off = (e) => { e.preventDefault(); keys[keyName] = false; };
-      btn.addEventListener('pointerdown', on);
-      btn.addEventListener('pointerup', off);
-      btn.addEventListener('pointerleave', off);
-      btn.addEventListener('pointercancel', off);
-    }
-    bindHold(document.getElementById('btnGas'), 'up');
-    bindHold(document.getElementById('btnBrake'), 'down');
-    bindHold(document.getElementById('btnLeft'), 'left');
-    bindHold(document.getElementById('btnRight'), 'right');
+    // ==================== ЛОГИКА ПОВРЕЖДЕНИЙ И ЧАСТИЦ ====================
+    function triggerValveBend() {
+        state = 'broken';
+        gameoverReason = 'valves';
+        brokenTimer = 0;
+        shakeIntensity = 22;
+        sound.playValveCrush();
+        warningBanner.textContent = '💥 ЗАГНУЛО КЛАПАНА! (120 КМ/Ч)';
+        warningBanner.classList.add('active');
 
-    restartBtn.addEventListener('click', () => { initAudio(); resetGame(); });
-
-    function spawnSmoke(x, y, count, spark = false) {
-      for (let i = 0; i < count; i++) {
-        state.particles.push({
-          x: x + (Math.random() - 0.5) * 40,
-          y: y + (Math.random() - 0.5) * 14,
-          vx: (Math.random() - 0.5) * (spark ? 260 : 80),
-          vy: -(spark ? 110 + Math.random() * 180 : 35 + Math.random() * 75),
-          life: 0.5 + Math.random() * 0.7,
-          maxLife: 1.2,
-          size: spark ? 3 + Math.random() * 3 : 10 + Math.random() * 16,
-          spark
-        });
-      }
+        // Вспышка искр из-под капота
+        for (let i = 0; i < 36; i++) {
+            particles.push({
+                x: (Math.random() - 0.5) * 90,
+                y: -38 + Math.random() * 16,
+                vx: (Math.random() - 0.5) * 260,
+                vy: -80 - Math.random() * 200,
+                size: 2 + Math.random() * 4,
+                life: 0.4 + Math.random() * 0.5,
+                maxLife: 0.9,
+                type: 'spark'
+            });
+        }
     }
 
-    function triggerBentValves() {
-      if (state.mode !== 'drive') return;
-      state.mode = 'bent';
-      state.shake = 18;
-      playValveCrunch();
-      modalTitle.textContent = 'ЗАГНУЛО КЛАПАНА!';
-      modalText.textContent = 'Стрелка дошла до 120 км/ч — мотор Х931МЕ 73 ушёл на капиталку.';
-      modal.classList.add('show');
+    function spawnSmoke(count = 2) {
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: (Math.random() - 0.5) * 65,
+                y: -48 + (Math.random() - 0.5) * 14,
+                vx: (Math.random() - 0.5) * 35 - steerAngle * 40,
+                vy: -45 - Math.random() * 65,
+                size: 16 + Math.random() * 20,
+                life: 1.2 + Math.random() * 0.7,
+                maxLife: 1.9,
+                type: 'smoke',
+                shade: 210 + Math.floor(Math.random() * 40)
+            });
+        }
     }
 
-    function triggerVictory() {
-      if (state.mode !== 'drive') return;
-      state.mode = 'win';
-      state.speed = 0;
-      playVictoryFanfare();
-      modalTitle.textContent = 'ФИНИШ: УЛГАУ!';
-      modalText.textContent = '2.00 км пройдены без загиба клапанов. Гранта Х931МЕ 73 припаркована.';
-      modal.classList.add('show');
-    }
+    function showGameOver() {
+        state = 'gameover';
+        warningBanner.classList.remove('active');
 
-    function update(dt) {
-      state.hazardTimer += dt;
-
-      if (state.mode === 'drive') {
-        const accel = keys.up ? 48 : keys.down ? -65 : -12;
-        state.speed = Math.max(0, Math.min(125, state.speed + accel * dt));
-
-        const steer = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-        state.xOffset = Math.max(-0.88, Math.min(0.88, state.xOffset + steer * 1.45 * dt));
-
-        const metersPerSec = (state.speed * 1000) / 3600;
-        state.distanceKm += (metersPerSec * dt) / 1000;
-        state.roadScroll += state.speed * dt * 0.45;
-
-        if (state.speed >= 120) {
-          triggerBentValves();
-        } else if (state.distanceKm >= FINISH_KM) {
-          state.distanceKm = FINISH_KM;
-          triggerVictory();
+        if (distanceKm > bestKm) {
+            bestKm = distanceKm;
+            localStorage.setItem('granta120_best', bestKm.toFixed(2));
+            bestValEl.textContent = bestKm.toFixed(2) + ' км';
         }
 
-        // Трафик
-        state.spawnTimer -= dt;
-        if (state.spawnTimer <= 0 && state.distanceKm < FINISH_KM - 0.12) {
-          state.spawnTimer = 1.3 + Math.random() * 1.6;
-          const lanes = [-0.55, -0.18, 0.18, 0.55];
-          const lane = lanes[Math.floor(Math.random() * lanes.length)];
-          const isOncoming = lane < 0;
-          state.traffic.push({
-            lane,
-            z: 1,
-            speed: isOncoming ? 95 : 55 + Math.random() * 25,
-            color: ['#49658a', '#7c3f3f', '#e5e7eb', '#3b6e52'][Math.floor(Math.random() * 4)],
-            oncoming: isOncoming
-          });
-        }
+        goDistEl.textContent = distanceKm.toFixed(2) + ' км';
+        goBestEl.textContent = bestKm.toFixed(2) + ' км';
 
-        for (let i = state.traffic.length - 1; i >= 0; i--) {
-          const car = state.traffic[i];
-          const relSpeed = car.oncoming ? state.speed + car.speed : state.speed - car.speed;
-          car.z -= (relSpeed * dt) / 190;
-          if (car.z < 0.12 && car.z > 0.02 && Math.abs(car.lane - state.xOffset) < 0.22) {
-            state.speed = Math.max(15, state.speed * 0.55);
-            state.shake = 10;
-            state.traffic.splice(i, 1);
-            continue;
-          }
-          if (car.z <= 0.01) state.traffic.splice(i, 1);
-        }
-
-        if (state.speed >= 108) {
-          warnBadge.classList.add('active');
-          state.shake = Math.max(state.shake, (state.speed - 105) * 0.35);
+        if (gameoverReason === 'valves') {
+            gameoverReasonEl.textContent = 'Скорость достигла 120 км/ч — Гранта Х931МЕ73 не выдержала!';
+            damageReportEl.innerHTML =
+                '<strong>Статус ремонта:</strong> Загиб всех 8/16 клапанов, встреча поршней состоялась.<br>' +
+                '<strong>Причина:</strong> Превышение безопасного порога 120 км/ч на трассе 73 региона.<br>' +
+                '<strong>Водитель:</strong> Вылез из салона в белой куртке, грустно смотрит под капот.';
         } else {
-          warnBadge.classList.remove('active');
+            gameoverReasonEl.textContent = 'ДТП на трассе — Гранта Х931МЕ73 зацепила попутку!';
+            damageReportEl.innerHTML =
+                '<strong>Статус ремонта:</strong> Помято крыло и бампер, сработал датчик удара.<br>' +
+                '<strong>Бонус:</strong> Зато клапана остались целы!';
         }
-      } else if (state.mode === 'bent') {
-        state.speed = Math.max(0, state.speed - 75 * dt);
-        state.roadScroll += state.speed * dt * 0.25;
-        if (Math.random() < 0.7) spawnSmoke(window.innerWidth * 0.5 + state.xOffset * 180, window.innerHeight * 0.74, 2, Math.random() < 0.35);
-      }
 
-      state.shake = Math.max(0, state.shake - dt * 28);
-
-      if (engineOsc && engineGain && audioCtx) {
-        const targetFreq = state.mode === 'bent' ? 42 : 48 + state.speed * 1.45;
-        const targetGain = state.mode === 'win' ? 0.0001 : 0.02 + (state.speed / 120) * 0.07;
-        engineOsc.frequency.setTargetAtTime(targetFreq, audioCtx.currentTime, 0.06);
-        engineGain.gain.setTargetAtTime(targetGain, audioCtx.currentTime, 0.08);
-      }
-
-      for (let i = state.particles.length - 1; i >= 0; i--) {
-        const p = state.particles[i];
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.life -= dt;
-        if (p.life <= 0) state.particles.splice(i, 1);
-      }
-
-      speedText.textContent = Math.round(state.speed);
-      distText.textContent = `${state.distanceKm.toFixed(2)} / ${FINISH_KM.toFixed(2)} км`;
+        gameoverOverlay.classList.remove('hidden');
     }
 
-    function drawGrantaLiftback(cx, cy, scale, isBent, blinkOn) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.scale(scale, scale);
+    // ==================== ОБНОВЛЕНИЕ КАДРА ====================
+    function update(dt) {
+        if (state === 'menu') {
+            // Красивая фоновая поездка на стартовом экране
+            position += 65 * dt * 28;
+            speed = 74 + Math.sin(performance.now() * 0.001) * 6;
+            playerX = Math.sin(performance.now() * 0.0005) * 0.25;
+            sound.updateEngine(0, false, 'menu');
+            return;
+        }
 
-      // Тень
-      ctx.fillStyle = 'rgba(0,0,0,0.42)';
-      ctx.beginPath();
-      ctx.ellipse(0, 44, 108, 15, 0, 0, Math.PI * 2);
-      ctx.fill();
+        if (state === 'playing') {
+            // Разгон и торможение
+            if (input.gas) {
+                const accel = speed < 85 ? 24 : 15;
+                speed += accel * dt;
+            } else if (input.brake) {
+                speed -= 48 * dt;
+            } else {
+                // Плавное сопротивление воздуха
+                speed -= 9 * dt;
+            }
 
-      // Колёса
-      const wheelPositions = [-68, 68];
-      for (const wx of wheelPositions) {
-        ctx.fillStyle = '#181b20';
+            speed = Math.max(0, Math.min(130, speed));
+            brakeLights = input.brake;
+
+            // Перестроение по полосам
+            const turnSpeed = (1.35 + speed / 180) * (speed > 3 ? 1 : 0.2);
+            if (input.left) {
+                playerX -= turnSpeed * dt;
+                steerAngle = Math.max(-1, steerAngle - dt * 8);
+            } else if (input.right) {
+                playerX += turnSpeed * dt;
+                steerAngle = Math.min(1, steerAngle + dt * 8);
+            } else {
+                steerAngle *= Math.pow(0.05, dt);
+            }
+            playerX = Math.max(-0.98, Math.min(0.98, playerX));
+
+            // Проверка на обочину
+            if (Math.abs(playerX) > 0.88 && speed > 40) {
+                speed -= 18 * dt;
+                shakeIntensity = Math.max(shakeIntensity, 2.5);
+            }
+
+            // Продвижение вперёд
+            position += speed * dt * 28;
+            distanceKm += (speed / 3600) * dt * 6; // Ускоренный аркадный счётчик км
+            distValEl.textContent = distanceKm.toFixed(2) + ' км';
+
+            // Температура мотора
+            const targetTemp = 82 + (speed / 120) * 32;
+            engineTemp += (targetTemp - engineTemp) * dt * 1.2;
+
+            // Вибрация и предупреждение при 105–119 км/ч
+            if (speed >= 106) {
+                const dangerRatio = (speed - 106) / 14;
+                shakeIntensity = Math.max(shakeIntensity, 1.5 + dangerRatio * 7.5);
+                warningBanner.textContent = speed >= 114 ? '⚠ 120 — СЕЙЧАС ЗАГНЁТ КЛАПАНА!' : '⚠ CHECK ENGINE — СБРОСЬ ГАЗ!';
+                warningBanner.classList.add('active');
+            } else {
+                warningBanner.classList.remove('active');
+            }
+
+            // ГЛАВНАЯ ФИШКА: ровно 120 км/ч — гнёт клапана!
+            if (speed >= MAX_SAFE_SPEED) {
+                speed = MAX_SAFE_SPEED;
+                triggerValveBend();
+            }
+
+            // Обновление трафика и проверка столкновений
+            for (let car of traffic) {
+                car.z += car.speed * dt * 28;
+                const relZ = car.z - position;
+
+                // Столкновение с игроком
+                if (relZ > -140 && relZ < 210 && Math.abs(car.x - playerX) < 0.34) {
+                    sound.playBump();
+                    state = 'broken';
+                    gameoverReason = 'crash';
+                    brokenTimer = 0;
+                    shakeIntensity = 18;
+                    speed *= 0.35;
+                    warningBanner.textContent = '💥 СТОЛКНОВЕНИЕ НА ТРАССЕ!';
+                    warningBanner.classList.add('active');
+                }
+
+                // Респавн уехавших машин впереди
+                if (relZ < -500) {
+                    const laneIdx = Math.floor(Math.random() * LANES.length);
+                    car.x = LANES[laneIdx];
+                    car.z = position + DRAW_DISTANCE * SEGMENT_LENGTH + Math.random() * 1800;
+                    car.speed = 42 + Math.random() * 38;
+                }
+            }
+
+            sound.updateEngine(speed, input.gas, 'playing');
+        } else if (state === 'broken') {
+            // Машина теряет тягу, дымит и плавно останавливается
+            brokenTimer += dt;
+            hazardTimer += dt;
+            brakeLights = true;
+            speed = Math.max(0, speed - 36 * dt);
+            position += speed * dt * 28;
+            // Плавно сносит правее к обочине
+            if (playerX < 0.65 && speed > 5) {
+                playerX += 0.25 * dt;
+            }
+            if (Math.random() < 0.65) spawnSmoke(2);
+
+            sound.updateEngine(speed, false, 'broken');
+
+            if (brokenTimer > 2.4) {
+                showGameOver();
+            }
+        } else if (state === 'gameover') {
+            hazardTimer += dt;
+            if (Math.random() < 0.35) spawnSmoke(1);
+            sound.updateEngine(0, false, 'gameover');
+        }
+
+        // Обновление частиц
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.life -= dt;
+            if (p.type === 'smoke') {
+                p.size += 28 * dt;
+            } else {
+                p.vy += 450 * dt;
+            }
+            if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        // Затухание тряски камеры
+        shakeIntensity *= Math.pow(0.02, dt);
+        if (shakeIntensity < 0.1) shakeIntensity = 0;
+    }
+
+    // ==================== ПРОЕКЦИЯ ПСЕВДО-3D ====================
+    function project(worldX, worldZ) {
+        const dz = worldZ - position;
+        if (dz <= 40) return null;
+        const horizonY = height * 0.43;
+        const cameraDepth = 0.85;
+        const scale = cameraDepth / (dz / 1000);
+        const screenX = width / 2 + (worldX - playerX) * (width * 0.42) * scale;
+        const screenY = horizonY + (height * 0.56) * scale * 0.52;
+        return { x: screenX, y: screenY, scale, dz };
+    }
+
+    // ==================== ОТРИСОВКА ФОНА И ТРАССЫ ====================
+    function drawWorld() {
+        const horizonY = height * 0.43;
+
+        // 1. Закатное/дневное небо
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+        skyGrad.addColorStop(0, '#1e3a8a');
+        skyGrad.addColorStop(0.55, '#3b82f6');
+        skyGrad.addColorStop(0.85, '#93c5fd');
+        skyGrad.addColorStop(1, '#fde68a');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, width, horizonY + 4);
+
+        // Солнце
+        const sunX = width * 0.72;
+        const sunY = horizonY * 0.48;
+        const sunGlow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 110);
+        sunGlow.addColorStop(0, 'rgba(255, 251, 235, 1)');
+        sunGlow.addColorStop(0.25, 'rgba(254, 240, 138, 0.75)');
+        sunGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = sunGlow;
         ctx.beginPath();
-        ctx.roundRect(wx - 18, 14, 36, 32, 8);
+        ctx.arc(sunX, sunY, 110, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#9aa3b0';
-        ctx.fillRect(wx - 11, 21, 22, 18);
-      }
 
-      // Кузов лифтбек (светло-серый металлик)
-      ctx.fillStyle = '#cfd5de';
-      ctx.strokeStyle = '#6c7482';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(-98, 22);
-      ctx.lineTo(-98, -6);
-      ctx.lineTo(-76, -24);
-      ctx.lineTo(-42, -56); // крыша
-      ctx.lineTo(24, -56);
-      ctx.lineTo(88, -14); // покатая дверь лифтбека
-      ctx.lineTo(100, 6);
-      ctx.lineTo(98, 28);
-      ctx.lineTo(-98, 28);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Заднее стекло + водитель в белой куртке внутри
-      ctx.fillStyle = '#253244';
-      ctx.beginPath();
-      ctx.moveTo(-36, -50);
-      ctx.lineTo(20, -50);
-      ctx.lineTo(66, -18);
-      ctx.lineTo(-64, -18);
-      ctx.closePath();
-      ctx.fill();
-
-      // Водитель в белой куртке
-      ctx.fillStyle = '#f8fafc';
-      ctx.beginPath();
-      ctx.roundRect(-24, -36, 26, 20, 6);
-      ctx.fill();
-      ctx.fillStyle = '#e7c3a5';
-      ctx.beginPath();
-      ctx.arc(-11, -43, 9, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Приоткрытый капот при загибе клапанов
-      if (isBent) {
-        ctx.fillStyle = '#261818';
-        ctx.fillRect(-95, -18, 36, 12);
-      }
-
-      // Фонари и аварийка
-      const lampColor = isBent && blinkOn ? '#ffae00' : '#d92b2b';
-      ctx.fillStyle = lampColor;
-      ctx.fillRect(-96, -2, 16, 12);
-      ctx.fillRect(80, -2, 16, 12);
-
-      // Госномер Х931МЕ 73
-      ctx.fillStyle = '#ffffff';
-      ctx.strokeStyle = '#111111';
-      ctx.lineWidth = 2;
-      ctx.fillRect(-42, 6, 84, 21);
-      ctx.strokeRect(-42, 6, 84, 21);
-      ctx.fillStyle = '#111111';
-      ctx.font = 'bold 12px monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Х931МЕ 73', 0, 17);
-
-      ctx.restore();
-    }
-
-    function drawUniversityScene(w, h, horizonY) {
-      // Здание Ульяновского государственного аграрного университета (УлГАУ)
-      const bx = w * 0.5 - 240;
-      const by = horizonY - 150;
-      ctx.fillStyle = '#dfd6c7';
-      ctx.fillRect(bx, by, 480, 150);
-      ctx.fillStyle = '#3b5675';
-      ctx.fillRect(bx - 16, by - 22, 512, 24);
-      ctx.fillStyle = '#1f2d3d';
-      ctx.font = 'bold 16px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('УЛЬЯНОВСКИЙ АГРАРНЫЙ УНИВЕРСИТЕТ • УлГАУ', w * 0.5, by - 6);
-
-      // Окна
-      ctx.fillStyle = '#2b3b4e';
-      for (let r = 0; r < 2; r++) {
-        for (let c = 0; c < 10; c++) {
-          ctx.fillRect(bx + 24 + c * 44, by + 26 + r * 52, 24, 30);
+        // Облака
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        for (let i = 0; i < 4; i++) {
+            const cx = ((i * 380 + 120) % (width + 200)) - 100;
+            const cy = horizonY * (0.28 + (i % 2) * 0.18);
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, 85, 20, 0, 0, Math.PI * 2);
+            ctx.ellipse(cx + 45, cy - 8, 55, 18, 0, 0, Math.PI * 2);
+            ctx.fill();
         }
-      }
 
-      // Дорога и тротуар
-      ctx.fillStyle = '#343a44';
-      ctx.fillRect(0, horizonY, w, h - horizonY);
-      ctx.fillStyle = '#9aa3ad';
-      ctx.fillRect(0, horizonY, w, 24);
+        // 2. Дальний лес / холмы на горизонте
+        ctx.fillStyle = '#14532d';
+        ctx.beginPath();
+        ctx.moveTo(0, horizonY);
+        for (let x = 0; x <= width; x += 60) {
+            const h = Math.sin(x * 0.012) * 14 + Math.cos(x * 0.03) * 8 + 16;
+            ctx.lineTo(x, horizonY - h);
+        }
+        ctx.lineTo(width, horizonY);
+        ctx.closePath();
+        ctx.fill();
 
-      // Припаркованная Гранта
-      drawGrantaLiftback(w * 0.34, h - 110, 1.35, false, false);
+        // 3. Полотно трассы (от дальних сегментов к ближним)
+        const baseSeg = Math.floor(position / SEGMENT_LENGTH);
 
-      // Корова рядом
-      const cowX = w * 0.69;
-      const cowY = h - 98;
-      ctx.fillStyle = '#f4f4f2';
-      ctx.beginPath();
-      ctx.roundRect(cowX - 42, cowY - 38, 84, 48, 16);
-      ctx.fill();
-      ctx.fillStyle = '#2c2c2c';
-      ctx.beginPath();
-      ctx.ellipse(cowX - 14, cowY - 22, 14, 10, 0.3, 0, Math.PI * 2);
-      ctx.ellipse(cowX + 18, cowY - 10, 12, 9, -0.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#f4f4f2';
-      ctx.beginPath();
-      ctx.roundRect(cowX + 34, cowY - 52, 30, 28, 8);
-      ctx.fill();
-      ctx.fillStyle = '#1d1d1d';
-      ctx.fillRect(cowX - 34, cowY + 8, 10, 26);
-      ctx.fillRect(cowX + 20, cowY + 8, 10, 26);
+        for (let n = DRAW_DISTANCE; n >= 1; n--) {
+            const segIdx = baseSeg + n;
+            const z1 = segIdx * SEGMENT_LENGTH;
+            const z2 = (segIdx + 1) * SEGMENT_LENGTH;
 
-      // Ветеринар: одна коричневая перчатка на ПРАВОЙ руке (со стороны зрителя — левая сторона его тела)
-      const vetX = w * 0.58;
-      const vetY = h - 102;
-      ctx.fillStyle = '#2d5a4c';
-      ctx.fillRect(vetX - 16, vetY - 52, 32, 54);
-      ctx.fillStyle = '#e7c3a5';
-      ctx.beginPath();
-      ctx.arc(vetX, vetY - 64, 12, 0, Math.PI * 2);
-      ctx.fill();
-      // Правая рука в коричневой перчатке
-      ctx.fillStyle = '#7c4a2d';
-      ctx.beginPath();
-      ctx.arc(vetX - 24, vetY - 28, 8, 0, Math.PI * 2);
-      ctx.fill();
-      // Левая рука без перчатки
-      ctx.fillStyle = '#e7c3a5';
-      ctx.beginPath();
-      ctx.arc(vetX + 24, vetY - 28, 7, 0, Math.PI * 2);
-      ctx.fill();
+            const p1 = project(0, z1);
+            const p2 = project(0, z2);
+            if (!p1 || !p2) continue;
+
+            const isAlt = (segIdx % 2) === 0;
+
+            // Трава / обочина
+            ctx.fillStyle = isAlt ? '#15803d' : '#166534';
+            ctx.fillRect(0, p2.y, width, p1.y - p2.y + 1.5);
+
+            // Гравийная обочина
+            const roadL1 = project(-1.02, z1), roadR1 = project(1.02, z1);
+            const roadL2 = project(-1.02, z2), roadR2 = project(1.02, z2);
+            const grvL1 = project(-1.16, z1), grvR1 = project(1.16, z1);
+            const grvL2 = project(-1.16, z2), grvR2 = project(1.16, z2);
+
+            if (grvL1 && grvR1 && grvL2 && grvR2) {
+                ctx.fillStyle = isAlt ? '#78716c' : '#57534e';
+                ctx.beginPath();
+                ctx.moveTo(grvL1.x, grvL1.y);
+                ctx.lineTo(grvR1.x, grvR1.y);
+                ctx.lineTo(grvR2.x, grvR2.y);
+                ctx.lineTo(grvL2.x, grvL2.y);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // Асфальт
+            ctx.fillStyle = isAlt ? '#334155' : '#293548';
+            ctx.beginPath();
+            ctx.moveTo(roadL1.x, roadL1.y);
+            ctx.lineTo(roadR1.x, roadR1.y);
+            ctx.lineTo(roadR2.x, roadR2.y);
+            ctx.lineTo(roadL2.x, roadL2.y);
+            ctx.closePath();
+            ctx.fill();
+
+            // Краевые белые линии
+            const drawLine = (lx, wFactor, color) => {
+                const a1 = project(lx - wFactor, z1), b1 = project(lx + wFactor, z1);
+                const a2 = project(lx - wFactor, z2), b2 = project(lx + wFactor, z2);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(a1.x, a1.y);
+                ctx.lineTo(b1.x, b1.y);
+                ctx.lineTo(b2.x, b2.y);
+                ctx.lineTo(a2.x, a2.y);
+                ctx.closePath();
+                ctx.fill();
+            };
+
+            drawLine(-0.96, 0.025, '#e2e8f0');
+            drawLine(0.96, 0.025, '#e2e8f0');
+
+            // Прерывистая разметка полос
+            if (segIdx % 3 === 0) {
+                drawLine(-0.33, 0.018, '#f8fafc');
+                drawLine(0.33, 0.018, '#f8fafc');
+            }
+        }
+
+        // 4. Придорожные объекты и трафик (сортируем по дальности)
+        const maxZ = position + DRAW_DISTANCE * SEGMENT_LENGTH;
+        const loopLength = 400 * SEGMENT_LENGTH;
+
+        const renderList = [];
+        for (let obj of scenery) {
+            let wz = obj.z;
+            while (wz < position - 200) wz += loopLength;
+            if (wz > maxZ) continue;
+            renderList.push({ kind: 'scenery', wz, obj });
+        }
+        for (let car of traffic) {
+            if (car.z < position - 150 || car.z > maxZ) continue;
+            renderList.push({ kind: 'car', wz: car.z, car });
+        }
+
+        renderList.sort((a, b) => b.wz - a.wz);
+
+        for (let item of renderList) {
+            const p = project(item.kind === 'scenery' ? item.obj.x : item.car.x, item.wz);
+            if (!p) continue;
+            if (item.kind === 'scenery') {
+                drawSceneryItem(item.obj, p);
+            } else {
+                drawTrafficCar(item.car, p);
+            }
+        }
     }
 
-    function draw() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const horizonY = h * 0.44;
-      const blinkOn = Math.floor(state.hazardTimer * 6) % 2 === 0;
+    function drawSceneryItem(obj, p) {
+        const s = p.scale * obj.scale;
+        if (s < 0.05) return;
 
-      ctx.save();
-      if (state.shake > 0) {
-        ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
-      }
+        ctx.save();
+        ctx.translate(p.x, p.y);
 
-      // Небо
-      const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
-      sky.addColorStop(0, '#1e3557');
-      sky.addColorStop(1, '#d98a5b');
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, w, horizonY);
+        if (obj.type === 'pine') {
+            // Ёлка
+            ctx.fillStyle = '#451a03';
+            ctx.fillRect(-5 * s, -32 * s, 10 * s, 32 * s);
+            ctx.fillStyle = '#14532d';
+            for (let i = 0; i < 3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, (-125 + i * 26) * s);
+                ctx.lineTo((-38 + i * 6) * s, (-65 + i * 22) * s);
+                ctx.lineTo((38 - i * 6) * s, (-65 + i * 22) * s);
+                ctx.closePath();
+                ctx.fill();
+            }
+        } else if (obj.type === 'birch') {
+            // Берёза
+            ctx.fillStyle = '#f1f5f9';
+            ctx.fillRect(-4 * s, -48 * s, 8 * s, 48 * s);
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(-4 * s, -32 * s, 4 * s, 3 * s);
+            ctx.fillRect(0, -18 * s, 4 * s, 3 * s);
+            ctx.fillStyle = '#16a34a';
+            ctx.beginPath();
+            ctx.arc(0, -68 * s, 28 * s, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#22c55e';
+            ctx.beginPath();
+            ctx.arc(-8 * s, -74 * s, 16 * s, 0, Math.PI * 2);
+            ctx.fill();
+        } else if (obj.type === 'pole') {
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(-3 * s, -120 * s, 6 * s, 120 * s);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(-16 * s, -120 * s, 32 * s, 5 * s);
+        } else if (obj.type === 'sign_73') {
+            // Дорожный знак «73 РЕГИОН»
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(-2.5 * s, -68 * s, 5 * s, 68 * s);
+            ctx.fillStyle = '#2563eb';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = Math.max(1, 2.5 * s);
+            ctx.fillRect(-30 * s, -96 * s, 60 * s, 32 * s);
+            ctx.strokeRect(-30 * s, -96 * s, 60 * s, 32 * s);
+            ctx.fillStyle = '#fff';
+            ctx.font = `bold ${Math.max(6, Math.floor(13 * s))}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.fillText('73 РЕГ', 0, -76 * s);
+        } else if (obj.type === 'sign_limit') {
+            // Знак «120»
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(-2.5 * s, -68 * s, 5 * s, 68 * s);
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = Math.max(1.5, 4.5 * s);
+            ctx.beginPath();
+            ctx.arc(0, -82 * s, 20 * s, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#111827';
+            ctx.font = `900 ${Math.max(6, Math.floor(14 * s))}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('120', 0, -82 * s);
+        }
 
-      if (state.mode === 'win') {
-        drawUniversityScene(w, h, horizonY);
         ctx.restore();
-        return;
-      }
+    }
 
-      // Обочина
-      ctx.fillStyle = '#2f5233';
-      ctx.fillRect(0, horizonY, w, h - horizonY);
+    function drawTrafficCar(car, p) {
+        const s = p.scale * 1.1;
+        if (s < 0.08) return;
+        ctx.save();
+        ctx.translate(p.x, p.y);
 
-      // Трапеция трассы
-      const topHalf = w * 0.09;
-      const botHalf = w * 0.48;
-      ctx.fillStyle = '#333942';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.5 - topHalf, horizonY);
-      ctx.lineTo(w * 0.5 + topHalf, horizonY);
-      ctx.lineTo(w * 0.5 + botHalf, h);
-      ctx.lineTo(w * 0.5 - botHalf, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // Разметка
-      const stripeCount = 12;
-      for (let i = 0; i < stripeCount; i++) {
-        const t = ((i / stripeCount) + (state.roadScroll % 1) / stripeCount) % 1;
-        const y = horizonY + Math.pow(t, 1.7) * (h - horizonY);
-        const stripeW = 4 + t * 14;
-        const stripeH = 6 + t * 28;
-        ctx.fillStyle = '#f3d16b';
-        ctx.fillRect(w * 0.5 - stripeW * 0.5, y, stripeW, stripeH);
-      }
-
-      // Указатель финиша УлГАУ при приближении
-      if (state.distanceKm > 1.55) {
-        const p = Math.min(1, (state.distanceKm - 1.55) / 0.45);
-        const gateY = horizonY + Math.pow(p, 1.6) * (h - horizonY - 120);
-        const gateW = 120 + p * 460;
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 5;
-        ctx.strokeRect(w * 0.5 - gateW * 0.5, gateY - 40, gateW, 40);
-        ctx.fillStyle = '#14213d';
-        ctx.fillRect(w * 0.5 - gateW * 0.5, gateY - 40, gateW, 24);
-        ctx.fillStyle = '#fff';
-        ctx.font = `bold ${Math.round(11 + p * 12)}px sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.fillText('УлГАУ • ФИНИШ 2.00 КМ', w * 0.5, gateY - 24);
-      }
-
-      // Трафик
-      for (const car of state.traffic) {
-        const t = 1 - car.z;
-        const y = horizonY + Math.pow(t, 1.65) * (h - horizonY);
-        const halfRoad = topHalf + (botHalf - topHalf) * t;
-        const x = w * 0.5 + car.lane * halfRoad * 1.45;
-        const cw = 22 + t * 85;
-        const ch = 16 + t * 55;
-        ctx.fillStyle = car.color;
-        ctx.fillRect(x - cw * 0.5, y - ch, cw, ch);
-      }
-
-      // Наша Гранта лифтбек
-      const carX = w * 0.5 + state.xOffset * (w * 0.34);
-      const carY = h - 110;
-      drawGrantaLiftback(carX, carY, Math.min(1.35, w / 920), state.mode === 'bent', blinkOn);
-
-      // Дым и искры
-      for (const p of state.particles) {
-        const alpha = Math.max(0, p.life / p.maxLife);
-        ctx.fillStyle = p.spark
-          ? `rgba(255, 200, 70, ${alpha})`
-          : `rgba(45, 48, 54, ${alpha * 0.85})`;
+        // Тень
+        ctx.fillStyle = 'rgba(0,0,0,0.4)';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 56 * s, 10 * s, 0, 0, Math.PI * 2);
         ctx.fill();
-      }
 
-      ctx.restore();
+        const h = car.type === 'truck' ? 88 : 54;
+        const w = car.type === 'truck' ? 104 : 94;
+
+        // Колёса
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect((-w / 2 - 4) * s, -18 * s, 18 * s, 20 * s);
+        ctx.fillRect((w / 2 - 14) * s, -18 * s, 18 * s, 20 * s);
+
+        // Кузов
+        ctx.fillStyle = car.color;
+        ctx.beginPath();
+        ctx.roundRect((-w / 2) * s, -h * s, w * s, (h - 6) * s, 8 * s);
+        ctx.fill();
+
+        // Стекло
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect((-w / 2 + 12) * s, (-h + 8) * s, (w - 24) * s, 18 * s);
+
+        // Задние фонари
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect((-w / 2 + 6) * s, (-28) * s, 18 * s, 8 * s);
+        ctx.fillRect((w / 2 - 24) * s, (-28) * s, 18 * s, 8 * s);
+
+        ctx.restore();
     }
 
-    let lastTime = performance.now();
-    function loop(now) {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-      update(dt);
-      draw();
-      requestAnimationFrame(loop);
+    // ==================== ОТРИСОВКА СВЕТЛО-СЕРОЙ LADA GRANTA ЛИФТБЕК ====================
+    function drawPlayerGranta() {
+        const cx = width / 2;
+        const baseY = height * 0.87;
+        const carScale = Math.min(width / 520, height / 520, 1.38);
+
+        const bounce = Math.sin(position * 0.04) * (speed > 5 ? 1.8 : 0);
+        const vibrationX = speed > 105 ? (Math.random() - 0.5) * ((speed - 105) * 0.5) : 0;
+        const tilt = steerAngle * 0.065;
+        const hazardOn = (state === 'broken' || state === 'gameover') && (Math.floor(hazardTimer * 4) % 2 === 0);
+
+        ctx.save();
+        ctx.translate(cx + vibrationX, baseY + bounce);
+        ctx.rotate(tilt);
+        ctx.scale(carScale, carScale);
+
+        // 1. Тень под автомобилем
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        ctx.beginPath();
+        ctx.ellipse(0, 10, 106, 18, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Колёса
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.roundRect(-94, -18, 28, 30, 6);
+        ctx.roundRect(66, -18, 28, 30, 6);
+        ctx.fill();
+
+        // 3. Зеркала заднего вида (по бокам)
+        ctx.fillStyle = '#cbd5e1';
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(-100, -76, 18, 12, 4);
+        ctx.roundRect(82, -76, 18, 12, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        // 4. Нижний бампер и кузов лифтбека (светло-серый металлик)
+        const bodyGrad = ctx.createLinearGradient(0, -110, 0, 5);
+        bodyGrad.addColorStop(0, '#e2e8f0');
+        bodyGrad.addColorStop(0.45, '#cbd5e1');
+        bodyGrad.addColorStop(1, '#94a3b8');
+        ctx.fillStyle = bodyGrad;
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2;
+
+        // Основная форма задней части лифтбека
+        ctx.beginPath();
+        ctx.moveTo(-90, -10);
+        ctx.lineTo(-90, -56);
+        ctx.quadraticCurveTo(-88, -68, -74, -74);
+        ctx.lineTo(-60, -112);
+        ctx.quadraticCurveTo(0, -120, 60, -112);
+        ctx.lineTo(74, -74);
+        ctx.quadraticCurveTo(88, -68, 90, -56);
+        ctx.lineTo(90, -10);
+        ctx.quadraticCurveTo(88, 2, 72, 4);
+        ctx.lineTo(-72, 4);
+        ctx.quadraticCurveTo(-88, 2, -90, -10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // 5. Заднее стекло лифтбека (с лёгкой тонировкой) + ВОДИТЕЛЬ В БЕЛОЙ КУРТКЕ ВНУТРИ!
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(-54, -108);
+        ctx.quadraticCurveTo(0, -114, 54, -108);
+        ctx.lineTo(66, -73);
+        ctx.lineTo(-66, -73);
+        ctx.closePath();
+        ctx.fillStyle = '#1e293b';
+        ctx.fill();
+        ctx.clip();
+
+        // Светло-синий отблеск внутри салона
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.fillRect(-70, -115, 140, 45);
+
+        // --- ВОДИТЕЛЬ В БЕЛОЙ КУРТКЕ (левый руль) ---
+        // Спинка сиденья
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.roundRect(-40, -96, 30, 30, 6);
+        ctx.fill();
+        // Плечи / БЕЛАЯ КУРТКА
+        ctx.fillStyle = '#f8fafc';
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(-42, -92, 34, 24, 9);
+        ctx.fill();
+        ctx.stroke();
+        // Воротник белой куртки
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.ellipse(-25, -92, 9, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Голова водителя
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.arc(-25, -101, 8, 0, Math.PI * 2);
+        ctx.fill();
+        // Волосы/кепка
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.arc(-25, -103, 8.2, Math.PI, Math.PI * 2);
+        ctx.fill();
+
+        // Руль (справа от водителя не видно, но слегка видна дуга слева)
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(-25, -75, 11, Math.PI, Math.PI * 1.85);
+        ctx.stroke();
+
+        // Лёгкая диагональная тонировка / блик на стекле
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.beginPath();
+        ctx.moveTo(-20, -115);
+        ctx.lineTo(10, -115);
+        ctx.lineTo(-30, -68);
+        ctx.lineTo(-55, -68);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Обводка стекла
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(-54, -108);
+        ctx.quadraticCurveTo(0, -114, 54, -108);
+        ctx.lineTo(66, -73);
+        ctx.lineTo(-66, -73);
+        ctx.closePath();
+        ctx.stroke();
+
+        // 6. Характерная линия багажника лифтбека + шильдик
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-70, -68);
+        ctx.lineTo(70, -68);
+        ctx.stroke();
+
+        // Логотип по центру багажника
+        ctx.fillStyle = '#e2e8f0';
+        ctx.strokeStyle = '#475569';
+        ctx.beginPath();
+        ctx.ellipse(0, -60, 8, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // 7. Задние фонари Lada Granta лифтбек
+        const drawTailLight = (side) => {
+            ctx.save();
+            ctx.scale(side, 1);
+            // Основной красный корпус фонаря
+            ctx.fillStyle = brakeLights ? '#ff1f1f' : '#b91c1c';
+            if (brakeLights) {
+                ctx.shadowColor = '#ef4444';
+                ctx.shadowBlur = 16;
+            }
+            ctx.beginPath();
+            ctx.moveTo(46, -56);
+            ctx.lineTo(84, -56);
+            ctx.lineTo(84, -36);
+            ctx.lineTo(54, -36);
+            ctx.closePath();
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // Поворотник / аварийка
+            ctx.fillStyle = hazardOn ? '#facc15' : '#ca8a04';
+            if (hazardOn) {
+                ctx.shadowColor = '#facc15';
+                ctx.shadowBlur = 14;
+            }
+            ctx.fillRect(62, -46, 20, 7);
+            ctx.restore();
+        };
+        drawTailLight(1);
+        drawTailLight(-1);
+
+        // 8. ГОСНОМЕР «Х931МЕ 73» (крупно и чётко читаемо!)
+        ctx.save();
+        ctx.translate(0, -34);
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-40, -10, 80, 20, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        // Разделительная линия региона
+        ctx.beginPath();
+        ctx.moveTo(20, -10);
+        ctx.lineTo(20, 10);
+        ctx.stroke();
+
+        // Текст Х931МЕ
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '900 12px "Arial Narrow", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Х931МЕ', -10, 1);
+
+        // Регион 73
+        ctx.font = '900 10px Arial, sans-serif';
+        ctx.fillText('73', 30, -2.5);
+
+        // Флаг РФ
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(24, 3, 12, 1.8);
+        ctx.fillStyle = '#0039a6';
+        ctx.fillRect(24, 4.8, 12, 1.8);
+        ctx.fillStyle = '#d52b1e';
+        ctx.fillRect(24, 6.6, 12, 1.8);
+        ctx.restore();
+
+        // 9. Выхлопная труба справа внизу
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.arc(54, 4, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 10. Дым и искры из-под капота (рисуются поверх машины)
+        for (let p of particles) {
+            const alpha = Math.max(0, p.life / p.maxLife);
+            if (p.type === 'smoke') {
+                ctx.fillStyle = `rgba(${p.shade}, ${p.shade}, ${p.shade}, ${alpha * 0.65})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.fillStyle = `rgba(253, 224, 71, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        ctx.restore();
     }
+
+    // ==================== СПИДОМЕТР (АНАЛОГОВЫЙ + ЦИФРОВОЙ) ====================
+    function drawSpeedometer() {
+        const radius = Math.min(width * 0.14, 72);
+        const cx = width / 2;
+        const cy = height - radius - 14;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Корпус прибора
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        ctx.strokeStyle = speed >= 110 ? '#ef4444' : 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = speed >= 110 ? 3.5 : 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        const startAngle = Math.PI * 0.75;
+        const endAngle = Math.PI * 2.25;
+        const maxDial = 140;
+
+        // Красная опасная зона 110–140 км/ч («120 — КЛАПАНА!»)
+        const dangerStart = startAngle + (110 / maxDial) * (endAngle - startAngle);
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius - 10, dangerStart, endAngle);
+        ctx.stroke();
+
+        // Деления шкалы
+        for (let v = 0; v <= 140; v += 20) {
+            const ang = startAngle + (v / maxDial) * (endAngle - startAngle);
+            const r1 = radius - 18;
+            const r2 = radius - 8;
+            ctx.strokeStyle = v >= 120 ? '#ef4444' : '#e2e8f0';
+            ctx.lineWidth = v === 120 ? 3 : 2;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+            ctx.lineTo(Math.cos(ang) * r2, Math.sin(ang) * r2);
+            ctx.stroke();
+
+            ctx.fillStyle = v >= 120 ? '#fca5a5' : '#cbd5e1';
+            ctx.font = 'bold 10px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const rt = radius - 28;
+            ctx.fillText(v, Math.cos(ang) * rt, Math.sin(ang) * rt);
+        }
+
+        // Цифровое значение скорости
+        ctx.fillStyle = speed >= 110 ? '#f87171' : '#ffffff';
+        ctx.font = '900 22px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(Math.round(speed), 0, radius * 0.32);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 9px Arial';
+        ctx.fillText('КМ/Ч', 0, radius * 0.54);
+
+        // Пометка 120 — КЛАПАНА!
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '800 8px Arial';
+        ctx.fillText('120=💀', radius * 0.42, -radius * 0.25);
+
+        // Стрелка
+        const needleAngle = startAngle + (Math.min(speed, maxDial) / maxDial) * (endAngle - startAngle);
+        ctx.save();
+        ctx.rotate(needleAngle);
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-10, 0);
+        ctx.lineTo(radius - 16, 0);
+        ctx.stroke();
+        ctx.restore();
+
+        // Центр стрелки
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(0, 0, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+    }
+
+    // ==================== ГЛАВНЫЙ ЦИКЛ ====================
+    function loop(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+        lastTime = timestamp;
+
+        update(dt);
+
+        ctx.save();
+        if (shakeIntensity > 0) {
+            ctx.translate(
+                (Math.random() - 0.5) * shakeIntensity * 2,
+                (Math.random() - 0.5) * shakeIntensity * 2
+            );
+        }
+
+        drawWorld();
+        drawPlayerGranta();
+        ctx.restore();
+
+        if (state !== 'menu') {
+            drawSpeedometer();
+        }
+
+        requestAnimationFrame(loop);
+    }
+
+    // Запуск
+    buildScenery();
+    spawnTrafficInitial();
     requestAnimationFrame(loop);
-  </script>
+})();
+</script>
 </body>
 </html>
