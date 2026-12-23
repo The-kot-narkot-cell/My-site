@@ -232,6 +232,22 @@
                 osc.start();
                 osc.stop(this.ctx.currentTime + 0.18);
             }
+            playDroneBuzz() {
+                if (this.muted || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(115, now);
+                osc.frequency.linearRampToValueAtTime(145, now + 0.08);
+                osc.frequency.linearRampToValueAtTime(110, now + 0.16);
+                gain.gain.setValueAtTime(0.025, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.16);
+            }
             playDestroy() {
                 if (this.muted || !this.ctx) return;
                 const now = this.ctx.currentTime;
@@ -351,9 +367,14 @@
 
         let bullets = [];
         let entities = []; // obstacles & collectibles
+        let drones = []; // flying quadcopter drones
+        let fuelTrucks = []; // destroyed burning fuel trucks on shoulders
         let particles = [];
         let explosions = []; // juicy pixel fireballs
         let ambientTimer = 1.2;
+        let droneSpawnTimer = 2.0;
+        let droneBuzzTimer = 0.8;
+        let truckSpawnTimer = 2.5;
         let trees = [];
         let roadSigns = [];
 
@@ -415,10 +436,15 @@
 
             bullets = [];
             entities = [];
+            drones = [];
+            fuelTrucks = [];
             particles = [];
             explosions = [];
             ambientTimer = 1.0;
-            roadSigns = [{ y: -40, label: 'КИЕВ → 1000 м', side: 'right' }];
+            droneSpawnTimer = 1.8;
+            droneBuzzTimer = 0.6;
+            truckSpawnTimer = 1.5;
+            roadSigns = [{ y: -40, type: 'triple', side: 'arch' }];
             initTrees();
 
             startScreen.classList.add('hidden');
@@ -639,36 +665,187 @@
             // Road Signs
             signTimer -= dt;
             if (signTimer <= 0) {
-                signTimer = 4.5;
-                const rem = Math.max(0, Math.ceil(TOTAL_DISTANCE - distanceTraveled));
-                roadSigns.push({ y: -50, label: `КИЕВ ${rem} м`, side: Math.random() > 0.5 ? 'right' : 'left' });
+                signTimer = 4.2;
+                const signRoll = Math.random();
+                if (signRoll < 0.45) {
+                    roadSigns.push({ y: -70, type: 'triple', side: 'arch' });
+                } else if (signRoll < 0.65) {
+                    roadSigns.push({ y: -60, type: 'single', label: 'КИЕВ ↑ прямо', side: 'right' });
+                } else if (signRoll < 0.82) {
+                    roadSigns.push({ y: -60, type: 'single', label: 'МАРИУПОЛЬ ← налево', side: 'left' });
+                } else {
+                    roadSigns.push({ y: -60, type: 'single', label: 'ХЕРСОН → направо', side: 'right' });
+                }
             }
             for (let i = roadSigns.length - 1; i >= 0; i--) {
                 roadSigns[i].y += currentSpeed * dt;
-                if (roadSigns[i].y > height + 60) roadSigns.splice(i, 1);
+                if (roadSigns[i].y > height + 80) roadSigns.splice(i, 1);
             }
 
-            // Spawn Obstacles / Collectibles
+            // Destroyed Fuel Trucks along the roadside
+            truckSpawnTimer -= dt;
+            if (truckSpawnTimer <= 0) {
+                truckSpawnTimer = 3.2 + Math.random() * 2.5;
+                const side = Math.random() > 0.5 ? 'right' : 'left';
+                const tx = side === 'left'
+                    ? Math.max(36, roadLeft - 52)
+                    : Math.min(width - 36, roadLeft + roadWidth + 52);
+                fuelTrucks.push({
+                    x: tx,
+                    y: -90,
+                    side,
+                    tilt: (side === 'left' ? -1 : 1) * (0.12 + Math.random() * 0.14),
+                    smokeTimer: 0
+                });
+            }
+            for (let i = fuelTrucks.length - 1; i >= 0; i--) {
+                const tr = fuelTrucks[i];
+                tr.y += currentSpeed * dt;
+                tr.smokeTimer -= dt;
+                if (tr.smokeTimer <= 0) {
+                    tr.smokeTimer = 0.14 + Math.random() * 0.1;
+                    // Black smoke rising from wreck
+                    particles.push({
+                        x: tr.x + (Math.random() - 0.5) * 20,
+                        y: tr.y - 10 + (Math.random() - 0.5) * 16,
+                        vx: (Math.random() - 0.5) * 18,
+                        vy: -35 - Math.random() * 25,
+                        life: 0.7 + Math.random() * 0.35,
+                        maxLife: 1.05,
+                        size: 7 + Math.random() * 7,
+                        color: Math.random() > 0.3 ? '#1e293b' : '#334155'
+                    });
+                    // Occasional spark/ember
+                    if (Math.random() < 0.45) {
+                        particles.push({
+                            x: tr.x + (Math.random() - 0.5) * 16,
+                            y: tr.y - 6,
+                            vx: (Math.random() - 0.5) * 40,
+                            vy: -55 - Math.random() * 30,
+                            life: 0.25 + Math.random() * 0.2,
+                            maxLife: 0.45,
+                            size: 3 + Math.random() * 2,
+                            color: Math.random() > 0.5 ? '#f97316' : '#fef08a'
+                        });
+                    }
+                }
+                if (tr.y > height + 110) fuelTrucks.splice(i, 1);
+            }
+
+            // Flying Drones spawning & movement
+            droneSpawnTimer -= dt;
+            if (droneSpawnTimer <= 0) {
+                droneSpawnTimer = 2.6 + Math.random() * 2.0;
+                const startX = roadLeft + 40 + Math.random() * Math.max(40, roadWidth - 80);
+                drones.push({
+                    x: startX,
+                    baseX: startX,
+                    y: -50,
+                    w: 44,
+                    h: 44,
+                    hp: 1,
+                    vy: 120 + Math.random() * 55,
+                    phase: Math.random() * Math.PI * 2,
+                    amp: 55 + Math.random() * 45,
+                    freq: 2.2 + Math.random() * 1.4,
+                    rotorAngle: 0,
+                    blinkTimer: 0
+                });
+            }
+            if (drones.length > 0) {
+                droneBuzzTimer -= dt;
+                if (droneBuzzTimer <= 0) {
+                    droneBuzzTimer = 0.75;
+                    sound.playDroneBuzz();
+                }
+            }
+            for (let i = drones.length - 1; i >= 0; i--) {
+                const d = drones[i];
+                d.phase += d.freq * dt;
+                d.rotorAngle += 28 * dt;
+                d.blinkTimer += dt;
+                d.y += d.vy * dt;
+                d.x = d.baseX + Math.sin(d.phase) * d.amp;
+                // Keep drones mostly near road/shoulders
+                d.x = Math.max(40, Math.min(width - 40, d.x));
+
+                if (d.y > height + 70) {
+                    drones.splice(i, 1);
+                    continue;
+                }
+
+                // Collision with player BTR
+                if (rectsOverlap(player, d)) {
+                    if (player.invulnTimer <= 0) {
+                        player.health -= 1;
+                        player.invulnTimer = 1.4;
+                        spawnExplosion(d.x, d.y, 52, 12, false);
+                        drones.splice(i, 1);
+                        if (player.health <= 0) {
+                            gameState = STATES.GAMEOVER;
+                            document.getElementById('gameover-score').textContent = score;
+                            document.getElementById('gameover-dist').textContent = `Осталось до Киева: ${Math.max(0, Math.ceil(TOTAL_DISTANCE - distanceTraveled))} м`;
+                            gameoverScreen.classList.remove('hidden');
+                            hud.classList.add('hidden');
+                            touchControls.classList.add('hidden');
+                        }
+                    } else if (player.boostTimer > 0) {
+                        score += 60;
+                        spawnExplosion(d.x, d.y, 50, 7, false);
+                        drones.splice(i, 1);
+                    }
+                }
+            }
+
+            // Spawn & update road entities (pigs, barricades, pickups, etc.)
             spawnTimer -= dt;
             if (spawnTimer <= 0) {
+                spawnTimer = Math.max(0.45, 1.05 - (distanceTraveled / TOTAL_DISTANCE) * 0.45);
                 spawnEntity();
-                const diff = distanceTraveled / TOTAL_DISTANCE;
-                spawnTimer = Math.max(0.45, 1.05 - diff * 0.45) + Math.random() * 0.25;
+            }
+            for (let i = entities.length - 1; i >= 0; i--) {
+                const e = entities[i];
+                e.y += currentSpeed * dt;
+                if (e.y > height + 80) {
+                    entities.splice(i, 1);
+                    continue;
+                }
+                if (rectsOverlap(player, e)) {
+                    if (e.collectible) {
+                        sound.playPickup();
+                        if (e.type === 'zachetka') {
+                            score += 50;
+                        } else if (e.type === 'coffee') {
+                            player.boostTimer = 5.0;
+                            player.invulnTimer = Math.max(player.invulnTimer, 5.0);
+                            score += 30;
+                        } else if (e.type === 'fuel') {
+                            player.health = Math.min(player.maxHealth, player.health + 1);
+                            score += 20;
+                        }
+                        entities.splice(i, 1);
+                    } else if (player.invulnTimer <= 0) {
+                        player.health -= 1;
+                        player.invulnTimer = 1.4;
+                        spawnExplosion(e.x, e.y, 48, 10, false);
+                        entities.splice(i, 1);
+                        if (player.health <= 0) {
+                            gameState = STATES.GAMEOVER;
+                            document.getElementById('gameover-score').textContent = score;
+                            document.getElementById('gameover-dist').textContent = `Осталось до Киева: ${Math.max(0, Math.ceil(TOTAL_DISTANCE - distanceTraveled))} м`;
+                            gameoverScreen.classList.remove('hidden');
+                            hud.classList.add('hidden');
+                            touchControls.classList.add('hidden');
+                        }
+                    } else if (player.boostTimer > 0 && e.destructible) {
+                        score += 40;
+                        spawnExplosion(e.x, e.y, 46, 6, false);
+                        entities.splice(i, 1);
+                    }
+                }
             }
 
-            // Ambient roadside explosions for action atmosphere
-            ambientTimer -= dt;
-            if (ambientTimer <= 0) {
-                ambientTimer = 1.4 + Math.random() * 1.8;
-                const isLeft = Math.random() > 0.5;
-                const ex = isLeft
-                    ? Math.random() * Math.max(20, roadLeft - 24) + 12
-                    : roadLeft + roadWidth + 12 + Math.random() * Math.max(20, width - (roadLeft + roadWidth) - 24);
-                const ey = 60 + Math.random() * (height - 160);
-                spawnExplosion(ex, ey, 38, 3, true);
-            }
-
-            // Bullets
+            // Bullets update & collision with entities and drones
             for (let i = bullets.length - 1; i >= 0; i--) {
                 const b = bullets[i];
                 b.y -= b.speed * dt;
@@ -680,84 +857,32 @@
                 for (let j = entities.length - 1; j >= 0; j--) {
                     const e = entities[j];
                     if (e.destructible && rectsOverlap(b, e)) {
-                        e.hp -= 1;
                         hit = true;
-                        spawnParticles(b.x, b.y, '#fef08a', 6, 90);
+                        e.hp -= 1;
                         if (e.hp <= 0) {
-                            score += e.type === 'pig' ? 40 : (e.type === 'barricade' ? 30 : 20);
-                            spawnExplosion(e.x, e.y, e.type === 'barricade' ? 54 : 46, 8, false);
+                            score += e.type === 'pig' ? 40 : 25;
+                            spawnExplosion(e.x, e.y, 46, 7, false);
                             entities.splice(j, 1);
                         } else {
                             sound.playHit();
+                            spawnParticles(b.x, b.y, '#fef08a', 6, 100);
                         }
                         break;
                     }
                 }
-                if (hit) bullets.splice(i, 1);
-            }
-
-            // Entities (obstacles & collectibles)
-            for (let i = entities.length - 1; i >= 0; i--) {
-                const e = entities[i];
-                e.y += currentSpeed * dt;
-
-                if (e.y > height + 80) {
-                    entities.splice(i, 1);
-                    continue;
-                }
-
-                if (rectsOverlap(player, e)) {
-                    if (e.collectible) {
-                        sound.playPickup();
-                        if (e.type === 'zachetka') {
-                            score += 50;
-                            spawnParticles(e.x, e.y, '#38bdf8', 12, 120);
-                        } else if (e.type === 'coffee') {
-                            score += 25;
-                            player.boostTimer = 4.0;
-                            player.invulnTimer = Math.max(player.invulnTimer, 4.0);
-                            spawnParticles(e.x, e.y, '#fbbf24', 16, 150);
-                        } else if (e.type === 'fuel') {
-                            score += 25;
-                            if (player.health < player.maxHealth) player.health++;
-                            spawnParticles(e.x, e.y, '#34d399', 14, 120);
-                        }
-                        entities.splice(i, 1);
-                    } else {
-                        // Obstacle hit
-                        if (player.invulnTimer <= 0) {
-                            player.health -= 1;
-                            player.invulnTimer = 1.4;
-                            spawnExplosion(player.x, player.y, 50, 12, false);
-
-                            if (e.destructible) entities.splice(i, 1);
-
-                            if (player.health <= 0) {
-                                gameState = STATES.GAMEOVER;
-                                document.getElementById('gameover-score').textContent = score;
-                                document.getElementById('gameover-dist').textContent = `Осталось до Киева: ${Math.max(0, Math.ceil(TOTAL_DISTANCE - distanceTraveled))} м`;
-                                gameoverScreen.classList.remove('hidden');
-                                hud.classList.add('hidden');
-                                touchControls.classList.add('hidden');
-                            }
-                        } else if (player.boostTimer > 0 && e.destructible) {
-                            // Smash through during coffee turbo!
-                            score += e.type === 'pig' ? 40 : 20;
-                            spawnExplosion(e.x, e.y, 52, 6, false);
-                            entities.splice(i, 1);
+                if (!hit) {
+                    for (let k = drones.length - 1; k >= 0; k--) {
+                        const d = drones[k];
+                        if (rectsOverlap(b, d)) {
+                            hit = true;
+                            score += 60;
+                            spawnExplosion(d.x, d.y, 52, 9, false);
+                            drones.splice(k, 1);
+                            break;
                         }
                     }
                 }
-            }
-
-            // Explosions update
-            for (let i = explosions.length - 1; i >= 0; i--) {
-                const ex = explosions[i];
-                ex.life -= dt;
-                ex.y += currentSpeed * 0.4 * dt;
-                const progress = 1 - Math.max(0, ex.life / ex.maxLife);
-                ex.radius = 8 + (ex.maxRadius - 8) * progress;
-                if (ex.life <= 0) explosions.splice(i, 1);
+                if (hit) bullets.splice(i, 1);
             }
 
             // Particles
@@ -831,124 +956,83 @@
 
             // Road signs
             for (let s of roadSigns) {
-                const sx = s.side === 'right' ? roadLeft + roadWidth + 16 : roadLeft - 108;
-                ctx.fillStyle = '#0284c7';
-                ctx.fillRect(sx, s.y, 92, 26);
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(sx, s.y, 92, 26);
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 10px Rubik, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(s.label, sx + 46, s.y + 16);
+                if (s.type === 'triple') {
+                    // Overhead blue-white directional sign arch
+                    const signW = Math.min(roadWidth - 16, 360);
+                    const signX = width / 2 - signW / 2;
+                    // Support poles
+                    ctx.fillStyle = '#64748b';
+                    ctx.fillRect(signX - 8, s.y + 4, 8, 34);
+                    ctx.fillRect(signX + signW, s.y + 4, 8, 34);
+                    // Main board
+                    ctx.fillStyle = '#0369a1';
+                    ctx.fillRect(signX, s.y, signW, 38);
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2.5;
+                    ctx.strokeRect(signX, s.y, signW, 38);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 11px Rubik, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('КИЕВ ↑ прямо', width / 2, s.y + 15);
+                    ctx.font = 'bold 9.5px Rubik, sans-serif';
+                    ctx.fillStyle = '#e0f2fe';
+                    ctx.fillText('МАРИУПОЛЬ ← налево   |   ХЕРСОН → направо', width / 2, s.y + 30);
+                } else {
+                    const signW = 132;
+                    const sx = s.side === 'right'
+                        ? Math.min(width - signW - 4, roadLeft + roadWidth + 10)
+                        : Math.max(4, roadLeft - signW - 10);
+                    ctx.fillStyle = '#15803d';
+                    ctx.fillRect(sx, s.y, signW, 28);
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(sx, s.y, signW, 28);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 9.5px Rubik, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(s.label, sx + signW / 2, s.y + 17);
+                }
             }
 
-            // Entities
-            for (let e of entities) {
+            // Destroyed Fuel Trucks on shoulders
+            for (let tr of fuelTrucks) {
                 ctx.save();
-                ctx.translate(e.x, e.y);
+                ctx.translate(tr.x, tr.y);
+                ctx.rotate(tr.tilt);
 
-                if (e.type === 'pig') {
-                    // Retro pixel-art wild boar / pig (свинья)
-                    // Shadow
-                    ctx.fillStyle = 'rgba(0,0,0,0.3)';
-                    ctx.fillRect(-20, 14, 40, 8);
-                    // Legs
-                    ctx.fillStyle = '#9d174d';
-                    ctx.fillRect(-18, 8, 8, 10);
-                    ctx.fillRect(10, 8, 8, 10);
-                    // Body
-                    ctx.fillStyle = '#f472b6';
-                    ctx.fillRect(-22, -14, 44, 26);
-                    // Outline
-                    ctx.strokeStyle = '#831843';
-                    ctx.lineWidth = 2;
-                    ctx.strokeRect(-22, -14, 44, 26);
-                    // Ears
-                    ctx.fillStyle = '#ec4899';
-                    ctx.fillRect(-20, -21, 10, 8);
-                    ctx.fillRect(10, -21, 10, 8);
-                    // Snout
-                    ctx.fillStyle = '#fbcfe8';
-                    ctx.fillRect(-12, -2, 24, 14);
-                    ctx.fillStyle = '#831843';
-                    ctx.fillRect(-7, 2, 4, 6);
-                    ctx.fillRect(3, 2, 4, 6);
-                    // Angry eyes
-                    ctx.fillStyle = '#111827';
-                    ctx.fillRect(-14, -10, 6, 5);
-                    ctx.fillRect(8, -10, 6, 5);
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(-12, -10, 2, 2);
-                    ctx.fillRect(10, -10, 2, 2);
-                    // Little tusks
-                    ctx.fillStyle = '#fef9c3';
-                    ctx.fillRect(-16, 6, 5, 6);
-                    ctx.fillRect(11, 6, 5, 6);
-                } else if (e.type === 'barricade') {
-                    // Wooden "Деканат" barrier
-                    ctx.fillStyle = '#92400e';
-                    ctx.fillRect(-e.w / 2, -e.h / 2, e.w, e.h);
-                    ctx.strokeStyle = '#fde047';
-                    ctx.lineWidth = 2;
-                    ctx.strokeRect(-e.w / 2, -e.h / 2, e.w, e.h);
-                    // Hazard stripes
-                    ctx.fillStyle = '#f59e0b';
-                    ctx.fillRect(-e.w / 2 + 4, -e.h / 2 + 3, 10, 6);
-                    ctx.fillRect(e.w / 2 - 14, -e.h / 2 + 3, 10, 6);
-                    ctx.fillStyle = '#fff';
-                    ctx.font = '900 11px Rubik, sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('ДЕКАНАТ', 0, 5);
-                } else if (e.type === 'exam') {
-                    // Flying exam paper stack with red F
-                    ctx.fillStyle = '#f8fafc';
-                    ctx.fillRect(-e.w / 2, -e.h / 2, e.w, e.h);
-                    ctx.strokeStyle = '#94a3b8';
-                    ctx.lineWidth = 2;
-                    ctx.strokeRect(-e.w / 2, -e.h / 2, e.w, e.h);
-                    ctx.fillStyle = '#dc2626';
-                    ctx.font = '900 22px Rubik, sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('2', 0, 6);
-                    ctx.font = 'bold 8px Rubik, sans-serif';
-                    ctx.fillText('СЕССИЯ', 0, 18);
-                } else if (e.type === 'pothole') {
-                    // Pothole
-                    ctx.fillStyle = '#0f172a';
+                // Scorched ground mark
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+                ctx.beginPath();
+                ctx.ellipse(0, 6, 30, 44, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Charred cab (front)
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(-16, 14, 32, 20);
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(-16, 14, 32, 20);
+
+                // Burnt tanker body (blackened with rust/soot)
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(-18, -32, 36, 46);
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(-14, -26, 28, 34);
+                ctx.fillStyle = '#7c2d12';
+                ctx.fillRect(-10, -18, 12, 18);
+                ctx.strokeStyle = '#020617';
+                ctx.strokeRect(-18, -32, 36, 46);
+
+                // Flickering flame tongues
+                if (Math.random() > 0.25) {
+                    ctx.fillStyle = '#f97316';
                     ctx.beginPath();
-                    ctx.ellipse(0, 0, e.w / 2, e.h / 2, 0, 0, Math.PI * 2);
+                    ctx.arc((Math.random() - 0.5) * 8, -10, 7 + Math.random() * 4, 0, Math.PI * 2);
                     ctx.fill();
-                    ctx.strokeStyle = '#475569';
-                    ctx.lineWidth = 3;
-                    ctx.stroke();
-                } else if (e.type === 'zachetka') {
-                    // Star / Зачетка collectible
-                    ctx.fillStyle = '#0284c7';
-                    ctx.fillRect(-16, -19, 32, 38);
-                    ctx.strokeStyle = '#fde047';
-                    ctx.lineWidth = 2;
-                    ctx.strokeRect(-16, -19, 32, 38);
-                    ctx.fillStyle = '#fde047';
-                    ctx.font = '900 16px Rubik, sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('★', 0, 6);
-                } else if (e.type === 'coffee') {
-                    // Coffee cup
-                    ctx.font = '32px sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText('☕', 0, 2);
-                } else if (e.type === 'fuel') {
-                    // Fuel can
-                    ctx.fillStyle = '#dc2626';
-                    ctx.fillRect(-15, -18, 30, 36);
-                    ctx.fillStyle = '#991b1b';
-                    ctx.fillRect(-8, -23, 16, 6);
                     ctx.fillStyle = '#fef08a';
-                    ctx.font = '900 12px Rubik, sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('+', 0, 5);
+                    ctx.beginPath();
+                    ctx.arc((Math.random() - 0.5) * 5, -10, 3 + Math.random() * 3, 0, Math.PI * 2);
+                    ctx.fill();
                 }
 
                 ctx.restore();
@@ -964,6 +1048,59 @@
 
             // Draw Player (BTR with Denis)
             drawPlayer();
+
+            // Draw Flying Drones above road
+            for (let d of drones) {
+                ctx.save();
+                ctx.translate(d.x, d.y);
+
+                // Ground shadow offset
+                ctx.fillStyle = 'rgba(0,0,0,0.28)';
+                ctx.beginPath();
+                ctx.ellipse(8, 22, 16, 10, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Quadcopter arms (X-frame)
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(-16, -16);
+                ctx.lineTo(16, 16);
+                ctx.moveTo(16, -16);
+                ctx.lineTo(-16, 16);
+                ctx.stroke();
+
+                // 4 spinning rotors
+                const corners = [[-16, -16], [16, -16], [-16, 16], [16, 16]];
+                for (let [cx, cy] of corners) {
+                    ctx.fillStyle = 'rgba(203, 213, 225, 0.55)';
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.rotate(d.rotorAngle);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(-8, -1.5, 16, 3);
+                    ctx.restore();
+                }
+
+                // Drone body
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(-9, -9, 18, 18);
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(-9, -9, 18, 18);
+
+                // Blinking red LED indicator
+                const ledOn = Math.floor(d.blinkTimer * 10) % 2 === 0;
+                ctx.fillStyle = ledOn ? '#ef4444' : '#7f1d1d';
+                ctx.beginPath();
+                ctx.arc(0, 0, 4, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
 
             // Draw pixel explosions (fireballs)
             for (let ex of explosions) {
