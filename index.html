@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Путь Дениса в Киев</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: #111827;
+            color: #fff;
+            overflow: hidden;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .pixel-font {
+            font-family: 'Press Start 2P', monospace;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .retro-btn {
+            box-shadow: 0 6px 0 #b45309, 0 10px 20px rgba(0,0,0,0.4);
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+        .retro-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b45309, 0 4px 10px rgba(0,0,0,0.4);
+        }
+        .ctrl-btn {
+            background: rgba(31, 41, 55, 0.75);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.5);
+        }
+        .ctrl-btn:active {
+            transform: translateY(2px);
+            background: rgba(55, 65, 81, 0.9);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.5);
+        }
+        .fire-btn {
+            background: rgba(220, 38, 38, 0.85);
+            border: 3px solid rgba(254, 202, 202, 0.6);
+            box-shadow: 0 4px 0 #7f1d1d;
+        }
+        .fire-btn:active {
+            transform: translateY(2px);
+            background: rgba(239, 68, 68, 0.95);
+            box-shadow: 0 1px 0 #7f1d1d;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center bg-slate-900">
+
+    <!-- Main Game Wrapper -->
+    <div id="game-wrapper" class="relative w-full h-full max-w-4xl max-h-[820px] bg-slate-800 overflow-hidden sm:rounded-2xl sm:border-4 sm:border-slate-700 shadow-2xl flex flex-col">
+        
+        <!-- HUD (Top Bar) -->
+        <div id="hud" class="absolute top-0 left-0 right-0 z-20 p-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none hidden">
+            <!-- Health / Armor & Score -->
+            <div class="flex items-center gap-3 bg-slate-900/80 px-3 py-2 rounded-xl border-2 border-slate-600/80 backdrop-blur-sm">
+                <div id="hearts-container" class="flex items-center gap-1 text-xl">
+                    <span>❤️</span><span>❤️</span><span>❤️</span>
+                </div>
+                <div class="h-5 w-0.5 bg-slate-600"></div>
+                <div class="text-amber-400 font-bold text-sm sm:text-base flex items-center gap-1">
+                    <span>⭐</span> <span id="score-display">0</span>
+                </div>
+            </div>
+
+            <!-- Distance Progress Bar -->
+            <div class="flex-1 min-w-[160px] max-w-xs bg-slate-900/80 px-3 py-2 rounded-xl border-2 border-slate-600/80 backdrop-blur-sm flex flex-col gap-1">
+                <div class="flex justify-between text-[11px] sm:text-xs font-bold text-sky-300 uppercase tracking-wider">
+                    <span>Универ</span>
+                    <span id="distance-text">1000 м до Киева</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-700 rounded-full overflow-hidden border border-slate-600">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-yellow-400 via-amber-500 to-emerald-400 w-0 transition-all duration-100"></div>
+                </div>
+            </div>
+
+            <!-- Mute Button -->
+            <button id="mute-btn" class="pointer-events-auto bg-slate-900/80 hover:bg-slate-800 px-3 py-2 rounded-xl border-2 border-slate-600/80 text-lg transition" title="Звук">
+                🔊
+            </button>
+        </div>
+
+        <!-- Coffee Boost Indicator -->
+        <div id="boost-indicator" class="absolute top-16 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-amber-500/90 text-slate-900 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg border-2 border-yellow-200 hidden animate-pulse pointer-events-none">
+            ⚡ Кофейный турбо-режим! ⚡
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" class="flex-1 w-full h-full"></canvas>
+
+        <!-- On-Screen Touch / Mobile Controls -->
+        <div id="touch-controls" class="absolute bottom-4 left-0 right-0 z-20 px-4 flex justify-between items-end pointer-events-none hidden">
+            <!-- D-Pad -->
+            <div class="grid grid-cols-3 gap-1.5 pointer-events-auto">
+                <div></div>
+                <button id="btn-up" class="ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center text-xl">▲</button>
+                <div></div>
+                <button id="btn-left" class="ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center text-xl">◀</button>
+                <button id="btn-down" class="ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center text-xl">▼</button>
+                <button id="btn-right" class="ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center text-xl">▶</button>
+            </div>
+            <!-- Fire Button -->
+            <button id="btn-fire" class="fire-btn pointer-events-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center text-white font-black tracking-wide">
+                <span class="text-2xl">💥</span>
+                <span class="text-[11px] uppercase">Огонь</span>
+            </button>
+        </div>
+
+        <!-- Start Screen Overlay -->
+        <div id="start-screen" class="absolute inset-0 z-30 bg-slate-900/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+            <div class="mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-bold uppercase tracking-widest">
+                Ретро Аркада
+            </div>
+            <h1 class="pixel-font text-2xl sm:text-4xl text-yellow-400 drop-shadow-[0_4px_0_rgba(180,83,9,1)] leading-snug mb-5">
+                ПУТЬ ДЕНИСА<br>В КИЕВ
+            </h1>
+            <div class="max-w-md bg-slate-800/90 border-2 border-slate-600 rounded-2xl p-4 sm:p-5 mb-6 shadow-xl">
+                <p class="text-base sm:text-lg text-slate-100 leading-relaxed mb-3">
+                    Дениса отчислили из универа, но он не сдался — сел в бронетранспортер с автоматом и поехал в Киев!
+                </p>
+                <div class="grid grid-cols-2 gap-2 text-xs text-slate-300 bg-slate-900/60 p-3 rounded-xl border border-slate-700">
+                    <div><span class="text-amber-400 font-bold">WASD / Стрелки</span> — рулить</div>
+                    <div><span class="text-amber-400 font-bold">Пробел</span> — стрелять</div>
+                    <div><span class="text-emerald-400 font-bold">Кофе</span> — турбо + щит</div>
+                    <div><span class="text-sky-400 font-bold">Зачетки</span> — бонус очков</div>
+                </div>
+            </div>
+            <button id="play-btn" class="retro-btn bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xl sm:text-2xl px-10 py-4 rounded-2xl uppercase tracking-wider cursor-pointer">
+                ИГРАТЬ
+            </button>
+        </div>
+
+        <!-- Victory Screen Overlay -->
+        <div id="victory-screen" class="absolute inset-0 z-30 bg-emerald-950/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center hidden">
+            <div class="text-6xl mb-3 animate-bounce">💥</div>
+            <h2 class="pixel-font text-2xl sm:text-4xl text-yellow-300 drop-shadow-[0_4px_0_rgba(6,78,59,1)] leading-snug mb-4">
+                Поздравляю, вы 200!
+            </h2>
+            <p class="text-emerald-100 text-base sm:text-lg mb-5 max-w-md">
+                Миссия выполнена! Сессия, деканат и все кабаны на трассе остались в дыму и пламени!
+            </p>
+            <div class="bg-emerald-900/80 border-2 border-emerald-400/50 rounded-2xl px-8 py-4 mb-6">
+                <div class="text-xs uppercase tracking-widest text-emerald-300 font-bold mb-1">Итоговый счёт</div>
+                <div id="victory-score" class="text-4xl font-black text-amber-400">0</div>
+            </div>
+            <button id="victory-restart-btn" class="retro-btn bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-lg sm:text-xl px-8 py-4 rounded-2xl uppercase tracking-wider cursor-pointer">
+                Играть снова
+            </button>
+        </div>
+
+        <!-- Game Over Screen Overlay -->
+        <div id="gameover-screen" class="absolute inset-0 z-30 bg-rose-950/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center hidden">
+            <div class="text-6xl mb-3">📋</div>
+            <h2 class="pixel-font text-lg sm:text-2xl text-rose-300 drop-shadow-[0_4px_0_rgba(76,5,25,1)] leading-snug mb-4">
+                ДЕНИСА СНОВА ПОЙМАЛ<br>ДЕКАНАТ...
+            </h2>
+            <p class="text-rose-100 text-base sm:text-lg mb-5 max-w-md">
+                Не беда! Пора подтянуть хвосты, долить топлива и рвануть в Киев ещё раз!
+            </p>
+            <div class="bg-rose-900/80 border-2 border-rose-400/50 rounded-2xl px-8 py-4 mb-6">
+                <div class="text-xs uppercase tracking-widest text-rose-300 font-bold mb-1">Набрано очков</div>
+                <div id="gameover-score" class="text-4xl font-black text-amber-400">0</div>
+                <div id="gameover-dist" class="text-xs text-rose-200 mt-1">Осталось: 500 м</div>
+            </div>
+            <button id="retry-btn" class="retro-btn bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-lg sm:text-xl px-8 py-4 rounded-2xl uppercase tracking-wider cursor-pointer">
+                Попробовать снова
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * "Путь Дениса в Киев" - Retro 2D Arcade / Endless Runner
+         * Single-file HTML5 Canvas implementation with Web Audio API synth.
+         */
+
+        // --- Audio Synth (Web Audio API) ---
+        class RetroSound {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+            toggleMute() {
+                this.muted = !this.muted;
+                return this.muted;
+            }
+            playShoot() {
+                if (this.muted || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(520, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(140, this.ctx.currentTime + 0.09);
+                gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.09);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.09);
+            }
+            playHit() {
+                if (this.muted || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(140, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(40, this.ctx.currentTime + 0.18);
+                gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.18);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.18);
+            }
+            playDestroy() {
+                if (this.muted || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // Low boom oscillator
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(160, now);
+                osc.frequency.exponentialRampToValueAtTime(30, now + 0.28);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.28);
+
+                // Explosion noise burst
+                const bufferSize = this.ctx.sampleRate * 0.22;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+                }
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = buffer;
+                const noiseGain = this.ctx.createGain();
+                noiseGain.gain.setValueAtTime(0.14, now);
+                noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                noise.connect(noiseGain);
+                noiseGain.connect(this.ctx.destination);
+                noise.start(now);
+            }
+            playPickup() {
+                if (this.muted || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.05);
+                    gain.gain.setValueAtTime(0.1, now + idx * 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.12);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.05);
+                    osc.stop(now + idx * 0.05 + 0.12);
+                });
+            }
+            playVictory() {
+                if (this.muted || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                    gain.gain.setValueAtTime(0.08, now + idx * 0.12);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.12);
+                    osc.stop(now + idx * 0.12 + 0.35);
+                });
+            }
+        }
+
+        const sound = new RetroSound();
+
+        // --- DOM Elements ---
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const hud = document.getElementById('hud');
+        const touchControls = document.getElementById('touch-controls');
+        const startScreen = document.getElementById('start-screen');
+        const victoryScreen = document.getElementById('victory-screen');
+        const gameoverScreen = document.getElementById('gameover-screen');
+        const heartsContainer = document.getElementById('hearts-container');
+        const scoreDisplay = document.getElementById('score-display');
+        const distanceText = document.getElementById('distance-text');
+        const progressBar = document.getElementById('progress-bar');
+        const boostIndicator = document.getElementById('boost-indicator');
+        const muteBtn = document.getElementById('mute-btn');
+
+        // --- Game Constants & State ---
+        const TOTAL_DISTANCE = 1000; // meters to Kyiv
+        const STATES = { MENU: 0, PLAYING: 1, VICTORY: 2, GAMEOVER: 3 };
+        let gameState = STATES.MENU;
+
+        let width = 800;
+        let height = 600;
+        let roadLeft = 140;
+        let roadWidth = 520;
+
+        // Player state (BTR)
+        const player = {
+            x: 400,
+            y: 480,
+            w: 58,
+            h: 96,
+            speed: 340,
+            health: 3,
+            maxHealth: 3,
+            invulnTimer: 0,
+            boostTimer: 0,
+            shootCooldown: 0,
+            muzzleFlash: 0
+        };
+
+        let score = 0;
+        let distanceTraveled = 0;
+        let baseRoadSpeed = 280;
+        let roadScroll = 0;
+        let screenShake = 0;
+        let spawnTimer = 0;
+        let signTimer = 0;
+
+        let bullets = [];
+        let entities = []; // obstacles & collectibles
+        let particles = [];
+        let explosions = []; // juicy pixel fireballs
+        let ambientTimer = 1.2;
+        let trees = [];
+        let roadSigns = [];
+
+        // Input state
+        const keys = {
+            ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false,
+            KeyW: false, KeyS: false, KeyA: false, KeyD: false, Space: false
+        };
+
+        // --- Resize Handling ---
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            width = canvas.width;
+            height = canvas.height;
+
+            // Calculate road dimensions proportionally
+            roadWidth = Math.min(width * 0.68, 560);
+            roadLeft = (width - roadWidth) / 2;
+
+            // Keep player inside bounds
+            player.x = Math.max(roadLeft + player.w / 2, Math.min(roadLeft + roadWidth - player.w / 2, player.x));
+            player.y = Math.max(80, Math.min(height - player.h / 2 - 20, player.y));
+
+            if (trees.length === 0) initTrees();
+        }
+
+        function initTrees() {
+            trees = [];
+            for (let i = 0; i < 16; i++) {
+                const isLeft = i % 2 === 0;
+                trees.push({
+                    x: isLeft ? Math.random() * Math.max(20, roadLeft - 35) + 15 : roadLeft + roadWidth + 20 + Math.random() * Math.max(20, width - (roadLeft + roadWidth) - 35),
+                    y: Math.random() * height,
+                    size: 16 + Math.random() * 14,
+                    type: Math.random() > 0.3 ? 'pine' : 'bush'
+                });
+            }
+        }
+
+        // --- Start / Reset Game ---
+        function startGame() {
+            sound.init();
+            gameState = STATES.PLAYING;
+            score = 0;
+            distanceTraveled = 0;
+            screenShake = 0;
+            spawnTimer = 0.6;
+            signTimer = 2;
+
+            player.health = player.maxHealth;
+            player.invulnTimer = 0;
+            player.boostTimer = 0;
+            player.shootCooldown = 0;
+            player.muzzleFlash = 0;
+            player.x = width / 2;
+            player.y = height - 130;
+
+            bullets = [];
+            entities = [];
+            particles = [];
+            explosions = [];
+            ambientTimer = 1.0;
+            roadSigns = [{ y: -40, label: 'КИЕВ → 1000 м', side: 'right' }];
+            initTrees();
+
+            startScreen.classList.add('hidden');
+            victoryScreen.classList.add('hidden');
+            gameoverScreen.classList.add('hidden');
+            hud.classList.remove('hidden');
+            touchControls.classList.remove('hidden');
+            updateHUD();
+        }
+
+        function updateHUD() {
+            // Hearts
+            let heartsHTML = '';
+            for (let i = 0; i < player.maxHealth; i++) {
+                heartsHTML += i < player.health ? '<span>❤️</span>' : '<span class="opacity-30 grayscale">🖤</span>';
+            }
+            heartsContainer.innerHTML = heartsHTML;
+
+            // Score
+            scoreDisplay.textContent = score;
+
+            // Distance
+            const remaining = Math.max(0, Math.ceil(TOTAL_DISTANCE - distanceTraveled));
+            distanceText.textContent = `${remaining} м до Киева`;
+            const pct = Math.min(100, (distanceTraveled / TOTAL_DISTANCE) * 100);
+            progressBar.style.width = `${pct}%`;
+
+            // Boost
+            if (player.boostTimer > 0) {
+                boostIndicator.classList.remove('hidden');
+            } else {
+                boostIndicator.classList.add('hidden');
+            }
+        }
+
+        // --- Spawning ---
+        function spawnEntity() {
+            const laneCount = 3;
+            const laneW = roadWidth / laneCount;
+            const lane = Math.floor(Math.random() * laneCount);
+            const x = roadLeft + laneW * lane + laneW / 2;
+            const y = -70;
+
+            const r = Math.random();
+            if (r < 0.36) {
+                // Main enemy: Wild boar / pig (свинья)
+                entities.push({
+                    type: 'pig', x, y, w: 50, h: 42,
+                    hp: 1, maxHp: 1, destructible: true
+                });
+            } else if (r < 0.56) {
+                // Destructible "Деканат" wooden barricade
+                entities.push({
+                    type: 'barricade', x, y, w: Math.min(laneW - 18, 96), h: 34,
+                    hp: 2, maxHp: 2, destructible: true, label: 'ДЕКАНАТ'
+                });
+            } else if (r < 0.70) {
+                // Destructible "Экзамены / Сессия" flying papers
+                entities.push({
+                    type: 'exam', x, y, w: 46, h: 46,
+                    hp: 1, maxHp: 1, destructible: true, label: 'СЕССИЯ'
+                });
+            } else if (r < 0.79) {
+                // Pothole (dodge only)
+                entities.push({
+                    type: 'pothole', x, y, w: 54, h: 42,
+                    hp: 99, destructible: false
+                });
+            } else if (r < 0.87) {
+                // Collectible "Зачетка" / Star
+                entities.push({
+                    type: 'zachetka', x, y, w: 38, h: 38, collectible: true
+                });
+            } else if (r < 0.94) {
+                // Collectible Coffee (speed + invincibility)
+                entities.push({
+                    type: 'coffee', x, y, w: 36, h: 40, collectible: true
+                });
+            } else {
+                // Collectible Fuel Can (heal if damaged + points)
+                entities.push({
+                    type: 'fuel', x, y, w: 38, h: 42, collectible: true
+                });
+            }
+        }
+
+        function spawnExplosion(x, y, maxRadius = 46, shake = 7, silent = false) {
+            explosions.push({
+                x, y,
+                radius: 8,
+                maxRadius,
+                life: 0.38,
+                maxLife: 0.38
+            });
+            // Fire & sparks
+            spawnParticles(x, y, '#fef08a', 10, 160);
+            spawnParticles(x, y, '#f97316', 12, 190);
+            spawnParticles(x, y, '#ef4444', 10, 140);
+            // Smoke clouds
+            spawnParticles(x, y, '#475569', 8, 90);
+
+            if (shake > 0) screenShake = Math.max(screenShake, shake);
+            if (!silent) sound.playDestroy();
+        }
+
+        function spawnParticles(x, y, color, count = 8, speed = 120) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const spd = 25 + Math.random() * speed;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * spd,
+                    vy: Math.sin(angle) * spd,
+                    life: 0.35 + Math.random() * 0.25,
+                    maxLife: 0.6,
+                    size: 3 + Math.random() * 5,
+                    color
+                });
+            }
+        }
+
+        // --- Shooting ---
+        function fireBullet() {
+            if (player.shootCooldown > 0) return;
+            player.shootCooldown = player.boostTimer > 0 ? 0.13 : 0.22;
+            player.muzzleFlash = 0.08;
+            bullets.push({
+                x: player.x + 12,
+                y: player.y - player.h / 2 - 4,
+                w: 8, h: 18,
+                speed: 680
+            });
+            sound.playShoot();
+        }
+
+        // --- Collision Helper ---
+        function rectsOverlap(a, b) {
+            return Math.abs(a.x - b.x) * 2 < (a.w + b.w) &&
+                   Math.abs(a.y - b.y) * 2 < (a.h + b.h);
+        }
+
+        // --- Main Update Loop ---
+        function update(dt) {
+            if (gameState !== STATES.PLAYING) return;
+
+            const currentSpeed = player.boostTimer > 0 ? baseRoadSpeed * 1.65 : baseRoadSpeed;
+            roadScroll = (roadScroll + currentSpeed * dt) % 80;
+
+            // Progress distance
+            distanceTraveled += (currentSpeed / 9) * dt;
+            if (distanceTraveled >= TOTAL_DISTANCE) {
+                distanceTraveled = TOTAL_DISTANCE;
+                gameState = STATES.VICTORY;
+                sound.playVictory();
+                document.getElementById('victory-score').textContent = score;
+                victoryScreen.classList.remove('hidden');
+                hud.classList.add('hidden');
+                touchControls.classList.add('hidden');
+                updateHUD();
+                return;
+            }
+
+            // Timers
+            if (player.invulnTimer > 0) player.invulnTimer -= dt;
+            if (player.boostTimer > 0) player.boostTimer -= dt;
+            if (player.shootCooldown > 0) player.shootCooldown -= dt;
+            if (player.muzzleFlash > 0) player.muzzleFlash -= dt;
+            if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 28);
+
+            // Player Movement
+            let dx = 0, dy = 0;
+            if (keys.ArrowLeft || keys.KeyA) dx -= 1;
+            if (keys.ArrowRight || keys.KeyD) dx += 1;
+            if (keys.ArrowUp || keys.KeyW) dy -= 1;
+            if (keys.ArrowDown || keys.KeyS) dy += 1;
+
+            if (dx !== 0 && dy !== 0) {
+                dx *= 0.7071; dy *= 0.7071;
+            }
+
+            const moveSpd = player.boostTimer > 0 ? player.speed * 1.25 : player.speed;
+            player.x += dx * moveSpd * dt;
+            player.y += dy * moveSpd * dt;
+
+            // Clamp to road
+            const marginX = player.w / 2 + 6;
+            player.x = Math.max(roadLeft + marginX, Math.min(roadLeft + roadWidth - marginX, player.x));
+            player.y = Math.max(80, Math.min(height - player.h / 2 - 18, player.y));
+
+            if (keys.Space) fireBullet();
+
+            // Dust behind BTR wheels
+            if (Math.random() < 0.45) {
+                particles.push({
+                    x: player.x + (Math.random() > 0.5 ? -22 : 22),
+                    y: player.y + player.h / 2 - 2,
+                    vx: (Math.random() - 0.5) * 30,
+                    vy: 60 + Math.random() * 40,
+                    life: 0.3,
+                    maxLife: 0.3,
+                    size: 4 + Math.random() * 4,
+                    color: player.boostTimer > 0 ? '#fde047' : '#cbd5e1'
+                });
+            }
+
+            // Trees scrolling
+            for (let t of trees) {
+                t.y += currentSpeed * dt;
+                if (t.y > height + 40) {
+                    t.y = -40;
+                    const isLeft = t.x < roadLeft;
+                    t.x = isLeft
+                        ? Math.random() * Math.max(20, roadLeft - 35) + 15
+                        : roadLeft + roadWidth + 20 + Math.random() * Math.max(20, width - (roadLeft + roadWidth) - 35);
+                }
+            }
+
+            // Road Signs
+            signTimer -= dt;
+            if (signTimer <= 0) {
+                signTimer = 4.5;
+                const rem = Math.max(0, Math.ceil(TOTAL_DISTANCE - distanceTraveled));
+                roadSigns.push({ y: -50, label: `КИЕВ ${rem} м`, side: Math.random() > 0.5 ? 'right' : 'left' });
+            }
+            for (let i = roadSigns.length - 1; i >= 0; i--) {
+                roadSigns[i].y += currentSpeed * dt;
+                if (roadSigns[i].y > height + 60) roadSigns.splice(i, 1);
+            }
+
+            // Spawn Obstacles / Collectibles
+            spawnTimer -= dt;
+            if (spawnTimer <= 0) {
+                spawnEntity();
+                const diff = distanceTraveled / TOTAL_DISTANCE;
+                spawnTimer = Math.max(0.45, 1.05 - diff * 0.45) + Math.random() * 0.25;
+            }
+
+            // Ambient roadside explosions for action atmosphere
+            ambientTimer -= dt;
+            if (ambientTimer <= 0) {
+                ambientTimer = 1.4 + Math.random() * 1.8;
+                const isLeft = Math.random() > 0.5;
+                const ex = isLeft
+                    ? Math.random() * Math.max(20, roadLeft - 24) + 12
+                    : roadLeft + roadWidth + 12 + Math.random() * Math.max(20, width - (roadLeft + roadWidth) - 24);
+                const ey = 60 + Math.random() * (height - 160);
+                spawnExplosion(ex, ey, 38, 3, true);
+            }
+
+            // Bullets
+            for (let i = bullets.length - 1; i >= 0; i--) {
+                const b = bullets[i];
+                b.y -= b.speed * dt;
+                if (b.y < -30) {
+                    bullets.splice(i, 1);
+                    continue;
+                }
+                let hit = false;
+                for (let j = entities.length - 1; j >= 0; j--) {
+                    const e = entities[j];
+                    if (e.destructible && rectsOverlap(b, e)) {
+                        e.hp -= 1;
+                        hit = true;
+                        spawnParticles(b.x, b.y, '#fef08a', 6, 90);
+                        if (e.hp <= 0) {
+                            score += e.type === 'pig' ? 40 : (e.type === 'barricade' ? 30 : 20);
+                            spawnExplosion(e.x, e.y, e.type === 'barricade' ? 54 : 46, 8, false);
+                            entities.splice(j, 1);
+                        } else {
+                            sound.playHit();
+                        }
+                        break;
+                    }
+                }
+                if (hit) bullets.splice(i, 1);
+            }
+
+            // Entities (obstacles & collectibles)
+            for (let i = entities.length - 1; i >= 0; i--) {
+                const e = entities[i];
+                e.y += currentSpeed * dt;
+
+                if (e.y > height + 80) {
+                    entities.splice(i, 1);
+                    continue;
+                }
+
+                if (rectsOverlap(player, e)) {
+                    if (e.collectible) {
+                        sound.playPickup();
+                        if (e.type === 'zachetka') {
+                            score += 50;
+                            spawnParticles(e.x, e.y, '#38bdf8', 12, 120);
+                        } else if (e.type === 'coffee') {
+                            score += 25;
+                            player.boostTimer = 4.0;
+                            player.invulnTimer = Math.max(player.invulnTimer, 4.0);
+                            spawnParticles(e.x, e.y, '#fbbf24', 16, 150);
+                        } else if (e.type === 'fuel') {
+                            score += 25;
+                            if (player.health < player.maxHealth) player.health++;
+                            spawnParticles(e.x, e.y, '#34d399', 14, 120);
+                        }
+                        entities.splice(i, 1);
+                    } else {
+                        // Obstacle hit
+                        if (player.invulnTimer <= 0) {
+                            player.health -= 1;
+                            player.invulnTimer = 1.4;
+                            spawnExplosion(player.x, player.y, 50, 12, false);
+
+                            if (e.destructible) entities.splice(i, 1);
+
+                            if (player.health <= 0) {
+                                gameState = STATES.GAMEOVER;
+                                document.getElementById('gameover-score').textContent = score;
+                                document.getElementById('gameover-dist').textContent = `Осталось до Киева: ${Math.max(0, Math.ceil(TOTAL_DISTANCE - distanceTraveled))} м`;
+                                gameoverScreen.classList.remove('hidden');
+                                hud.classList.add('hidden');
+                                touchControls.classList.add('hidden');
+                            }
+                        } else if (player.boostTimer > 0 && e.destructible) {
+                            // Smash through during coffee turbo!
+                            score += e.type === 'pig' ? 40 : 20;
+                            spawnExplosion(e.x, e.y, 52, 6, false);
+                            entities.splice(i, 1);
+                        }
+                    }
+                }
+            }
+
+            // Explosions update
+            for (let i = explosions.length - 1; i >= 0; i--) {
+                const ex = explosions[i];
+                ex.life -= dt;
+                ex.y += currentSpeed * 0.4 * dt;
+                const progress = 1 - Math.max(0, ex.life / ex.maxLife);
+                ex.radius = 8 + (ex.maxRadius - 8) * progress;
+                if (ex.life <= 0) explosions.splice(i, 1);
+            }
+
+            // Particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.life -= dt;
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+
+            updateHUD();
+        }
+
+        // --- Drawing ---
+        function draw() {
+            ctx.save();
+            if (screenShake > 0) {
+                const sx = (Math.random() - 0.5) * screenShake;
+                const sy = (Math.random() - 0.5) * screenShake;
+                ctx.translate(sx, sy);
+            }
+
+            // Grass background
+            ctx.fillStyle = '#15803d';
+            ctx.fillRect(0, 0, width, height);
+
+            // Grass stripes for speed feeling
+            ctx.fillStyle = '#166534';
+            const stripeH = 80;
+            for (let y = -stripeH + (roadScroll % (stripeH * 2)); y < height; y += stripeH * 2) {
+                ctx.fillRect(0, y, width, stripeH);
+            }
+
+            // Road shoulders
+            ctx.fillStyle = '#e5e7eb';
+            ctx.fillRect(roadLeft - 8, 0, 8, height);
+            ctx.fillRect(roadLeft + roadWidth, 0, 8, height);
+
+            // Asphalt road
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(roadLeft, 0, roadWidth, height);
+
+            // Lane markings (dashed lines)
+            ctx.fillStyle = '#fbbf24';
+            const laneW = roadWidth / 3;
+            for (let l = 1; l <= 2; l++) {
+                const lx = roadLeft + laneW * l - 3;
+                for (let y = -80 + roadScroll; y < height; y += 80) {
+                    ctx.fillRect(lx, y, 6, 42);
+                }
+            }
+
+            // Trees
+            for (let t of trees) {
+                ctx.fillStyle = 'rgba(0,0,0,0.25)';
+                ctx.beginPath();
+                ctx.arc(t.x + 4, t.y + 6, t.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = t.type === 'pine' ? '#064e3b' : '#22c55e';
+                ctx.beginPath();
+                ctx.arc(t.x, t.y, t.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = t.type === 'pine' ? '#047857' : '#4ade80';
+                ctx.beginPath();
+                ctx.arc(t.x - 4, t.y - 4, t.size * 0.6, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Road signs
+            for (let s of roadSigns) {
+                const sx = s.side === 'right' ? roadLeft + roadWidth + 16 : roadLeft - 108;
+                ctx.fillStyle = '#0284c7';
+                ctx.fillRect(sx, s.y, 92, 26);
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(sx, s.y, 92, 26);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 10px Rubik, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(s.label, sx + 46, s.y + 16);
+            }
+
+            // Entities
+            for (let e of entities) {
+                ctx.save();
+                ctx.translate(e.x, e.y);
+
+                if (e.type === 'pig') {
+                    // Retro pixel-art wild boar / pig (свинья)
+                    // Shadow
+                    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+                    ctx.fillRect(-20, 14, 40, 8);
+                    // Legs
+                    ctx.fillStyle = '#9d174d';
+                    ctx.fillRect(-18, 8, 8, 10);
+                    ctx.fillRect(10, 8, 8, 10);
+                    // Body
+                    ctx.fillStyle = '#f472b6';
+                    ctx.fillRect(-22, -14, 44, 26);
+                    // Outline
+                    ctx.strokeStyle = '#831843';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(-22, -14, 44, 26);
+                    // Ears
+                    ctx.fillStyle = '#ec4899';
+                    ctx.fillRect(-20, -21, 10, 8);
+                    ctx.fillRect(10, -21, 10, 8);
+                    // Snout
+                    ctx.fillStyle = '#fbcfe8';
+                    ctx.fillRect(-12, -2, 24, 14);
+                    ctx.fillStyle = '#831843';
+                    ctx.fillRect(-7, 2, 4, 6);
+                    ctx.fillRect(3, 2, 4, 6);
+                    // Angry eyes
+                    ctx.fillStyle = '#111827';
+                    ctx.fillRect(-14, -10, 6, 5);
+                    ctx.fillRect(8, -10, 6, 5);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(-12, -10, 2, 2);
+                    ctx.fillRect(10, -10, 2, 2);
+                    // Little tusks
+                    ctx.fillStyle = '#fef9c3';
+                    ctx.fillRect(-16, 6, 5, 6);
+                    ctx.fillRect(11, 6, 5, 6);
+                } else if (e.type === 'barricade') {
+                    // Wooden "Деканат" barrier
+                    ctx.fillStyle = '#92400e';
+                    ctx.fillRect(-e.w / 2, -e.h / 2, e.w, e.h);
+                    ctx.strokeStyle = '#fde047';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(-e.w / 2, -e.h / 2, e.w, e.h);
+                    // Hazard stripes
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.fillRect(-e.w / 2 + 4, -e.h / 2 + 3, 10, 6);
+                    ctx.fillRect(e.w / 2 - 14, -e.h / 2 + 3, 10, 6);
+                    ctx.fillStyle = '#fff';
+                    ctx.font = '900 11px Rubik, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('ДЕКАНАТ', 0, 5);
+                } else if (e.type === 'exam') {
+                    // Flying exam paper stack with red F
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.fillRect(-e.w / 2, -e.h / 2, e.w, e.h);
+                    ctx.strokeStyle = '#94a3b8';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(-e.w / 2, -e.h / 2, e.w, e.h);
+                    ctx.fillStyle = '#dc2626';
+                    ctx.font = '900 22px Rubik, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('2', 0, 6);
+                    ctx.font = 'bold 8px Rubik, sans-serif';
+                    ctx.fillText('СЕССИЯ', 0, 18);
+                } else if (e.type === 'pothole') {
+                    // Pothole
+                    ctx.fillStyle = '#0f172a';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, e.w / 2, e.h / 2, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#475569';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                } else if (e.type === 'zachetka') {
+                    // Star / Зачетка collectible
+                    ctx.fillStyle = '#0284c7';
+                    ctx.fillRect(-16, -19, 32, 38);
+                    ctx.strokeStyle = '#fde047';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(-16, -19, 32, 38);
+                    ctx.fillStyle = '#fde047';
+                    ctx.font = '900 16px Rubik, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('★', 0, 6);
+                } else if (e.type === 'coffee') {
+                    // Coffee cup
+                    ctx.font = '32px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('☕', 0, 2);
+                } else if (e.type === 'fuel') {
+                    // Fuel can
+                    ctx.fillStyle = '#dc2626';
+                    ctx.fillRect(-15, -18, 30, 36);
+                    ctx.fillStyle = '#991b1b';
+                    ctx.fillRect(-8, -23, 16, 6);
+                    ctx.fillStyle = '#fef08a';
+                    ctx.font = '900 12px Rubik, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('+', 0, 5);
+                }
+
+                ctx.restore();
+            }
+
+            // Bullets
+            for (let b of bullets) {
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillRect(b.x - 4, b.y - 9, 8, 18);
+                ctx.fillStyle = '#e0f2fe';
+                ctx.fillRect(b.x - 2, b.y - 7, 4, 12);
+            }
+
+            // Draw Player (BTR with Denis)
+            drawPlayer();
+
+            // Draw pixel explosions (fireballs)
+            for (let ex of explosions) {
+                const alpha = Math.max(0, ex.life / ex.maxLife);
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(ex.x, ex.y, ex.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.arc(ex.x, ex.y, ex.radius * 0.72, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(ex.x, ex.y, ex.radius * 0.42, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Particles
+            for (let p of particles) {
+                ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+            }
+            ctx.globalAlpha = 1;
+
+            ctx.restore();
+        }
+
+        function drawPlayer() {
+            const blink = player.invulnTimer > 0 && player.boostTimer <= 0 && Math.floor(player.invulnTimer * 12) % 2 === 0;
+            if (blink) return;
+
+            ctx.save();
+            ctx.translate(player.x, player.y);
+
+            // Boost aura
+            if (player.boostTimer > 0) {
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(0, 0, 58, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Shadow
+            ctx.fillStyle = 'rgba(0,0,0,0.35)';
+            ctx.fillRect(-player.w / 2 + 5, -player.h / 2 + 6, player.w, player.h);
+
+            // 6 BTR Wheels
+            ctx.fillStyle = '#0f172a';
+            const wheelYs = [-34, 0, 34];
+            for (let wy of wheelYs) {
+                ctx.fillRect(-player.w / 2 - 5, wy - 10, 9, 20);
+                ctx.fillRect(player.w / 2 - 4, wy - 10, 9, 20);
+            }
+
+            // BTR Hull (Armored olive green)
+            ctx.fillStyle = '#4d7c0f';
+            ctx.fillRect(-player.w / 2 + 2, -player.h / 2, player.w - 4, player.h);
+            // Sloped front armor
+            ctx.fillStyle = '#65a30d';
+            ctx.fillRect(-player.w / 2 + 6, -player.h / 2, player.w - 12, 22);
+            // Outline
+            ctx.strokeStyle = '#1a2e05';
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(-player.w / 2 + 2, -player.h / 2, player.w - 4, player.h);
+
+            // Headlights
+            ctx.fillStyle = '#fef08a';
+            ctx.fillRect(-18, -player.h / 2 - 1, 10, 5);
+            ctx.fillRect(8, -player.h / 2 - 1, 10, 5);
+
+            // Turret Hatch
+            ctx.fillStyle = '#365314';
+            ctx.beginPath();
+            ctx.arc(0, -4, 19, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Cartoon Denis sticking out of the hatch
+            // Hair
+            ctx.fillStyle = '#78350f';
+            ctx.beginPath();
+            ctx.arc(0, -7, 10, 0, Math.PI * 2);
+            ctx.fill();
+            // Face
+            ctx.fillStyle = '#fed7aa';
+            ctx.beginPath();
+            ctx.arc(0, -4, 7, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Stylized arcade rifle / blaster
+            ctx.fillStyle = '#1f2937';
+            ctx.fillRect(8, -42, 8, 36);
+            ctx.fillStyle = '#9ca3af';
+            ctx.fillRect(10, -46, 4, 8);
+
+            // Muzzle flash
+            if (player.muzzleFlash > 0) {
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(12, -52, 10, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.arc(12, -52, 5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        // --- Game Loop ---
+        let lastTime = 0;
+        function loop(timestamp) {
+            const dt = Math.min(0.05, (timestamp - lastTime) / 1000 || 0.016);
+            lastTime = timestamp;
+
+            update(dt);
+            draw();
+
+            requestAnimationFrame(loop);
+        }
+
+        // --- Event Listeners ---
+        window.addEventListener('resize', resizeCanvas);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code in keys) {
+                keys[e.code] = true;
+                e.preventDefault();
+            }
+        });
+        window.addEventListener('keyup', (e) => {
+            if (e.code in keys) keys[e.code] = false;
+        });
+
+        // On-screen touch/mouse controls binding
+        function bindHoldButton(id, keyCode) {
+            const btn = document.getElementById(id);
+            const press = (e) => { e.preventDefault(); keys[keyCode] = true; };
+            const release = (e) => { e.preventDefault(); keys[keyCode] = false; };
+            btn.addEventListener('mousedown', press);
+            btn.addEventListener('mouseup', release);
+            btn.addEventListener('mouseleave', release);
+            btn.addEventListener('touchstart', press, { passive: false });
+            btn.addEventListener('touchend', release, { passive: false });
+            btn.addEventListener('touchcancel', release, { passive: false });
+        }
+
+        bindHoldButton('btn-up', 'ArrowUp');
+        bindHoldButton('btn-down', 'ArrowDown');
+        bindHoldButton('btn-left', 'ArrowLeft');
+        bindHoldButton('btn-right', 'ArrowRight');
+        bindHoldButton('btn-fire', 'Space');
+
+        // Start / Restart Buttons
+        document.getElementById('play-btn').addEventListener('click', startGame);
+        document.getElementById('victory-restart-btn').addEventListener('click', startGame);
+        document.getElementById('retry-btn').addEventListener('click', startGame);
+
+        muteBtn.addEventListener('click', () => {
+            const isMuted = sound.toggleMute();
+            muteBtn.textContent = isMuted ? '🔇' : '🔊';
+        });
+
+        // Init on load
+        window.onload = () => {
+            resizeCanvas();
+            requestAnimationFrame(loop);
+        };
+    </script>
+</body>
+</html>
